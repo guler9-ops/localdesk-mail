@@ -1,0 +1,30 @@
+const fail=(code,message='Private Native build transition is unavailable')=>Object.assign(new Error(message),{code});
+const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join(',')===[...keys].sort().join(',');
+const text=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,160}$/.test(v);
+const hash=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
+const same=(a,b,keys)=>keys.every(k=>a[k]===b[k]);
+const identityKeys=['clientId','generation','origin','profileId','buildId'];
+const baseKeys=[...identityKeys,'scopeKey'];
+const snapshotKeys=['scopeKey','fromBuildId','toBuildId','expectedEpoch','sourceDigest','metadataDigest'];
+const authKeys=[...identityKeys,...snapshotKeys.filter(k=>k!=='scopeKey'),'scopeKey','transitionId','policyId'];
+const summaryKeys=['status',...snapshotKeys];
+const receiptKeys=['id','version','transitionId','policyId','scopeKey','fromBuildId','toBuildId','priorEpoch','newEpoch','sourceDigest','metadataDigest','state'];
+const enc=new TextEncoder();
+function wire(value){let v;try{v=structuredClone(value);}catch{throw fail('native-build-protocol');}if(enc.encode(JSON.stringify(v)).length>256*1024)throw fail('native-build-limit');return v;}
+// Constructed only inside the actual private NativeHost bootstrap. This does
+// not establish a Native service when the real broker does not advertise one.
+export function createNativeBuildTransitionTransport({identity,contextHandle,rpc,sync,assertContext,isClosing}){
+ const reviews=new WeakMap(),authorizations=new WeakMap();
+ function live(){if(isClosing())throw fail('native-context-closed');assertContext();}
+ function base(binding,keys=baseKeys){live();const b=wire(binding);if(!exact(b,keys)||!same(b,identity,identityKeys)||!hash(b.scopeKey))throw fail('native-build-binding');return b;}
+ function summary(value,claim){if(!exact(value,summaryKeys)||!['offer','resume'].includes(value.status)||!hash(value.scopeKey)||!hash(value.fromBuildId)||value.toBuildId!==identity.buildId||value.fromBuildId===value.toBuildId||!Number.isSafeInteger(value.expectedEpoch)||value.expectedEpoch<1||!Number.isSafeInteger(value.expectedEpoch+1)||!hash(value.sourceDigest)||!hash(value.metadataDigest)||value.scopeKey!==claim.scopeKey)throw fail('native-build-protocol');return Object.freeze(wire(value));}
+ function held(map,cap){live();const row=map.get(cap);if(!row||row.retired)throw fail('native-build-handle');return row;}
+ function boundAuth(cap,binding){const row=held(authorizations,cap),b=base(binding,authKeys);if(!same(b,row.binding,authKeys))throw fail('native-build-binding');return row;}
+ function assertAuthorization(cap,binding){const row=boundAuth(cap,binding);const result=sync('source-build-assert-authorization',wire({contextHandle,authorizationHandle:row.nativeId,binding:row.binding}));live();if(result!==true)throw fail('native-build-authority');return true;}
+ async function reviewBuildTransition(binding){const b=base(binding,[...baseKeys,'sourceDigest','metadataDigest']);if(!hash(b.sourceDigest)||!hash(b.metadataDigest))throw fail('native-build-binding');const result=await rpc('source-build-review',wire({contextHandle,binding:b}));live();if(!exact(result,['reviewHandle','summary'])||!text(result.reviewHandle))throw fail('native-build-protocol');const s=summary(result.summary,b);if(s.status==='offer'&&(s.sourceDigest!==b.sourceDigest||s.metadataDigest!==b.metadataDigest))throw fail('native-build-binding');const cap=Object.freeze({});reviews.set(cap,{nativeId:result.reviewHandle,summary:s,identity:Object.freeze({...identity}),retired:false});return Object.freeze({handle:cap,summary:s});}
+ async function prepareBuildTransition(cap,binding){const row=held(reviews,cap),b=base(binding);if(b.scopeKey!==row.summary.scopeKey)throw fail('native-build-binding');const result=await rpc('source-build-prepare',wire({contextHandle,reviewHandle:row.nativeId,binding:b}));held(reviews,cap);if(!exact(result,['authorizationHandle','binding'])||!text(result.authorizationHandle))throw fail('native-build-protocol');const actual=base(result.binding,authKeys);if(!same(actual,row.summary,snapshotKeys)||!text(actual.transitionId)||!text(actual.policyId))throw fail('native-build-binding');const opaque=Object.freeze({}),auth={nativeId:result.authorizationHandle,binding:Object.freeze(actual),retired:false};authorizations.set(opaque,auth);assertAuthorization(opaque,auth.binding);row.retired=true;return Object.freeze({authorization:opaque,binding:auth.binding});}
+ async function commitBuildTransition(cap,receipt,binding){const row=boundAuth(cap,binding);assertAuthorization(cap,binding);const r=wire(receipt);if(!exact(r,receiptKeys)||r.id!=='source-build-transition-last'||r.version!==1||r.state!=='source-committed'||!same(r,row.binding,['transitionId','policyId','scopeKey','fromBuildId','toBuildId','sourceDigest','metadataDigest'])||r.priorEpoch!==row.binding.expectedEpoch||r.newEpoch!==r.priorEpoch+1)throw fail('native-build-receipt');const result=await rpc('source-build-commit',wire({contextHandle,authorizationHandle:row.nativeId,receipt:r,binding:row.binding}));held(authorizations,cap);if(!exact(result,['committed'])||result.committed!==true)throw fail('native-build-protocol');row.retired=true;return Object.freeze({committed:true});}
+ async function abortBuildTransition(cap,binding){const row=boundAuth(cap,binding);assertAuthorization(cap,binding);const result=await rpc('source-build-abort',wire({contextHandle,authorizationHandle:row.nativeId,binding:row.binding}));held(authorizations,cap);if(!exact(result,['aborted'])||result.aborted!==true)throw fail('native-build-protocol');row.retired=true;return Object.freeze({aborted:true});}
+ async function assertBuildReady(binding){const b=base(binding);const result=await rpc('source-build-ready',wire({contextHandle,binding:b}));live();if(result!==true)throw fail('native-build-not-ready');return true;}
+ return Object.freeze({reviewBuildTransition,prepareBuildTransition,commitBuildTransition,abortBuildTransition,assertBuildReady,assertAuthorization});
+}

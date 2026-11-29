@@ -1,0 +1,26 @@
+--- a/outputs/Outlook-API.mjs
++++ b/outputs/Outlook-API.mjs
+@@ -1,3 +1,5 @@
++import {nativeProtectionAttachment} from './NativeProtectionBootstrap.mjs';
++import {openSmimeTrustStore} from './SmimeTrustStore.mjs';
+ import {existsSync as schedulingExistsSync} from 'node:fs';
+ import {openSchedulingPollStore} from './SchedulingPollStore.mjs';
+ import {createSchedulingPoll} from './SchedulingPoll.mjs';
+@@ -285,7 +287,7 @@
+ const mailbox=fastmailApp.mailbox;
+ // NSC1 is armed only by the separately pinned native signing entry. Legacy/CLI
+ // startup neither reads extra descriptors nor creates a signing journal.
+-const smimeComposeApp=await createSmimeComposeApp({manager:mailbox,signer:await nativeSigningAttachment(),
++const smimeComposeApp=await createSmimeComposeApp({manager:mailbox,signer:await nativeSigningAttachment(),protector:await nativeProtectionAttachment(),certificateStore:openSmimeTrustStore(smimeCertificatePath,{authorize:()=>true}),
+  journalPath:join(homedir(),...(process.platform==='darwin'?['Library','Application Support','Outlook Lokal']:['.local','share','outlook-lokal']),'SMIME Signing',String(port),'dispatch-v1.json'),
+  browserOwner:createHash('sha256').update('outlook-local-manual-smime-browser-v1').digest('hex'),
+  browserAuthorized:req=>equal(req.headers['x-outlook-bridge'],browserKey),
+@@ -1227,7 +1229,7 @@
+   if(req.method==='POST'&&path==='/webhooks/v1/incoming')return handleWebhook(req,res);
+   if(path.startsWith('/bridge/contacts/photos/')&&await contactPhotos.route(req,res))return;
+   if(path.startsWith('/bridge/mail/translation/')&&await translation(req,res))return;
+-  if(path.startsWith('/bridge/mail/smime-compose/')&&await smimeComposeApp.route(req,res))return;
++  if((path.startsWith('/bridge/mail/smime-compose/')||path.startsWith('/bridge/mail/smime-protection/'))&&await smimeComposeApp.route(req,res))return;
+   if(path.startsWith('/bridge/mail/smime/')&&await smimeApp.route(req,res))return;
+   if(path.startsWith('/bridge/mail/fastmail/')&&await fastmailApp.route(req,res))return;
+   if(path.startsWith('/scheduling/v1/')&&await schedulingRoutes(req,res))return;

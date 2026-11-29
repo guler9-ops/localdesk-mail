@@ -1,0 +1,10 @@
+import {createHash} from 'node:crypto';
+import {bindingValue,proofValue,immutableProofBytes,observationBytes,missingObservationBytes,recoveryRequest} from './CalDavSingleEditProtocol.mjs';
+import {davWriteContextDigest,validDavWriteContext,davWriteTargetDigest} from './DavWriteContext.mjs';
+export const sha=value=>createHash('sha256').update(value).digest('hex');
+export const typedEdit=row=>!!row&&(Object.hasOwn(row,'editProof')||Object.hasOwn(row,'serverProofDigest'));
+export const bindingOf=row=>bindingValue(Object.fromEntries(['kind','operation','recoveryId','accountId','sourceIdentityDigest','targetDigest'].map(k=>[k,row[k]])));
+export function validateEditProof(row){const binding=bindingOf(row),proof=proofValue(row.editProof);if(row.state==='dispatching'&&row.providerAccepted!==null)throw Error('Invalid dispatch receipt');if(sha(immutableProofBytes(binding,proof))!==row.serverProofDigest||row.intentDigest!==null||!row.details||!validDavWriteContext(row.details,row)||row.details.reference.value!==proof.href||!['single','unknown'].includes(row.details.scope)||davWriteTargetDigest(row,{type:'href',value:proof.href})!==row.targetDigest)throw Error('Invalid typed CalDAV edit receipt');return row;}
+export function matchEditProof(row,input){const v=recoveryRequest(input);if(sha(immutableProofBytes(v.binding,v.editProof))!==v.serverProofDigest)throw Error('Invalid expected CalDAV edit proof');if(row){validateEditProof(row);if(row.serverProofDigest!==v.serverProofDigest||JSON.stringify(bindingOf(row))!==JSON.stringify(v.binding)||JSON.stringify(proofValue(row.editProof))!==JSON.stringify(v.editProof))throw Error('CalDAV edit proof changed');}return v;}
+export const editObservationDigest=row=>sha(observationBytes({legacyContextDigest:davWriteContextDigest(row),serverProofDigest:validateEditProof(row).serverProofDigest}));
+export const editMissingDigest=(input,knownProviderAccepted)=>sha(missingObservationBytes({binding:input.binding,serverProofDigest:input.serverProofDigest,knownProviderAccepted}));

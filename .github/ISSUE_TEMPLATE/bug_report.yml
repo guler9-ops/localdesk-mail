@@ -1,0 +1,49 @@
+name: Bug report / Fehler melden
+description: Reproducible report using synthetic data only
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Please do not include real mail, account exports, passwords, tokens, private keys or unredacted screenshots. Bitte nur künstliche Testdaten verwenden."
+  - type: input
+    id: version
+    attributes:
+      label: Source commit or version
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and browser versions
+      description: Versions only; no private profile names or paths
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Schritte
+      description: Use synthetic messages and example.invalid addresses
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / Erwartetes Ergebnis
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed result / Beobachtetes Ergebnis
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: How was this observed?
+      options:
+        - Code inspection
+        - Syntax check
+        - Local application test
+    validations:
+      required: true

@@ -1,0 +1,20 @@
+--- a/work/outlook/dist/index.html
++++ b/work/outlook/dist/index.html
+@@ -28055,7 +28055,7 @@
+  const matches=records.filter(message=>message.id===id),draft=matches[0];
+  if(matches.length!==1||draft.folder!=='Entwürfe'||!canAccessMail(draft,access)||!draft.draftAccountSource||
+   draft.calendarReplyFrom||draft.calendarInvitationFrom)throw new Error('Dieser Konto-Entwurf ist für echten API-Versand nicht verfügbar.');
+- if(draft.composeSmimeSign)throw new Error('Dieser Entwurf verlangt eine ausdrückliche native Signaturfreigabe. Allgemeine KI-Versandrechte erlauben diesen Versand nicht.');
++ if(draft.composeSmimeSign||draft.composeSmimeEncrypt)throw new Error('Dieser Entwurf verlangt eine ausdrückliche native Signaturfreigabe. Allgemeine KI-Versandrechte erlauben diesen Versand nicht.');
+  if(dialog.open&&composeEditor()?.dataset?.draftId===draft.id)throw new Error('Schließen Sie den geöffneten Entwurf vor dem API-Versand.');
+  if(draft.scheduledError&&draft.scheduledRejected!==true)throw new Error('Der frühere Versand dieses Entwurfs ist ungeklärt. Prüfen Sie zuerst das Anbieterpostfach und den Postausgang.');
+  const senders=connectedMail.filter(account=>account.source===draft.draftAccountSource&&normalize(account.email)===normalize(draft.draftAccount));
+@@ -28874,7 +28874,7 @@
+    if(!target||target.folder!=='Entwürfe'||messageAccount(target)!=='local'||!canAccessMailAccount(target,access))
+     throw new Error('Dieser Entwurf ist nicht verfügbar.');
+    if(!canAccessMail(target,access))throw new Error('Dieser lokale Entwurf ist nicht freigegeben.');
+-   if(target.composeSmimeSign)throw new Error('Dieser Entwurf verlangt eine ausdrückliche native Signaturfreigabe und darf nicht als unsignierter lokaler Versand ausgeführt werden.');
++   if(target.composeSmimeSign||target.composeSmimeEncrypt)throw new Error('Dieser Entwurf verlangt eine ausdrückliche native Signaturfreigabe und darf nicht als unsignierter lokaler Versand ausgeführt werden.');
+    const recipients=[target.to,target.cc,target.bcc].flatMap(addresses);
+    if(!recipients.length||recipients.length>50||recipients.some(email=>!validReplyAddress(email)))
+     throw new Error('Der Entwurf hat keine gültigen Empfänger.');

@@ -1,0 +1,259 @@
+--- a/work/outlook/dist/index.html
++++ b/work/outlook/dist/index.html
+@@ -1740,9 +1740,62 @@
+  if(typeof MutationObserver!=='undefined'){ctx.observer=new MutationObserver(()=>{if(activeSmimeCertificateSettings===ctx&&dialog.querySelector('form')!==ctx.form)closeSmimeCertificateSettings(ctx)});ctx.observer.observe(dialog,{childList:true})}
+ }
+ 
++let activeSmimeDecryptReader=null;
++function smimeDecryptReaderCurrent(ctx,allowAborted=false){
++ if(activeSmimeDecryptReader!==ctx||!dialog.open||dialog.querySelector('form')!==ctx.form||(!allowAborted&&ctx.abort.signal.aborted)||browserBridgeKey()!==ctx.key||JSON.stringify([app,folder,accountView,query,selected])!==ctx.view||messages.find(message=>message.id===ctx.message.id)!==ctx.message||JSON.stringify(ctx.message)!==ctx.version)return false;
++ const stored=saved('mail',messages).filter(message=>message.id===ctx.message.id);if(stored.length!==1||JSON.stringify(stored[0])!==ctx.version)return false;
++ return !ctx.account||connectedMail.some(account=>account.id===ctx.account.id&&account.source===ctx.account.source&&account.connectionRevision===ctx.account.connectionRevision&&!account.needsReconnect);
++}
++function closeSmimeDecryptReader(ctx){
++ if(activeSmimeDecryptReader===ctx)activeSmimeDecryptReader=null;ctx.abort.abort();ctx.bytes?.fill(0);ctx.bytes=null;ctx.observer?.disconnect();dialog.removeEventListener?.('close',ctx.onClose);ctx.form?.removeEventListener?.('change',ctx.onChange);ctx.form?.removeEventListener?.('input',ctx.onChange);
++ if(ctx.operation&&browserBridgeKey()===ctx.key)void socialBridge('/bridge/mail/smime-protection/cancel',{id:ctx.operation.id,revision:ctx.operation.revision}).catch(()=>{});
++ if(dialog.querySelector('form')===ctx.form){const output=dialog.querySelector('[data-smime-decrypt-output]');if(output)output.innerHTML=''}
++}
++function smimeDecryptedResultMarkup(ctx,result){
++ const signature=result.signature,labels=['<p><strong>Entschlüsselt · Manipulationsschutz geprüft</strong></p><p>Diese Freigabe gilt nur für diese geöffnete Ansicht. Das verschlüsselte Original und die normale Mailfassung bleiben unverändert. Es wird kein Klartext in der Mailablage oder Sicherung gespeichert.</p><p>Äußerer Betreff und Absender sind durch Entschlüsseln allein nicht bestätigt.</p>'];
++ if(signature)labels.push('<p>Innere Signatur: '+esc(signature.integrity==='verified'?'Inhaltsintegrität geprüft':'nicht erfolgreich geprüft')+'. Zertifikatskette: '+esc({verified:'gegen konfigurierte Aussteller geprüft',unverified:'ungültig oder nicht vertrauenswürdig',unconfigured:'keine eigenen Vertrauensanker eingerichtet','not-checked':'nicht geprüft'}[signature.chain]||'nicht geprüft')+'. Widerruf: nicht geprüft. Die Signaturprüfung bestätigt keine gesonderte Freigabe des verwendeten Signaturalgorithmus.</p><p>Signierende Zertifikatsadresse(n): '+esc(signature.signerEmails?.join(', ')||'nicht eindeutig verfügbar')+'. Passt zum äußeren Original-Absender: '+(signature.signerMatchesOriginalFrom===true?'ja, äußere Kopfzeilen bleiben trotzdem ungeschützt':'nicht bestätigt')+'.</p>');
++ else labels.push('<p>Keine innere Signaturprüfung: Die Absenderidentität ist nicht bestätigt.</p>');
++ if(result.contentBase64===null){labels.push('<p>Die innere Signatur konnte nicht geprüft werden. Dieser geschützte Anzeigepfad gibt deshalb keinen Inhalt als geprüft aus.</p>');return labels.join('')}
++ if(typeof result.contentBase64!=='string'||result.contentBase64.length>26_666_668)throw Error('Die entschlüsselte Antwort ist ungültig.');const decoded=atob(result.contentBase64);if(!decoded.length||decoded.length>20_000_000||btoa(decoded)!==result.contentBase64)throw Error('Die entschlüsselte Antwort ist ungültig.');
++ ctx.bytes=Uint8Array.from(decoded,char=>char.charCodeAt(0));
++ const entity=parseMailMimeEntity(ctx.bytes),formatting=entity.html?cleanMailHtml(entity.html):null;
++ labels.push('<section data-smime-decrypted><h3>Inhalt aus dem entschlüsselten Original</h3>'+(formatting?'<div class="body html-mail">'+formatting.html+'</div>':'<div class="body">'+esc(entity.plain??'(Kein unterstützter Textinhalt.)')+'</div>')+'<p>Enthaltene Anlagen: '+entity.files.length+'. In dieser Ansicht werden keine entschlüsselten Dateien gespeichert.</p>'+entity.files.map(file=>'<p>'+esc(file.name)+'</p>').join('')+'</section>');return labels.join('');
++}
++function openSmimeDecryptReader(id){
++ if(dialog.open&&(!activeSmimeDecryptReader||dialog.querySelector('form')!==activeSmimeDecryptReader.form)){notice('Schließe zuerst das geöffnete Formular.');return}
++ const message=messages.find(item=>item.id===id);if(app!=='mail'||selected!==id||!message||!validMailOriginalRef(message.originalRef)){notice('Wähle die Nachricht mit vollständigem gespeichertem Original erneut aus.');return}
++ if(activeSmimeDecryptReader)closeSmimeDecryptReader(activeSmimeDecryptReader);
++ const beforeForm=dialog.open?dialog.querySelector('form'):null,ctx={message,version:JSON.stringify(message),view:JSON.stringify([app,folder,accountView,query,selected]),key:browserBridgeKey(),abort:new AbortController(),busy:false,bytes:null,account:null};
++ const accounts=connectedMail.filter(account=>account.source&&account.connectionRevision&&!account.needsReconnect);
++ modal('Verschlüsseltes Original · nur diese Ansicht','<p>Wähle dein eigenes Empfängerkonto bewusst. Die native Zertifikatabfrage verlangt anschließend eine neue lokale Freigabe. Dein Passwort bleibt im nativen Dialog; keine automatische Entschlüsselung.</p><p>Diese Ansicht kann alte Inhalte und inzwischen entfernte Anlagen enthalten. Die aktuelle Mailfassung bleibt unverändert.</p><label>Eigenes Empfängerkonto<select name="decryptAccount" required><option value="">Bitte eigenes Konto auswählen</option>'+accounts.map(account=>'<option value="'+esc(account.id)+'">'+esc(mailSenderLabel(account))+'</option>').join('')+'</select></label><div data-smime-decrypt-output role="status"></div>',
++  '<button type="submit" value="decrypt" class="primary">Original bewusst entschlüsseln</button><button type="submit" value="cancel">Schließen und Klartext verwerfen</button>',async(form,action)=>{
++   if(action==='cancel'){closeSmimeDecryptReader(ctx);dialog.close();return false}if(action!=='decrypt'||ctx.busy||!smimeDecryptReaderCurrent(ctx))return false;
++   const account=connectedMail.find(item=>item.id===form.get('decryptAccount')&&!item.needsReconnect);if(!account){notice('Wähle ein aktuell verbundenes eigenes Empfängerkonto.');return false}
++   ctx.account={id:account.id,source:account.source,connectionRevision:account.connectionRevision};ctx.bytes?.fill(0);ctx.bytes=null;ctx.busy=true;const output=dialog.querySelector('[data-smime-decrypt-output]');
++   const assert=()=>{if(!smimeDecryptReaderCurrent(ctx))throw Error('Die Nachricht, Kontoquelle oder lokale Kopplung wurde geändert. Schließe die Ansicht und öffne das Original bewusst erneut.')};
++   try{
++    if(output)output.textContent='Vollständiges unverändertes Original und Kontoquelle werden geprüft …';assert();
++    const available=await socialBridge('/bridge/mail/smime-protection/availability',undefined,ctx.abort.signal);assert();if(available.available!==true)throw Error(available.reason||'Die private native Entschlüsselung ist in diesem Startmodus nicht verfügbar.');
++    const original=await loadExactMailOriginal(ctx.message);assert();if(original?.exact!==true||!validMailOriginalRef(original.originalRef)||!(original.bytes instanceof Uint8Array)||JSON.stringify(original.originalRef)!==JSON.stringify(ctx.message.originalRef))throw Error('Ein vollständiges unverändertes Original ist erforderlich. Eine Teilvorschau oder neu erzeugte E-Mail wird nicht verwendet.');
++    const reference=ctx.message.originalRef,source={messageId:ctx.message.id,originalDigest:reference.digest,revision:JSON.stringify([reference.version,reference.digest,reference.size,reference.provenance]),viewDigest:[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([ctx.version,ctx.view,ctx.account]))))].map(byte=>byte.toString(16).padStart(2,'0')).join('')};assert();
++    const prepared=await socialBridge('/bridge/mail/smime-protection/read-prepare',{source,account:{id:account.id,accountSource:account.source,connectionRevision:account.connectionRevision},originalBase64:btoa(binaryString(original.bytes))},ctx.abort.signal);assert();ctx.operation=prepared.operation;
++    if(!ctx.operation||JSON.stringify(ctx.operation.source)!==JSON.stringify(source))throw Error('Die Originalvorbereitung konnte nicht gebunden werden.');
++    if(output)output.textContent='Bestätige die Identität und das Passwort ausschließlich im nativen Zertifikatdialog …';
++    const approved=await socialBridge('/bridge/mail/smime-protection/read-approve',{id:ctx.operation.id,revision:ctx.operation.revision},ctx.abort.signal);assert();const result=approved.operation;
++    if(!result||result.id!==ctx.operation.id||result.revision!==ctx.operation.revision||result.decryption!=='authenticated'||result.senderAuthenticated!==false||result.outerHeadersProtected!==false||JSON.stringify(result.source)!==JSON.stringify(source))throw Error('Die entschlüsselte Antwort gehört nicht zu diesem Original.');
++    const markup=smimeDecryptedResultMarkup(ctx,result);assert();if(output)output.innerHTML=markup;ctx.operation=null;
++   }catch(error){ctx.bytes?.fill(0);ctx.bytes=null;if(dialog.open&&dialog.querySelector('form')===ctx.form&&output)output.textContent=error.name==='AbortError'?'Die Entschlüsselung wurde abgebrochen. Schließe die Ansicht und starte sie bewusst neu.':error.message;
++    if(ctx.operation)try{await socialBridge('/bridge/mail/smime-protection/cancel',{id:ctx.operation.id,revision:ctx.operation.revision})}catch{}ctx.operation=null;
++   }finally{ctx.busy=false}return false;
++  });
++ ctx.form=dialog.querySelector('form');if(!dialog.open||ctx.form===beforeForm){ctx.abort.abort();return}activeSmimeDecryptReader=ctx;ctx.onClose=()=>closeSmimeDecryptReader(ctx);dialog.addEventListener?.('close',ctx.onClose,{once:true});
++ ctx.onChange=()=>{ctx.bytes?.fill(0);ctx.bytes=null;const output=dialog.querySelector('[data-smime-decrypt-output]');if(output)output.innerHTML='';if(ctx.busy)ctx.abort.abort();else ctx.account=null};ctx.form?.addEventListener?.('change',ctx.onChange);ctx.form?.addEventListener?.('input',ctx.onChange);
++ if(typeof MutationObserver==='function'){ctx.observer=new MutationObserver(()=>{if(!smimeDecryptReaderCurrent(ctx))closeSmimeDecryptReader(ctx)});ctx.observer.observe(dialog,{childList:true})}
++}
++
+ let activeSmimeOriginalReader=null;
+ function smimeOriginalReaderMarkup(message){
+- return app==='mail'&&selected===message.id&&messages.includes(message)&&validMailOriginalRef(message.originalRef)?'<p>'+button('smime-original:'+encodeURIComponent(message.id),'Signatur des gespeicherten Originals prüfen')+'</p>':'';
++ return app==='mail'&&selected===message.id&&messages.includes(message)&&validMailOriginalRef(message.originalRef)?'<p>'+button('smime-original:'+encodeURIComponent(message.id),'Signatur des gespeicherten Originals prüfen')+button('smime-decrypt-original:'+encodeURIComponent(message.id),'Verschlüsseltes Original bewusst öffnen')+'</p>':'';
+ }
+ async function smimeManualBridge(path,body,signal,key){
+  if(!key||browserBridgeKey()!==key)throw new Error('Öffnen Sie den gekoppelten Outlook-Tab über den lokalen Server.');
+@@ -13327,7 +13380,7 @@
+  const composeFormat=form.get('composeFormat')==='plain'?'plain':'html';
+  const body=editor?editor.innerText.replace(/\r\n?/g,'\n'):form.get('body')||'';
+  const mailHtml=editor&&composeFormat==='html'?cleanMailHtml(editor.innerHTML).html:'';
+- return {body,mailHtml,composeFormat,...(form.has('smimeSign')?{composeSmimeSign:true}:{})};
++ return {body,mailHtml,composeFormat,...(form.has('smimeSign')?{composeSmimeSign:true}:{}),...(form.has('smimeEncrypt')?{composeSmimeEncrypt:true}:{})};
+ }
+ const draftVersion=message=>message.draftVersion||message.createdAt||'';
+ function canDuplicateDraft(message){
+@@ -13335,7 +13388,7 @@
+ }
+ function duplicateDraftRecord(draft){
+  const fields=['from','email','to','cc','bcc','subject','body','mailHtml','rich','composeFormat','replyTo','attachments',
+-  'importance','sensitivity','requestReadReceipt','requestDeliveryReceipt','composeSmimeSign','draftAccount','draftAccountSource','draftSenderChoicePending','inReplyTo','references','scheduledError'];
++  'importance','sensitivity','requestReadReceipt','requestDeliveryReceipt','composeSmimeSign','composeSmimeEncrypt','draftAccount','draftAccountSource','draftSenderChoicePending','inReplyTo','references','scheduledError'];
+  const content=Object.fromEntries(fields.filter(key=>Object.hasOwn(draft,key)).map(key=>[key,draft[key]]));
+  const createdAt=new Date();
+  return {...content,id:identity(),folder:'Entwürfe',createdAt:createdAt.toISOString(),
+@@ -13429,6 +13482,22 @@
+ }
+ async function smimeSignHistoryCancel(value){const [id,revision]=value.split(':');const form=dialog.querySelector('form');try{const result=await signHistoryRequest(form,'/cancel',{id,revision});if(result)smimeSignHistory()}catch(error){if(dialog.open&&dialog.querySelector('form')===form)notice(error.message)}}
+ 
++async function prepareManualComposeProtection(payload,draft,current,sign){
++ const origin=dialog.querySelector('form'),key=browserBridgeKey(),abort=new AbortController();let operation;
++ const owned=()=>dialog.open&&dialog.querySelector('form')===origin&&browserBridgeKey()===key;
++ const stop=()=>{if(!abort.signal.aborted)abort.abort()};
++ origin.addEventListener?.('input',stop);origin.addEventListener?.('change',stop);dialog.addEventListener?.('close',stop);
++ const observer=typeof MutationObserver==='function'?new MutationObserver(()=>{if(!owned())stop()}):null;observer?.observe(dialog,{childList:true});
++ const assert=()=>{if(abort.signal.aborted||!owned()||!current())throw Object.assign(new Error('Die Nachricht wurde während der Verschlüsselungsvorbereitung geändert. Es wurde nicht gesendet.'),{smimeComposerStale:true})};
++ try{
++  assert();({operation}=await socialBridge('/bridge/mail/smime-protection/prepare',{draft,message:payload,sign},abort.signal));assert();
++  const approved=await socialBridge('/bridge/mail/smime-protection/approve',{id:operation.id,revision:operation.revision},abort.signal);assert();
++  if(approved.operation?.state!=='protected'||approved.operation.id!==operation.id||approved.operation.revision!==operation.revision)throw new Error('Die native Verschlüsselung wurde nicht freigegeben. Es wurde nicht gesendet.');
++  return operation;
++ }catch(error){if(operation)try{await socialBridge('/bridge/mail/smime-protection/cancel',{id:operation.id,revision:operation.revision})}catch{}throw error}
++ finally{observer?.disconnect();origin.removeEventListener?.('input',stop);origin.removeEventListener?.('change',stop);dialog.removeEventListener?.('close',stop)}
++}
++
+ function composeSigningSnapshot(form){
+  const editor=form?.querySelector?.('[data-mail-editor]'),files=form?.querySelector?.('input[type="file"]')?.files||[];
+  return {fields:JSON.stringify([...new FormData(form)].filter(([name])=>name!=='files').map(([name,value])=>[name,typeof value==='string'?value:String(value)])),editor:editor?.innerHTML||'',files:[...files]};
+@@ -13455,13 +13524,13 @@
+  const source=message?.sentAccountSource||message?.draftAccountSource;
+  if(!message?.smimeOperationId||!source)return;
+  const expected=JSON.stringify(message);
+- socialBridge('/bridge/mail/smime-compose/status',{id:message.smimeOperationId}).then(({operation})=>{
++ socialBridge(message.composeSmimeEncrypt?'/bridge/mail/smime-protection/status':'/bridge/mail/smime-compose/status',{id:message.smimeOperationId}).then(({operation})=>{
+   if(!saved('mail',messages).some(row=>row.id===message.id&&JSON.stringify(row)===expected))return;
+   const labels={accepted:'Der Anbieter hat einen Versandauftrag angenommen. Das bestätigt weder die Zustellung noch die Annahme für alle Empfänger. Prüfe bei Bedarf das Postfach.',unknown:'Der Versand bleibt ungeklärt. Prüfe das Anbieterpostfach. Dieser Vorgang wird nicht erneut signiert oder gesendet.',rejected:'Der Versand wurde abgelehnt.', 'not-sent':'Dieser Vorgang wurde nicht gesendet.',cancelled:'Die Signaturvorbereitung wurde abgebrochen.',signed:'Die Nachricht wurde signiert, aber noch nicht versendet.',prepared:'Die Nachricht wartet auf die native Freigabe.'};
+   notice(labels[operation?.state]||'Die Signaturvorbereitung ist nicht mehr verfügbar. Prüfe vor einem neuen Vorgang das Anbieterpostfach.');
+  }).catch(error=>notice(error.message));
+ }
+-function manualSmimeSendStatusMarkup(message){return message?.smimeOperationId?button('smime-send-status:'+encodeURIComponent(message.id),'Signatur-Versandvorgang prüfen'):''}
++function manualSmimeSendStatusMarkup(message){return message?.smimeOperationId?button('smime-send-status:'+encodeURIComponent(message.id),'Geschützten Versandvorgang prüfen'):''}
+ 
+ function compose(mode='compose',m=null,prefill=null){
+  mailComposerRuntimeStarted=true;
+@@ -13615,7 +13684,9 @@
+   '<small>Das E-Mail-Programm des Empfängers entscheidet, ob eine Lesebestätigung zurückkommt.</small>'+
+   check('requestDeliveryReceipt','Zustellbestätigung anfordern',reuseContent&&m.requestDeliveryReceipt===true)+
+   '<small>Für verbundene Absenderkonten, deren Mailserver Zustellbestätigungen unterstützt.</small></details>'+
+-  check('smimeSign','Digital signieren · nicht verschlüsseln · sofort senden',reuseContent&&m.composeSmimeSign===true)+
++  check('smimeSign','Digital signieren · nur bewusster sofortiger Versand',reuseContent&&m.composeSmimeSign===true)+
++  check('smimeEncrypt','Verschlüsseln · Empfängerzertifikate und eigene Lesekopie erforderlich',reuseContent&&m.composeSmimeEncrypt===true)+
++  '<p class="hint">Beide Optionen zusammen signieren zuerst und verschlüsseln anschließend. Kein geplanter oder allgemeiner KI-Versand. Entwürfe und lokale Sicherungen werden dadurch nicht verschlüsselt.</p>'+
+   '<small>Die Nachricht bleibt lesbar. Die native App fragt nach deinem lokalen Zertifikat und dessen Passwort; das Passwort bleibt auf diesem Mac. Der Versand beginnt sofort ohne Rückgängig-Senden. Geplanter und automatischer Signaturversand sind nicht freigegeben.</small>'+
+   field('subject','Betreff',subject)+select('composeFormat','Nachrichtenformat',composeFormats,initialFormat)+
+   '<small>Beim Wechsel zu Nur-Text wird die Textformatierung entfernt.</small>'+
+@@ -13728,9 +13799,9 @@
+     return false;
+    }
+    const external=action==='external',send=action==='send',schedule=action==='schedule';
+-   const signRequested=form.has('smimeSign');
+-   if(m?.composeSmimeSign&&m?.scheduledError&&!m.scheduledRejected&&(external||send||schedule)){notice('Dieser Signaturversand ist ungeklärt. Prüfe zuerst das Anbieterpostfach. Es wird nicht erneut signiert oder gesendet.');return false}
+-   if(signRequested&&(schedule||keepScheduled||send)){notice('Signieren ist nur für den bewussten sofortigen Versand über ein verbundenes Konto freigegeben. Speichere die Nachricht bei Bedarf als Entwurf.');return false}
++   const signRequested=form.has('smimeSign'),encryptRequested=form.has('smimeEncrypt'),protectedRequested=signRequested||encryptRequested,smimePrefix=encryptRequested?'/bridge/mail/smime-protection/':'/bridge/mail/smime-compose/';
++   if((m?.composeSmimeSign||m?.composeSmimeEncrypt)&&m?.scheduledError&&!m.scheduledRejected&&(external||send||schedule)){notice('Dieser Signaturversand ist ungeklärt. Prüfe zuerst das Anbieterpostfach. Es wird nicht erneut signiert oder gesendet.');return false}
++   if(protectedRequested&&(schedule||keepScheduled||send)){notice('Signieren und Verschlüsseln sind nur für den bewussten sofortigen Versand über ein verbundenes Konto freigegeben. Speichere die Nachricht bei Bedarf als Entwurf.');return false}
+    const preparingDelivery=send||schedule||external||keepScheduled;
+    const recipientsIn=fieldName=>{
+     const fieldValue=form.get(fieldName);
+@@ -13791,7 +13862,7 @@
+      return false;
+     }
+    }
+-   const sendDelay=(send||external)&&!signRequested?Number(layout.undoSend||0)*1000:0;
++   const sendDelay=(send||external)&&!protectedRequested?Number(layout.undoSend||0)*1000:0;
+    const delayed=sendDelay>0;
+    const delayedSender=delayed&&external?connectedMail.find(account=>account.id===form.get('sendAccount')&&!account.needsReconnect):null;
+    if(delayed&&external&&!delayedSender){notice('Wählen Sie ein verbundenes Absenderkonto.');return false}
+@@ -13801,7 +13872,7 @@
+     externalInFlight=true;
+     const senderBeforeFiles=chosenSender&&{id:chosenSender.id,source:chosenSender.source,revision:chosenSender.connectionRevision};
+     let claimedOutboxId='',claimFingerprint='',smimeOperation=null;
+-    const signingForm=dialog.querySelector('form'),signingSnapshot=signRequested?composeSigningSnapshot(signingForm):null;
++    const signingForm=dialog.querySelector('form'),signingSnapshot=protectedRequested?composeSigningSnapshot(signingForm):null;
+     const signingCurrent=()=>dialog.open&&dialog.querySelector('form')===signingForm&&composeSigningUnchanged(signingForm,signingSnapshot)&&connectedMail.some(item=>item.id===senderBeforeFiles.id&&item.source===senderBeforeFiles.source&&item.connectionRevision===senderBeforeFiles.revision);
+     return collectFiles(form,kept).then(async files=>{
+      if(draftChanged(saved('mail',messages)))return reportDraftChange();
+@@ -13813,14 +13884,14 @@
+      }
+      const sentAccountSource=account?.source;
+      const editedMessage={to:to.join('; '),cc:cc.join('; '),bcc:bcc.join('; '),
+-      subject:form.get('subject'),...content,composeSmimeSign:signRequested||undefined,attachments:files,...labels};
++      subject:form.get('subject'),...content,composeSmimeSign:signRequested||undefined,composeSmimeEncrypt:encryptRequested||undefined,attachments:files,...labels};
+      const sendPayload={id:sendAccount,accountSource:senderBeforeFiles.source,connectionRevision:senderBeforeFiles.revision,to,cc,bcc,subject:editedMessage.subject,body:content.body,html:content.mailHtml,files,...senderNameOptions(sendAccount),...outgoingReplyOptions(sendAccount,replyTo),...sentCopyOptions(sendAccount),...replyMetadata,...labels};
+-     if(signRequested){smimeOperation=await prepareManualComposeSignature(sendPayload,{id:storedDraft?.id||recoveryId,revision:draftVersion(storedDraft||{})||String(recoveryGeneration)},signingCurrent);if(!signingCurrent()||draftChanged(saved('mail',messages))){try{await socialBridge('/bridge/mail/smime-compose/cancel',{id:smimeOperation.id,revision:smimeOperation.revision})}catch{}notice('Die Nachricht wurde geändert. Es wurde nicht gesendet.');return false}}
++     if(protectedRequested){const protectionDraft={id:storedDraft?.id||recoveryId,revision:draftVersion(storedDraft||{})||String(recoveryGeneration)};smimeOperation=encryptRequested?await prepareManualComposeProtection(sendPayload,protectionDraft,signingCurrent,signRequested):await prepareManualComposeSignature(sendPayload,protectionDraft,signingCurrent);if(!signingCurrent()||draftChanged(saved('mail',messages))){try{await socialBridge(smimePrefix+'cancel',{id:smimeOperation.id,revision:smimeOperation.revision})}catch{}notice('Die Nachricht wurde geändert. Es wurde nicht gesendet.');return false}}
+      const claimBase=saved('mail',messages);
+      const latest=m?.folder==='Postausgang'?claimBase.find(message=>message.id===m.id):storedDraft;
+      if(m?.folder==='Postausgang'&&outboxChanged(latest))return reportOutboxChange();
+      const claimAt=new Date();
+-     claimedOutboxId=latest?.id||(signRequested?recoveryId:identity());
++     claimedOutboxId=latest?.id||(protectedRequested?recoveryId:identity());
+      const claim={...latest,id:claimedOutboxId,importance:undefined,sensitivity:undefined,requestReadReceipt:undefined,requestDeliveryReceipt:undefined,...editedMessage,
+        ...replyMetadata,...(replying?{thread:threadKey(m)}:!resending&&m?.thread?{thread:m.thread}:{}),
+        folder:'Postausgang',createdAt:claimAt.toISOString(),time:claimAt.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),
+@@ -13833,11 +13904,11 @@
+      claimFingerprint=JSON.stringify(claim);
+      scheduledSending.add(claimedOutboxId);
+      try{storeMail([claim,...claimBase.filter(message=>message.id!==claimedOutboxId)])}
+-     catch{if(smimeOperation)try{await socialBridge('/bridge/mail/smime-compose/cancel',{id:smimeOperation.id,revision:smimeOperation.revision})}catch{}throw new Error('Nicht gesendet. Der Postausgangsauftrag konnte nicht dauerhaft gespeichert werden. Geben Sie Speicher frei oder sichern Sie große Anlagen.');}
++     catch{if(smimeOperation)try{await socialBridge(smimePrefix+'cancel',{id:smimeOperation.id,revision:smimeOperation.revision})}catch{}throw new Error('Nicht gesendet. Der Postausgangsauftrag konnte nicht dauerhaft gespeichert werden. Geben Sie Speicher frei oder sichern Sie große Anlagen.');}
+      directSendClaimId=claimedOutboxId;
+      let delivery;
+      try{
+-      ({delivery}=await socialBridge(smimeOperation?'/bridge/mail/smime-compose/confirm':'/bridge/mail/send',smimeOperation?{id:smimeOperation.id,revision:smimeOperation.revision}:sendPayload));
++      ({delivery}=await socialBridge(smimeOperation?smimePrefix+'confirm':'/bridge/mail/send',smimeOperation?{id:smimeOperation.id,revision:smimeOperation.revision}:sendPayload));
+      }catch(error){
+       if(error.mailReceiveIssue==='google-reconnect'){
+        markGoogleMailReconnect(account);
+@@ -13875,7 +13946,7 @@
+      catch{return ()=>notice('E-Mail angenommen. Die lokale Kopie konnte nicht gespeichert werden. Der Auftrag bleibt im Postausgang; prüfen Sie den Versand vor einem erneuten Versuch.')}
+      emitOutgoingWebhook('mail.sent',id);
+      return ()=>notice(mailDeliveryNotice(delivery));
+-    }).catch(error=>{if(signRequested&&!claimedOutboxId){if(dialog.open&&dialog.querySelector('form')===signingForm)notice(error.name==='AbortError'?'Signaturvorbereitung abgebrochen. Die Nachricht bleibt geöffnet.':error.message);return false}throw error}).finally(()=>{
++    }).catch(error=>{if(protectedRequested&&!claimedOutboxId){if(dialog.open&&dialog.querySelector('form')===signingForm)notice(error.name==='AbortError'?'Signaturvorbereitung abgebrochen. Die Nachricht bleibt geöffnet.':error.message);return false}throw error}).finally(()=>{
+      externalInFlight=false;
+      if(claimedOutboxId){scheduledSending.delete(claimedOutboxId);render()}
+     });
+@@ -29239,7 +29310,7 @@
+  const now=Date.now();
+  let next=Infinity;
+  for(const message of messages){
+-  const at=message.folder==='Postausgang'&&!message.composeSmimeSign?message.sendAt:message.folder==='Zurückgestellt'?message.snoozedUntil:null;
++  const at=message.folder==='Postausgang'&&!message.composeSmimeSign&&!message.composeSmimeEncrypt?message.sendAt:message.folder==='Zurückgestellt'?message.snoozedUntil:null;
+   if(Number.isFinite(at)&&at>now)next=Math.min(next,at);
+  }
+  if(Number.isFinite(next)){
+@@ -29557,7 +29628,7 @@
+   button('undo-send:'+message.id,'Senden rückgängig machen','','primary'),()=>false);
+ }
+ function outboxStatus(message){
+- if(message?.composeSmimeSign&&Number.isFinite(message.sendAt))return 'Wartet auf manuelle Signaturfreigabe · Nicht automatisch gesendet';
++ if((message?.composeSmimeSign||message?.composeSmimeEncrypt)&&Number.isFinite(message.sendAt))return 'Wartet auf manuelle Signaturfreigabe · Nicht automatisch gesendet';
+  if(message.folder!=='Postausgang')return '';
+  if(scheduledSending.has(message.id))return 'Wird gesendet';
+  if(message.scheduledError)return message.scheduledError;
+@@ -29623,7 +29694,7 @@
+   while(!signal?.aborted&&guardMailScheduleMutation()&&!mailNetworkOffline()&&!mailBridgeUnavailable()){
+    const current=saved('mail',messages);
+    const cutoff=Math.max(now,Date.now());
+-   const next=current.filter(message=>message.folder==='Postausgang'&&message.scheduledAccount&&!message.composeSmimeSign&&
++   const next=current.filter(message=>message.folder==='Postausgang'&&message.scheduledAccount&&!message.composeSmimeSign&&!message.composeSmimeEncrypt&&
+     Number.isFinite(message.sendAt)&&message.sendAt<=cutoff).sort((a,b)=>a.sendAt-b.sendAt)
+     .map(item=>({item,account:scheduledMailAccount(item)})).find(entry=>entry.account);
+    if(!next)return;
+@@ -29728,7 +29799,7 @@
+  refreshOutboxRowStatuses();
+  processExternalScheduledMail(now).catch(()=>notice('Der geplante Versand wartet auf freien Browserspeicher.'));
+  const next=saved('mail',messages).map(message=>({...message}));
+- const due=next.filter(message=>message.folder==='Postausgang'&&!message.scheduledAccount&&!message.composeSmimeSign&&Number.isFinite(message.sendAt)&&message.sendAt<=now);
++ const due=next.filter(message=>message.folder==='Postausgang'&&!message.scheduledAccount&&!message.composeSmimeSign&&!message.composeSmimeEncrypt&&Number.isFinite(message.sendAt)&&message.sendAt<=now);
+  const reminders=next.filter(message=>message.folder==='Zurückgestellt'&&Number.isFinite(message.snoozedUntil)&&message.snoozedUntil<=now);
+  if(!due.length&&!reminders.length)return;
+  const copies=[];
+@@ -35793,7 +35864,7 @@
+   optional(message.flagMyDay,date)&&optional(message.localTest,bool)&&optional(message.bodyMissing,bool)&&optional(message.ignoredConversation,bool)&&optional(message.quickReplyParentId,mailLinkId)&&optional(message.draftSenderChoicePending,bool)&&optional(message.undoSend,bool)&&optional(message.scheduledRejected,bool)&&optional(message.sendAt,duration)&&optional(message.snoozedUntil,duration)&&
+   optional(message.previousMailIds,value=>Array.isArray(value)&&value.every(mailLinkId)&&unique(value))&&
+   optional(message.recoverableAt,value=>message.folder===trashFolder&&Number.isSafeInteger(value)&&value>=0)&&
+-  optional(message.composeSmimeSign,bool)&&optional(message.smimeOperationId,value=>/^[a-f0-9]{64}$/.test(value))&&
++  optional(message.composeSmimeSign,bool)&&optional(message.composeSmimeEncrypt,bool)&&optional(message.smimeOperationId,value=>/^[a-f0-9]{64}$/.test(value))&&
+   optional(message.composeFormat,value=>Object.hasOwn(composeFormats,value))&&
+   optional(message.importance,value=>Object.hasOwn(importanceChoices,value))&&
+   optional(message.sensitivity,value=>Object.hasOwn(sensitivityChoices,value))&&
+@@ -40839,6 +40910,7 @@
+  }
+  switch(action){
+  case 'smime-certificates':void openSmimeCertificateSettings(target.closest('form'));return;
++ case 'smime-decrypt-original':openSmimeDecryptReader(decodeURIComponent(value));return;
+  case 'smime-original':openSmimeOriginalReader(decodeURIComponent(value));return;
+  case 'my-day-pane':toggleMyDayPane();return;
+  case 'app':openAppView(value);return;

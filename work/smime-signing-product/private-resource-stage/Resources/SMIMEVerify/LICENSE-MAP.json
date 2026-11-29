@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "worker": "SCM1 independent verification",
+  "runtime": "Node22.23.5/OpenSSL3.5.9",
+  "sourceSHA256": "492d73977de33ba5aa6772aa64d85c6c1771614c39a736b742453243e91290f5",
+  "license": "NODE-OPENSSL-LICENSE",
+  "localSourceLicense": "not asserted by staging tool",
+  "copiedFromFreezeSHA256": "5acfab5cf2d15c1cc6ec4cbe5d29b25286bce54cb052889112870d05397d9271"
+}

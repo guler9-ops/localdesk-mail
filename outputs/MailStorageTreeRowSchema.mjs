@@ -1,0 +1,15 @@
+const queues=new Map(),claims=new Map(),MAX=500_000,ROWS=50;
+const states=new Set(['prepared','dispatching','accepted','rejected','unknown','cancelled','clarified']);
+const terminal=new Set(['accepted','rejected','cancelled','clarified']);
+const fail=(code='folder-journal',message='Der lokale Ordnerverlauf kann nicht sicher gespeichert werden. Es wurde keine neue Ordneränderung begonnen.')=>Object.assign(new Error(message),{code});
+const digest=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const exact=(x,keys)=>object(x)&&Object.keys(x).every(key=>keys.includes(key));
+const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,255}$/.test(x);
+const name=x=>typeof x==='string'&&[...x].length>=1&&x.length<=1000&&!/[\p{Cc}\p{Cs}/\\]/u.test(x)&&x.toUpperCase()!=='INBOX';
+const stamp=x=>Number.isSafeInteger(x)&&x>=0;
+function validate(row){
+ if(!exact(row,['id','revision','owner','source','resource','resourceVersion','operation','name','previousName','mailboxId','mailboxRole','mailboxState','parentMailbox','parentId','previousParentId','parentName','previousParentName','dependencyDigest','capabilityDigest','state','createdAt','dispatchedAt','completedAt','resultId','detail'])||!digest(row.id)||!digest(row.revision)||!digest(row.owner)||!digest(row.resource)||!stamp(row.resourceVersion)||!exact(row.source,['accountId','accountSource','revision','identity','email'])||typeof row.source.accountId!=='string'||row.source.accountId.length>100||!digest(row.source.identity)||typeof row.source.email!=='string'||row.source.email.length>254||!/^\S+@\S+$/.test(row.source.email)||typeof row.source.accountSource!=='string'||!/^[a-f0-9]{32}$/.test(row.source.accountSource)||typeof row.source.revision!=='string'||row.source.revision.length>128||!row.source.revision||!['create','rename','reparent','delete'].includes(row.operation)||!name(row.name)||![row.parentMailbox,row.parentId,row.previousParentId].every(value=>value===null||id(value))||![row.parentName,row.previousParentName].every(value=>typeof value==='string'&&value.length<=1000)||!digest(row.dependencyDigest)||!digest(row.capabilityDigest)||typeof row.previousName!=='string'||row.previousName.length>1000||!(row.mailboxId===null||id(row.mailboxId))||!(row.mailboxRole===null||typeof row.mailboxRole==='string'&&/^[a-z][a-z0-9-]{0,40}$/.test(row.mailboxRole))||typeof row.mailboxState!=='string'||!/^[\x21-\x7e]{1,256}$/.test(row.mailboxState)||!states.has(row.state)||!stamp(row.createdAt)||row.dispatchedAt!==undefined&&!stamp(row.dispatchedAt)||row.completedAt!==undefined&&!stamp(row.completedAt)||row.resultId!==undefined&&!id(row.resultId)||row.detail!==undefined&&!['state-mismatch','denied','not-empty','has-children','provider-rejected','response-unconfirmed','cancelled','manually-clarified'].includes(row.detail))throw fail();return row;
+}
+
+export function validateTreeRow(value){const {treeEpoch,...row}=value;if(!Number.isSafeInteger(treeEpoch)||treeEpoch<0)throw fail();return validate(row)}

@@ -1,0 +1,27 @@
+--- a/outputs/FastmailSealed.mjs
++++ b/outputs/FastmailSealed.mjs
+@@ -1,5 +1,7 @@
++import {createSmimeProtectionMimeTools} from './SmimeProtectedMime.mjs';
+ import {createHash} from 'node:crypto';
+ import {scanMailMimeEnvelope,singleMailEnvelopeFrom,classifySmimeEnvelope} from './MailMimeEnvelope.mjs';
++const protectionMime=createSmimeProtectionMimeTools({scanMailMimeEnvelope,classifySmimeEnvelope});
+ const sha=b=>createHash('sha256').update(b).digest('hex'),id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,255}$/.test(x),mail=x=>typeof x==='string'&&x.length<=254&&/^[^\s@<>\x00-\x1f\x7f]+@[^\s@<>.]+(?:\.[^\s@<>.]+)+$/.test(x);
+ const fail=(code,message)=>Object.assign(Error(message),{code});
+ // Internal transport only. Normal manager already consumed BOTH the native
+@@ -8,10 +10,13 @@
+  let submissionDispatched=false;
+  try{
+   if(context.sendAuthorized!==true||context.sendCapable!==true||context.accountReadOnly)throw fail('scope','Diese Fastmail-Verbindung erlaubt den Versand nicht.');
+-  if(!sealed||Object.keys(sealed).some(k=>!['wireBase64','wireSha256','sender','recipients','messageId','sentDate','requestDeliveryReceipt'].includes(k))||sealed.sender!==context.email||!Array.isArray(sealed.recipients)||!sealed.recipients.length||sealed.recipients.length>150||!sealed.recipients.every(mail)||typeof sealed.wireBase64!=='string'||sealed.wireBase64.length>12000000)throw fail('input','Die private signierte Nachricht ist ungültig.');
++  if(!sealed||Object.keys(sealed).some(k=>!['wireBase64','wireSha256','sender','recipients','messageId','sentDate','requestDeliveryReceipt'].includes(k))||sealed.sender!==context.email||!Array.isArray(sealed.recipients)||!sealed.recipients.length||sealed.recipients.length>150||!sealed.recipients.every(mail)||typeof sealed.wireBase64!=='string'||sealed.wireBase64.length>26_666_668)throw fail('input','Die private signierte Nachricht ist ungültig.');
+   if(sealed.requestDeliveryReceipt===true)throw fail('unsupported','Fastmail unterstützt die angeforderte Zustellbestätigung in diesem Versandprofil nicht. Entferne diese Option vor dem Signieren.');
+-  const wire=Buffer.from(sealed.wireBase64,'base64');if(wire.toString('base64')!==sealed.wireBase64||!wire.length||wire.length>8000000||sha(wire)!==sealed.wireSha256)throw fail('input','Die signierten Nachrichtenbytes wurden geändert.');
+-  const parsed=scanMailMimeEnvelope(wire),from=singleMailEnvelopeFrom(parsed);if(from.status!=='single'||from.address!==context.email.toLowerCase()||parsed.headerFields.some(h=>h.name==='bcc'||h.name==='resent-bcc')||classifySmimeEnvelope(parsed).kind!=='opaque-signed'||parsed.headerFields.filter(h=>h.name==='message-id').length!==1||parsed.headerFields.find(h=>h.name==='message-id').value!==sealed.messageId)throw fail('input','Absender oder Signaturhülle passen nicht zur vorbereiteten Nachricht.');
++  const wire=Buffer.from(sealed.wireBase64,'base64');if(wire.toString('base64')!==sealed.wireBase64||!wire.length||wire.length>20_000_000||sha(wire)!==sealed.wireSha256)throw fail('input','Die signierten Nachrichtenbytes wurden geändert.');
++  const parsed=scanMailMimeEnvelope(wire),from=singleMailEnvelopeFrom(parsed);if(from.status!=='single'||from.address!==context.email.toLowerCase()||parsed.headerFields.some(h=>h.name==='bcc'||h.name==='resent-bcc')||!['opaque-signed','encrypted'].includes(classifySmimeEnvelope(parsed).kind)||parsed.headerFields.filter(h=>h.name==='message-id').length!==1||parsed.headerFields.find(h=>h.name==='message-id').value!==sealed.messageId)throw fail('input','Absender oder Signaturhülle passen nicht zur vorbereiteten Nachricht.');
++  const kind=classifySmimeEnvelope(parsed).kind;
++  if(kind==='opaque-signed'&&(wire.length>8_000_000||sealed.wireBase64.length>12_000_000))throw fail('input','Die signierten Nachrichtenbytes überschreiten das bestehende Signaturprofil.');
++  if(kind==='encrypted'&&protectionMime.extractOriginal(wire).profile!=='aes-256-gcm')throw fail('input','Die verschlüsselten Nachrichtenbytes passen nicht zum freigegebenen Profil.');
+   await context.assertCurrent();signal?.throwIfAborted();
+   const identities=await jmap.identities(context,{signal}),matches=identities.filter(row=>row.email.toLowerCase()===context.email.toLowerCase());if(matches.length!==1)throw fail('identity','Fastmail hat den Absender nicht eindeutig bestätigt.');
+   const boxes=await jmap.mailboxes(context,{signal}),drafts=boxes.filter(b=>b.role==='drafts'&&b.myRights.mayAddItems===true),sent=boxes.filter(b=>b.role==='sent'&&b.myRights.mayAddItems===true);if(drafts.length!==1||sent.length!==1)throw fail('folder','Fastmail hat die Entwurfs-/Gesendet-Ordner nicht eindeutig freigegeben.');

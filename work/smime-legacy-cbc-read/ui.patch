@@ -1,0 +1,37 @@
+--- a/index.html
++++ b/index.html
+@@ -1751,7 +1751,20 @@
+  if(ctx.operation&&browserBridgeKey()===ctx.key)void socialBridge('/bridge/mail/smime-protection/cancel',{id:ctx.operation.id,revision:ctx.operation.revision}).catch(()=>{});
+  if(dialog.querySelector('form')===ctx.form){const output=dialog.querySelector('[data-smime-decrypt-output]');if(output)output.innerHTML=''}
+ }
++function smimeLegacyPassiveMarkup(ctx,result){
++ if(result.decryption!=='decrypted-unauthenticated'||result.integrity!=='not-provided'||result.legacyReadOnly!==true||result.display!=='passive-text-only'||!['aes-128-cbc','aes-256-cbc'].includes(result.profile))throw Error('Die historische Lesefreigabe ist ungültig.');
++ const labels=['<p role="alert"><strong>Historisches Original entschlüsselt · kein eingebauter Manipulationsnachweis</strong></p><p>Dieses alte CBC-Format kann Veränderungen nicht selbst erkennen. Absender und äußere Kopfzeilen sind nicht bestätigt. Nur passive Textansicht: keine aktiven Links, Bilder, Formulare oder Anlageaktionen. Die normale Mailfassung und Sicherungen bleiben unverändert.</p>'];
++ if(result.signature)labels.push('<p>Enthaltene Signatur getrennt geprüft: '+esc(result.signature.integrity==='verified'?'Inhaltsintegrität der signierten inneren Entity geprüft; die äußere CBC-Hülle bleibt ungeprüft':'nicht bestätigt')+'. Zertifikatskette und Widerruf sind davon getrennte Fragen; keine vollständige Absenderbestätigung aus der Verschlüsselung.</p>');
++ if(result.contentBase64===null){labels.push('<p>Die enthaltene Signatur konnte nicht geprüft werden. Dieser Lesepfad gibt deshalb keinen signierten Inhalt aus.</p>');return labels.join('')}
++ if(typeof result.contentBase64!=='string'||result.contentBase64.length>26_666_668)throw Error('Die historische Antwort ist ungültig.');const binary=atob(result.contentBase64);if(!binary.length||binary.length>20_000_000||btoa(binary)!==result.contentBase64)throw Error('Die historische Antwort ist ungültig.');ctx.bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));
++ const rawText=new TextDecoder('utf-8').decode(ctx.bytes);let text=rawText,files=[];try{const entity=parseMailMimeEntity(ctx.bytes);text=entity.plain||entity.html||text;files=entity.files||[]}catch{}
++ // Deliberately never cleanMailHtml()/innerHTML of decrypted content. Even an
++ // otherwise valid signed inner HTML part stays literal in the first CBC view.
++ labels.push('<section data-smime-decrypted data-smime-legacy-passive><h3>Passive Textansicht</h3><pre>'+esc(text)+'</pre><details><summary>Vollständiger entschlüsselter MIME-Text einschließlich Kopfzeilen</summary><pre>'+esc(rawText)+'</pre></details><p>Enthaltene Anlagen: '+files.length+'. Kein automatisches Speichern oder Exportieren.</p>'+files.map(file=>'<p>'+esc(file.name)+'</p>').join('')+'</section>');return labels.join('');
++}
++
+ function smimeDecryptedResultMarkup(ctx,result){
++ if(result.legacyReadOnly===true)return smimeLegacyPassiveMarkup(ctx,result);
+  const signature=result.signature,labels=['<p><strong>Entschlüsselt · Manipulationsschutz geprüft</strong></p><p>Diese Freigabe gilt nur für diese geöffnete Ansicht. Das verschlüsselte Original und die normale Mailfassung bleiben unverändert. Es wird kein Klartext in der Mailablage oder Sicherung gespeichert.</p><p>Äußerer Betreff und Absender sind durch Entschlüsseln allein nicht bestätigt.</p>'];
+  if(signature)labels.push('<p>Innere Signatur: '+esc(signature.integrity==='verified'?'Inhaltsintegrität geprüft':'nicht erfolgreich geprüft')+'. Zertifikatskette: '+esc({verified:'gegen konfigurierte Aussteller geprüft',unverified:'ungültig oder nicht vertrauenswürdig',unconfigured:'keine eigenen Vertrauensanker eingerichtet','not-checked':'nicht geprüft'}[signature.chain]||'nicht geprüft')+'. Widerruf: nicht geprüft. Die Signaturprüfung bestätigt keine gesonderte Freigabe des verwendeten Signaturalgorithmus.</p><p>Signierende Zertifikatsadresse(n): '+esc(signature.signerEmails?.join(', ')||'nicht eindeutig verfügbar')+'. Passt zum äußeren Original-Absender: '+(signature.signerMatchesOriginalFrom===true?'ja, äußere Kopfzeilen bleiben trotzdem ungeschützt':'nicht bestätigt')+'.</p>');
+  else labels.push('<p>Keine innere Signaturprüfung: Die Absenderidentität ist nicht bestätigt.</p>');
+@@ -1780,9 +1793,11 @@
+     const reference=ctx.message.originalRef,source={messageId:ctx.message.id,originalDigest:reference.digest,revision:JSON.stringify([reference.version,reference.digest,reference.size,reference.provenance]),viewDigest:[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([ctx.version,ctx.view,ctx.account]))))].map(byte=>byte.toString(16).padStart(2,'0')).join('')};assert();
+     const prepared=await socialBridge('/bridge/mail/smime-protection/read-prepare',{source,account:{id:account.id,accountSource:account.source,connectionRevision:account.connectionRevision},originalBase64:btoa(binaryString(original.bytes))},ctx.abort.signal);assert();ctx.operation=prepared.operation;
+     if(!ctx.operation||JSON.stringify(ctx.operation.source)!==JSON.stringify(source))throw Error('Die Originalvorbereitung konnte nicht gebunden werden.');
+-    if(output)output.textContent='Bestätige die Identität und das Passwort ausschließlich im nativen Zertifikatdialog …';
++    if(output)output.textContent=ctx.operation.legacyReadOnly===true?'Bestätige im nativen Dialog ausdrücklich das historische Lesen ohne eingebauten Manipulationsnachweis. Passwort nur dort eingeben …':'Bestätige die Identität und das Passwort ausschließlich im nativen Zertifikatdialog …';
+     const approved=await socialBridge('/bridge/mail/smime-protection/read-approve',{id:ctx.operation.id,revision:ctx.operation.revision},ctx.abort.signal);assert();const result=approved.operation;
+-    if(!result||result.id!==ctx.operation.id||result.revision!==ctx.operation.revision||result.decryption!=='authenticated'||result.senderAuthenticated!==false||result.outerHeadersProtected!==false||JSON.stringify(result.source)!==JSON.stringify(source))throw Error('Die entschlüsselte Antwort gehört nicht zu diesem Original.');
++    if(!result||result.id!==ctx.operation.id||result.revision!==ctx.operation.revision||result.senderAuthenticated!==false||result.outerHeadersProtected!==false||JSON.stringify(result.source)!==JSON.stringify(source))throw Error('Die entschlüsselte Antwort gehört nicht zu diesem Original.');
++    if(ctx.operation.legacyReadOnly===true){if(result.decryption!=='decrypted-unauthenticated'||result.integrity!=='not-provided'||result.legacyReadOnly!==true||result.display!=='passive-text-only'||result.profile!==ctx.operation.profile||!['aes-128-cbc','aes-256-cbc'].includes(result.profile))throw Error('Dieses historische Ergebnis hat keinen gültigen getrennten Lesestatus.');}
++    else if(result.decryption!=='authenticated'||result.legacyReadOnly===true)throw Error('Die authentifizierte Lesefreigabe wurde nicht bestätigt.');
+     const markup=smimeDecryptedResultMarkup(ctx,result);assert();if(output)output.innerHTML=markup;ctx.operation=null;
+    }catch(error){ctx.bytes?.fill(0);ctx.bytes=null;if(dialog.open&&dialog.querySelector('form')===ctx.form&&output)output.textContent=error.name==='AbortError'?'Die Entschlüsselung wurde abgebrochen. Schließe die Ansicht und starte sie bewusst neu.':error.message;
+     if(ctx.operation)try{await socialBridge('/bridge/mail/smime-protection/cancel',{id:ctx.operation.id,revision:ctx.operation.revision})}catch{}ctx.operation=null;

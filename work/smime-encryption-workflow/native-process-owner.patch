@@ -1,0 +1,68 @@
+--- a/work/native-launcher-integration/core/NativeIdentityServerProcess.swift
++++ b/work/native-launcher-integration/core/NativeIdentityServerProcess.swift
+@@ -1,7 +1,7 @@
+ import Foundation
+ import Darwin
+ 
+-enum NativePrivateLaneSet { case niaOnly, niaAndStorage, niaStorageAndSigning }
++enum NativePrivateLaneSet { case niaOnly, niaAndStorage, niaStorageAndSigning, niaStorageSigningAndProtection }
+ 
+ enum NativeIdentityLaunchError:Error {case admission,io,spawn(Int32)}
+ // A launcher primitive, not a HostSeal or permission grant. The native owner
+@@ -16,6 +16,8 @@
+  let storageOutput:FileHandle?
+  let signingInput:FileHandle?
+  let signingOutput:FileHandle?
++ let protectionInput:FileHandle?
++ let protectionOutput:FileHandle?
+  private let mutex=NSLock()
+  private let queue=DispatchQueue(label:"outlook.native.identity.server-lifetime")
+  private var child:pid_t
+@@ -27,7 +29,7 @@
+  var isRunning:Bool {mutex.lock();defer{mutex.unlock()};return child>0 && !stopping}
+  private init(pid:pid_t,handles:[FileHandle],exited:@escaping(Int32)->Void) {
+   child=pid;standardInput=handles[0];standardOutput=handles[1];standardError=handles[2]
+-  identityInput=handles[3];identityOutput=handles[4];storageInput=handles.count>=7 ? handles[5]:nil;storageOutput=handles.count>=7 ? handles[6]:nil;signingInput=handles.count==9 ? handles[7]:nil;signingOutput=handles.count==9 ? handles[8]:nil;self.exited=exited;finished.enter()
++  identityInput=handles[3];identityOutput=handles[4];storageInput=handles.count>=7 ? handles[5]:nil;storageOutput=handles.count>=7 ? handles[6]:nil;signingInput=handles.count>=9 ? handles[7]:nil;signingOutput=handles.count>=9 ? handles[8]:nil;protectionInput=handles.count==11 ? handles[9]:nil;protectionOutput=handles.count==11 ? handles[10]:nil;self.exited=exited;finished.enter()
+  }
+  static func launch(executable:String,arguments:[String],directory:String,environment:[String:String],
+                     admitted:()->Bool,lanes:NativePrivateLaneSet = .niaOnly,observed:(NativeIdentityServerProcess)->Void={_ in},exited:@escaping(Int32)->Void)throws->NativeIdentityServerProcess {
+@@ -58,15 +60,17 @@
+   let stdin=try pipeEnds(),stdout=try pipeEnds(),stderr=try pipeEnds(),request=try pipeEnds(),response=try pipeEnds()
+   let storageRequest:(Int32,Int32)? = lanes != .niaOnly ? try pipeEnds():nil
+   let storageResponse:(Int32,Int32)? = lanes != .niaOnly ? try pipeEnds():nil
+-  let signingRequest:(Int32,Int32)? = lanes == .niaStorageAndSigning ? try pipeEnds():nil
+-  let signingResponse:(Int32,Int32)? = lanes == .niaStorageAndSigning ? try pipeEnds():nil
+-  for fd in [stdin.1,request.1]+(storageRequest.map{[$0.1]} ?? [])+(signingRequest.map{[$0.1]} ?? []) {guard fcntl(fd,F_SETNOSIGPIPE,1)==0 else{throw NativeIdentityLaunchError.io}}
++  let signingRequest:(Int32,Int32)? = (lanes == .niaStorageAndSigning || lanes == .niaStorageSigningAndProtection) ? try pipeEnds():nil
++  let signingResponse:(Int32,Int32)? = (lanes == .niaStorageAndSigning || lanes == .niaStorageSigningAndProtection) ? try pipeEnds():nil
++  let protectionRequest:(Int32,Int32)? = lanes == .niaStorageSigningAndProtection ? try pipeEnds():nil
++  let protectionResponse:(Int32,Int32)? = lanes == .niaStorageSigningAndProtection ? try pipeEnds():nil
++  for fd in [stdin.1,request.1]+(storageRequest.map{[$0.1]} ?? [])+(signingRequest.map{[$0.1]} ?? [])+(protectionRequest.map{[$0.1]} ?? []) {guard fcntl(fd,F_SETNOSIGPIPE,1)==0 else{throw NativeIdentityLaunchError.io}}
+   var actions:posix_spawn_file_actions_t?=nil,attributes:posix_spawnattr_t?=nil
+   guard posix_spawn_file_actions_init(&actions)==0 else{throw NativeIdentityLaunchError.io}
+   defer{posix_spawn_file_actions_destroy(&actions)}
+   guard posix_spawnattr_init(&attributes)==0 else{throw NativeIdentityLaunchError.io}
+   defer{posix_spawnattr_destroy(&attributes)}
+-  let laneMap:[(Int32,Int32)] = [(stdin.0,Int32(0)),(stdout.1,1),(stderr.1,2),(request.0,5),(response.1,6)] + (storageRequest.map{[($0.0,Int32(7))]} ?? []) + (storageResponse.map{[($0.1,Int32(8))]} ?? []) + (signingRequest.map{[($0.0,Int32(9))]} ?? []) + (signingResponse.map{[($0.1,Int32(10))]} ?? [])
++  let laneMap:[(Int32,Int32)] = [(stdin.0,Int32(0)),(stdout.1,1),(stderr.1,2),(request.0,5),(response.1,6)] + (storageRequest.map{[($0.0,Int32(7))]} ?? []) + (storageResponse.map{[($0.1,Int32(8))]} ?? []) + (signingRequest.map{[($0.0,Int32(9))]} ?? []) + (signingResponse.map{[($0.1,Int32(10))]} ?? []) + (protectionRequest.map{[($0.0,Int32(11))]} ?? []) + (protectionResponse.map{[($0.1,Int32(12))]} ?? [])
+   for (fd,target) in laneMap {
+    guard fd>=16,posix_spawn_file_actions_adddup2(&actions,fd,target)==0 else{throw NativeIdentityLaunchError.io}
+   }
+@@ -88,14 +92,14 @@
+    posix_spawn(&pid,executable,&actions,&attributes,args.baseAddress!,values.baseAddress!)
+   }}
+   guard result==0 else{throw NativeIdentityLaunchError.spawn(result)}
+-  for fd in [stdin.0,stdout.1,stderr.1,request.0,response.1]+(storageRequest.map{[$0.0]} ?? [])+(storageResponse.map{[$0.1]} ?? [])+(signingRequest.map{[$0.0]} ?? [])+(signingResponse.map{[$0.1]} ?? []){drop(fd)}
++  for fd in [stdin.0,stdout.1,stderr.1,request.0,response.1]+(storageRequest.map{[$0.0]} ?? [])+(storageResponse.map{[$0.1]} ?? [])+(signingRequest.map{[$0.0]} ?? [])+(signingResponse.map{[$0.1]} ?? [])+(protectionRequest.map{[$0.0]} ?? [])+(protectionResponse.map{[$0.1]} ?? []){drop(fd)}
+   }
+   } catch OwnSpawnError.admission {throw NativeIdentityLaunchError.admission}
+     catch OwnSpawnError.cancelled {throw NativeIdentityLaunchError.admission}
+     catch OwnSpawnError.contentionTimeout {throw NativeIdentityLaunchError.admission}
+     catch OwnSpawnError.mainThread {throw NativeIdentityLaunchError.admission}
+ 
+-  let parent=[stdin.1,stdout.0,stderr.0,request.1,response.0]+(storageRequest.map{[$0.1]} ?? [])+(storageResponse.map{[$0.0]} ?? [])+(signingRequest.map{[$0.1]} ?? [])+(signingResponse.map{[$0.0]} ?? [])
++  let parent=[stdin.1,stdout.0,stderr.0,request.1,response.0]+(storageRequest.map{[$0.1]} ?? [])+(storageResponse.map{[$0.0]} ?? [])+(signingRequest.map{[$0.1]} ?? [])+(signingResponse.map{[$0.0]} ?? [])+(protectionRequest.map{[$0.1]} ?? [])+(protectionResponse.map{[$0.0]} ?? [])
+   let handles=parent.map{fd->FileHandle in owned.remove(fd);return FileHandle(fileDescriptor:fd,closeOnDealloc:true)}
+   let process=NativeIdentityServerProcess(pid:pid,handles:handles,exited:exited)
+   observed(process)

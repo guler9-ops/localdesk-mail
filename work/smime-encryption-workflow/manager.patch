@@ -1,0 +1,48 @@
+--- a/outputs/Outlook-Mail.mjs
++++ b/outputs/Outlook-Mail.mjs
+@@ -1,3 +1,7 @@
++import {consumeEncryptionSendGrant} from './NativeProtectionClient.mjs';
++import {createSmimeProtectionMimeTools} from './SmimeProtectedMime.mjs';
++import {scanMailMimeEnvelope,classifySmimeEnvelope} from './MailMimeEnvelope.mjs';
++const protectionMime=createSmimeProtectionMimeTools({scanMailMimeEnvelope,classifySmimeEnvelope});
+ import {consumeNativeSendGrant} from './NativeSigningClient.mjs';
+ import {consumeSignDispatchClaim,signingDigest} from './SignDispatchJournal.mjs';
+ import {createSmimeMimeSnapshot} from './SmimeMimeSnapshot.mjs';
+@@ -1172,6 +1176,13 @@
+    if(!result.ok)throw new Error(readableError(result));
+    return Buffer.from(result.eml,'base64');
+   },
++  prepareSmimeReadSource(input){
++   if(!input||typeof input.id!=='string'||typeof input.accountSource!=='string'||typeof input.connectionRevision!=='string')throw new Error('Wähle ein aktuell verbundenes eigenes Empfängerkonto.');
++   const config=accounts.get(input.id);if(!config)throw new Error('Verbinde das eigene Empfängerkonto erneut.');
++   const check=()=>{if(accounts.get(input.id)!==config)throw changedConnection();checkRemovalBinding(input.id,input);const account=summary(input.id,config);if(account.needsReconnect)throw changedConnection();return account};
++   const account=check(),source=Object.freeze({id:account.id,email:account.email,source:account.source,connectionRevision:account.connectionRevision});
++   return Object.freeze({source,assertCurrent:()=>{check();return true}});
++  },
+   async prepareSmime(input,{signal,owner,draftDigest,resourceDigest}={}){
+    if([owner,draftDigest,resourceDigest].some(v=>!/^[a-f0-9]{64}$/.test(v||'')))throw new Error('Die manuelle Entwurfsbindung fehlt.');
+    if(typeof input?.accountSource!=='string'||typeof input?.connectionRevision!=='string')throw new Error('Öffnen Sie das Absenderkonto erneut.');
+@@ -1203,6 +1214,23 @@
+    let sentCopy,googleReconnectRequired=false;if(record.mailbox){try{native.assertCurrent();record.check();const copyConnection=await accountConnection(record.config,'archive-sent');native.assertCurrent();await assertYahooConnection(copyConnection);native.assertCurrent();record.check();const copy=await run({action:'archive-sent',config:copyConnection,mailbox:record.mailbox,messageId:record.messageId,sentDate:record.sentDate,sentWireBase64:payload.wireBase64,sentWireSha256:payload.wireSha256});native.assertCurrent();sentCopy=copy.ok?'saved':'unconfirmed'}catch(error){sentCopy='unconfirmed';googleReconnectRequired=error.mailReceiveIssue==='google-reconnect'}}
+    return {email:record.source.email,messageId:outcome.id,refused:outcome.refused,...(record.message.senderName?{senderName:record.message.senderName}:{}),...(record.message.replyTo?{replyTo:record.message.replyTo}:{}),...(outcome.deliveryReceipt?{deliveryReceipt:outcome.deliveryReceipt}:{}),...(outcome.providerAccepted?{providerAccepted:true}:{}),...(outcome.sentCopy?{sentCopy:outcome.sentCopy}:{}),...(sentCopy?{sentCopy}:{}),...(googleReconnectRequired?{googleReconnectRequired:true}:{})};
+    }catch(error){if(!dispatched)error.smimeSendNotStarted=true;throw error}
++  },
++  async sendEncrypted(prepared,authorization,dispatchClaim,{signal}={}){
++   let dispatched=false,native;try{
++   const record=privatePreparedSmime.get(prepared);if(!record||record.accounts!==accounts||record.consumed)throw new Error('Dieser verschlüsselte Versandauftrag ist nicht verfügbar.');record.consumed=true;
++   native=consumeEncryptionSendGrant(authorization);const request=native.request;record.check();signal?.throwIfAborted();
++   const snapshot=record.snapshot,envelopeJSON=JSON.stringify(record.envelope),envelopeDigest=signingDigest(envelopeJSON),sourceDigest=signingDigest(JSON.stringify(record.source));
++   if(request.accountID!==record.source.id||request.accountSource!==record.source.source||request.mailbox!==record.source.email.toLowerCase()||request.pairedOwner!==record.owner||request.draftDigest!==record.draftDigest||request.mimeDigest!==snapshot.rawSha256||request.entityDigest!==snapshot.entitySha256||request.envelopeDigest!==envelopeDigest||request.envelopeJSON!==envelopeJSON)throw new Error('Die native Verschlüsselungsfreigabe passt nicht zu diesem Entwurf.');
++   if(!/^[a-f0-9]{64}$/.test(native.protectionDigest||''))throw new Error('Die native Verschlüsselungsquittung fehlt.');
++   const sealed=snapshot.attachSealedEntity(protectionMime.encryptedEntity(native.cms),{kind:'encrypted'}),identityDigest=native.protectionDigest;
++   await consumeSignDispatchClaim(dispatchClaim,{owner:record.owner,resource:record.resourceDigest,sourceDigest,draftDigest:record.draftDigest,mimeDigest:snapshot.rawSha256,envelopeDigest,wireDigest:sealed.wireSha256,identityDigest});
++   await native.assertCurrent();const connection=await accountConnection(record.config,'send',signal);await native.assertCurrent();await assertYahooConnection(connection);await native.assertCurrent();record.check();signal?.throwIfAborted();
++   const payload={wireBase64:sealed.wireBytes.toString('base64'),wireSha256:sealed.wireSha256,sender:record.source.email,recipients:[...new Set([...record.envelope.to,...record.envelope.cc,...record.envelope.bcc])],messageId:record.messageId,sentDate:record.sentDate,requestDeliveryReceipt:record.message.requestDeliveryReceipt===true};
++   dispatched=true;const outcome=await run({action:'send-sealed',config:connection,sealed:payload});
++   if(!outcome.ok){const error=new Error(readableError(outcome));if(outcome.stage==='smtp'&&['recipient','auth','certificate','starttls'].includes(outcome.kind))error.mailSendRejected=true;throw error}
++   let sentCopy,googleReconnectRequired=false;if(record.mailbox){try{await native.assertCurrent();record.check();const copyConnection=await accountConnection(record.config,'archive-sent');await native.assertCurrent();await assertYahooConnection(copyConnection);await native.assertCurrent();record.check();const copy=await run({action:'archive-sent',config:copyConnection,mailbox:record.mailbox,messageId:record.messageId,sentDate:record.sentDate,sentWireBase64:payload.wireBase64,sentWireSha256:payload.wireSha256});await native.assertCurrent();sentCopy=copy.ok?'saved':'unconfirmed'}catch(error){sentCopy='unconfirmed';googleReconnectRequired=error.mailReceiveIssue==='google-reconnect'}}
++   return {email:record.source.email,messageId:outcome.id,refused:outcome.refused,...(record.message.senderName?{senderName:record.message.senderName}:{}),...(record.message.replyTo?{replyTo:record.message.replyTo}:{}),...(outcome.deliveryReceipt?{deliveryReceipt:outcome.deliveryReceipt}:{}),...(outcome.providerAccepted?{providerAccepted:true}:{}),...(outcome.sentCopy?{sentCopy:outcome.sentCopy}:{}),...(sentCopy?{sentCopy}:{}),...(googleReconnectRequired?{googleReconnectRequired:true}:{})};
++   }catch(error){if(!dispatched)error.smimeSendNotStarted=true;throw error}finally{if(native)try{await native.finish()}catch{}}
+   },
+   async send(input){
+    const config=accounts.get(input?.id);

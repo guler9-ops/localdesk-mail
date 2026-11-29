@@ -1,0 +1,3676 @@
+{
+  "project": "localdesk-mail",
+  "format": 1,
+  "sourcePreview": true,
+  "baseline": "Version36-derived source; public neutral icons, empty default mailbox, neutral browser title and recomputed source identity",
+  "personalDataIncluded": false,
+  "compiledAppIncluded": false,
+  "originalBinaryMatchesThisDerivative": false,
+  "publicCleanBuildVerified": false,
+  "syntaxCheck": {
+    "checkedFiles": 435,
+    "productImportsOrRuntimeExecution": false
+  },
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "sha256": "ef5f1f2ea45ca30767000613e82dd0a32041fc8f12ee240af8a42b3cf9875947",
+      "bytes": 1355,
+      "mode": 420
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a",
+      "bytes": 27,
+      "mode": 420
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "c5ee12bce88f9a834da7f4619234961098e8d6a0e907dbe46972cc1bea981eea",
+      "bytes": 419,
+      "mode": 420
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "1c92fa7ca4580cb2345a166b79a68f81e462b3b7c0d5a1b05ed03826c2a79bce",
+      "bytes": 836,
+      "mode": 420
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c3234547c287a27f389b3aca5868cca6856c786e5f6a3b70d6bf1a24d56cc8ee",
+      "bytes": 1067,
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "sha256": "9d7582eadbbf9d2fd0f98cb4ee37d7c77f0c8c44ba3a16ab3d45e2adcb3de7ae",
+      "bytes": 3250,
+      "mode": 420
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "1d9abce12711f0339b4c52202063c556f14a38f5e3b6b1974fb958f56e1c3715",
+      "bytes": 591,
+      "mode": 420
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "c12807fac40dabd979ccc7bb2d1e5dcdba68cf0e899136d6586f9e0d89d9d999",
+      "bytes": 7851,
+      "mode": 420
+    },
+    {
+      "path": "docs/BUILD_STATUS.md",
+      "sha256": "bcded2d06c4a52f8ac6cdfcd00cf23b0774ce84f465a02c829c199bb8b06be8d",
+      "bytes": 1620,
+      "mode": 420
+    },
+    {
+      "path": "docs/PRIVACY.md",
+      "sha256": "876c527b0a541a369a3bad65c12cbd9ed42f470b4572f54b8b2fbb4bbd4c4522",
+      "bytes": 1209,
+      "mode": 420
+    },
+    {
+      "path": "outputs/AvailabilityApi.mjs",
+      "sha256": "09d16bf2b86bd1d781b1392eb108d0d2fcbcec839fd4b7c7e444d0bf188fa4fd",
+      "bytes": 15233,
+      "mode": 420
+    },
+    {
+      "path": "outputs/CalDavSingleEditProof.mjs",
+      "sha256": "dbef32636f3ba9d79d6cd4657528de2b733efbab03851e7b3d53205e596b3b95",
+      "bytes": 2030,
+      "mode": 420
+    },
+    {
+      "path": "outputs/CalDavSingleEditProtocol.mjs",
+      "sha256": "9d32e3dbc7a1b6a6248224a9a400c2c0fca45b8cbf70e87c505435f48d3630ce",
+      "bytes": 6130,
+      "mode": 420
+    },
+    {
+      "path": "outputs/CalDavSingleEditService.mjs",
+      "sha256": "1405ba2ee6d5c25943f500259be1b821c4867d8583be65c37a3f4a8a6241a677",
+      "bytes": 12924,
+      "mode": 420
+    },
+    {
+      "path": "outputs/CalendarAssetRoute.mjs",
+      "sha256": "7efdf4053df166ab6df3c9e1f436930ee59fe6f83f93702023118f8e50c67ec6",
+      "bytes": 6299,
+      "mode": 420
+    },
+    {
+      "path": "outputs/CalendarRelativeGroups.mjs",
+      "sha256": "d777300d1fe93be83037d97c9deb296ec6caba0ff3e2788a3ee7d0e5331b019b",
+      "bytes": 1156,
+      "mode": 420
+    },
+    {
+      "path": "outputs/CardDavContactPhotos.mjs",
+      "sha256": "2e15a799f49792972381bcd128ecff392c1cd6f5c94e0b5a23c18592ad55c177",
+      "bytes": 2659,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ConnectorAdmin.mjs",
+      "sha256": "305a3491fb7a76c8cf283e4ea6c0dbd61d5954ac8def68ad065d08aad6d0de02",
+      "bytes": 2822,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ConnectorClient.mjs",
+      "sha256": "bc15093ba55fc905c195d400609a44994884402c7a87d0cc096ac37ed2ad8d6f",
+      "bytes": 22633,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ConnectorHost.mjs",
+      "sha256": "3a1a30c23f9c942f8fd83fd0b43cc8f87ade72b24f4cdcf9d653f8f7425368c9",
+      "bytes": 4605,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ConnectorProtocol.mjs",
+      "sha256": "c6050bc18efcd8b4e56f579a669fced31f495bff1074748fb3e7184ccda838d4",
+      "bytes": 9212,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ConnectorRoutes.mjs",
+      "sha256": "c0daf415c81ad424b2c034342bb3313be1917463042d1304d38dbf21f756894e",
+      "bytes": 1737,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ConnectorSdk.mjs",
+      "sha256": "94890a2f033b07f9c02f409cfcb5a5f7f5b2c5948bea32fc1a630e1d458a9c63",
+      "bytes": 3155,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ConnectorServer.mjs",
+      "sha256": "f2cddfa06bdc4f1a234197d6ff4d5059f24d03eaa0d455749cb17133708c96d4",
+      "bytes": 14271,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ConnectorStore.mjs",
+      "sha256": "4c4d34e69c5483be46ea2ad2ff56919b2ed207572c6de66bd5882e510aecc98c",
+      "bytes": 14943,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ContactImportApp.mjs",
+      "sha256": "0ce257a0b409a33074da085e9aa767edf0e0b0c476b4588b4df8117806f5ed8a",
+      "bytes": 3886,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ContactPhotoApp.mjs",
+      "sha256": "af88a8e97839d87bd141f9b56938a1f6a5618eef036efb0e94e3fa745a89085f",
+      "bytes": 4259,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ContactPhotoImage.mjs",
+      "sha256": "4ff6e96e9d0af67a6532b22af414aec8cb97a07fc13adf02f4e17a1d2087e1bd",
+      "bytes": 2683,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ContactPhotoStore.mjs",
+      "sha256": "85cefd23a91b6d51af6456725c59e7f5066e1efa76497317217ab56492230b4b",
+      "bytes": 5616,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ContactPhotoVcard.mjs",
+      "sha256": "e07b70e4c4948b3b9b92b7f76b65369612153eb54e2686c5dfe1a90ab3d61cbc",
+      "bytes": 3448,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavCalendarTitle.mjs",
+      "sha256": "29fce01151f966f7e23b0d3826f3089272a53608dbd6a7e69618c5908713316d",
+      "bytes": 147774,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavDiscoveryDns.mjs",
+      "sha256": "64fee23447977fd389e89d6088999811c074d96b4633404ab11012460f312152",
+      "bytes": 6191,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavFreeBusy.mjs",
+      "sha256": "3c70de270438c43ad468fb051d4b215e8c02b686b93f87d0fec2693bf7d7503e",
+      "bytes": 11208,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavNativeReminderTargets.mjs",
+      "sha256": "8b93ea431fb7dd4fbe5a851fdb2458d3f6810c9cbf62a7e199465dd731037996",
+      "bytes": 9958,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavSourceWrites.mjs",
+      "sha256": "94444ea97e218458264c633f8db2aea6c3bd475f8bb7f28ffebcc6069e894ef9",
+      "bytes": 18365,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavSyncJournal.mjs",
+      "sha256": "eed393e7500ae538bf5b9bbf7fd8346aa0d1f17cdf23358537acb3cdf8b63765",
+      "bytes": 6309,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavSyncPlan.mjs",
+      "sha256": "a54ed0bc97bdc05986a92ac1b9fcbab94b59014b351409772fcc148392ecbf7d",
+      "bytes": 4976,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavSyncRun.mjs",
+      "sha256": "837ece646cbbf30457a49ab1988b2c07c2783049628899e1465f4e704ceab959",
+      "bytes": 3762,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavSyncSession.mjs",
+      "sha256": "7eae7a9dbe2ce7b799822544cc92ece3ba9a8788926165d1b2cb817f2bccf9ed",
+      "bytes": 2792,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavVcardPrimaryField.mjs",
+      "sha256": "f0c9ef6b4f551d75d6c569f761133b7113a1a14eca58dce6c5659f604db873c8",
+      "bytes": 12372,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavWriteContext.mjs",
+      "sha256": "6132a3eb526341c19734a09b4bf46830c2a0d347ba929b349374fd4c60db225e",
+      "bytes": 10004,
+      "mode": 420
+    },
+    {
+      "path": "outputs/DavWriteReceipts.mjs",
+      "sha256": "b9800ea25e0f03dec0b71a16af03ce16c223e88a1ceb76ccaceea12d2bd2652b",
+      "bytes": 11516,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailApp.mjs",
+      "sha256": "3bff8fa130c4efdf01c0834560b377199ffe731c037c1934d702ce3437dc78e4",
+      "bytes": 5633,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailCleanup.mjs",
+      "sha256": "694d2d835f08aaf59a8ea0de6951931e34d72e70ad9cb1e0b05c884800e286dc",
+      "bytes": 2180,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailFolderJournal.mjs",
+      "sha256": "5baab28738158d9b0888d61290e9e7150f6693ea36f639341f538556d6ca134d",
+      "bytes": 10297,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailFolderTree.mjs",
+      "sha256": "42fec541bddcd72d7e740731bbc77dd2ea3a58879d906931f0d2773f549d0b7d",
+      "bytes": 8113,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailFolders.mjs",
+      "sha256": "a39cb3149aff7997dd56e03931684ebcb7485f3269b4d4d247858d4c30ef665f",
+      "bytes": 14224,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailJmap.mjs",
+      "sha256": "cb5becdb3dcb35ea009304c4bfa04b9a5f5339ef1dc26439269536d20faf1901",
+      "bytes": 15017,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailLifecycle.mjs",
+      "sha256": "9cd5cd355beea6f6d9c063849e96f018dd075a0069c584322cf2239d542116af",
+      "bytes": 5077,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailMail.mjs",
+      "sha256": "d75073d48d185d26f2e9732c6d9f8e039161f93d64c81181ca01ea33c8987f42",
+      "bytes": 12013,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailOAuth.mjs",
+      "sha256": "72486a05a212142b7d82449b9ba895da95b4d203ac28aecbc3a91db338e27de2",
+      "bytes": 19026,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailProvider.mjs",
+      "sha256": "9402910f1167447fa1a6015594c44be59fd171d761982d14953e46b2c8b22a05",
+      "bytes": 6306,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailRoutes.mjs",
+      "sha256": "b9305663df4e901e8d55486edc5ea8db20101c8df2c20c81bc8083f11df3c1cd",
+      "bytes": 8939,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailSealed.mjs",
+      "sha256": "e3138cb8278963200e724c56092d607e26fb668e3543655fd6bd78fcbea345b0",
+      "bytes": 6466,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailSearch.mjs",
+      "sha256": "62be6cd77ef19af46de2548e16417f3201631b3775268b3a53f0415e70d41bd7",
+      "bytes": 8333,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailSessionVault.mjs",
+      "sha256": "6b395c89c8788434b76a88a9c686fc8cb3467fda5ca48d6a14dbbd1958afd3b9",
+      "bytes": 1322,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailSubmission.mjs",
+      "sha256": "9261e8ec361d429c59ccd141f91e11f49782cc4434bce1aec6b537892e044c24",
+      "bytes": 13203,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailSubmissionJournal.mjs",
+      "sha256": "9d2c630a11890b84e5106227ce3c3296fa7e201e4ef8b7aa204f9611c9d8ac33",
+      "bytes": 6759,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailTransferJournal.mjs",
+      "sha256": "62570ccc59e62d52c688527e7167cc31e6acdad9dc15590ba59a18f2030b4470",
+      "bytes": 13319,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FastmailTransfers.mjs",
+      "sha256": "3e1f9d9bb255f7d94334ce6a1b6eca825b58f2cbdc6efcca8289d277564f9481",
+      "bytes": 14193,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FolderListPage.mjs",
+      "sha256": "aa7b9cedc06b7bed02d39986841e5f9078e11880e98e0beda2995f60a2dc1584",
+      "bytes": 5800,
+      "mode": 420
+    },
+    {
+      "path": "outputs/FreeBusyWire.mjs",
+      "sha256": "0d6dbb5c698f5f200589fa8692aa3af4409ebdb2dd9467841b97b35e9eb05c0e",
+      "bytes": 1724,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GmailVacation.mjs",
+      "sha256": "e115cc3b83c14ee417d24e1cae7dd87a38b0188dba16727232b7058015e895c5",
+      "bytes": 11083,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GmailVacationJournal.mjs",
+      "sha256": "41bbf7d83fe32acebadceba2534323af68ef84056312ffd01504a817c2a74840",
+      "bytes": 6367,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GmailVacationManager.mjs",
+      "sha256": "76b6c49ee2af19ba17bdc945f8cc97a94f00f2a6fe80ef4fbd59d3e3457ee369",
+      "bytes": 8304,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GmailVacationOAuth.mjs",
+      "sha256": "26f9364b9bd2e1545c4316c67f90f0cabd67382d1bc935ab15bd3515ad6f4932",
+      "bytes": 11683,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleCalendarApi.mjs",
+      "sha256": "d04090821e9034f54e1bb69f6b604fd0c5236dcf71a9b5cab8f2dc304261b78d",
+      "bytes": 29753,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleCalendarEdits.mjs",
+      "sha256": "ab53819cf5656f737b7ca027b61f66f508e0223bc4fab70be8a1a42177b45eff",
+      "bytes": 23064,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleCalendarGuests.mjs",
+      "sha256": "503a594f2bb7f2bd78153958482a526463580ffa463a3e717bc13a84c699755b",
+      "bytes": 13220,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleCalendarOperations.mjs",
+      "sha256": "a834a0b26ff334c2b20102549e499133e4133306960afa4a2de6f775706c919f",
+      "bytes": 22186,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleCalendarRecurringCreate.mjs",
+      "sha256": "7f469711e182dd18cc7e5546174d2cc3ef707bc74d1a9afd28b00664b4b71d35",
+      "bytes": 18753,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleCalendarRsvp.mjs",
+      "sha256": "b79d8a3997341e9429f24aa72f3dfde9d553ad234c927676c1f9e3cc2a91520e",
+      "bytes": 16093,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleCalendarSeries.mjs",
+      "sha256": "09fdffe53e371122d36b648da8540e21c07f61606a41f04cc88a8920638adf6f",
+      "bytes": 21981,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleCalendarSeriesDelete.mjs",
+      "sha256": "eb980675c68708613452e635d7b9569beabeb4358819abbfd245262c5b617b1e",
+      "bytes": 29677,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleCalendarSeriesSplit.mjs",
+      "sha256": "312895b0e5ea2cfa6ea4b42d32f08aaeb05f2945022cd10c210c6cf50d462a59",
+      "bytes": 33056,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleCalendarSeriesTiming.mjs",
+      "sha256": "07a9b08c69e4cae9b6f2822c501561ec4cd232c483d1983363517f992c13635a",
+      "bytes": 21204,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleCalendarSplitExceptions.mjs",
+      "sha256": "bc4a93f7ad12d33b4a98052099f7456d2589514e0f59ac71e519a42ec5bb431d",
+      "bytes": 37581,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleContactPhotos.mjs",
+      "sha256": "459ee74cb9508c8e07d12230c0f811df4f390d88dafdc51951b70375c4c466a9",
+      "bytes": 18266,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleContactsImport.mjs",
+      "sha256": "6088d191825214be65634d8996d21c91952e329cf782cff70391a5e5eb48b718",
+      "bytes": 20262,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleEditHistoricalNotes.mjs",
+      "sha256": "2b38a79ac733d97a28941c13c8e31eb32e2eb735292e0f27e586809f5942a5d5",
+      "bytes": 4325,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleEditJournal.mjs",
+      "sha256": "eb1ddae4de836e523dea9e996024b83005d1ca674786c6e84d0660eaece02751",
+      "bytes": 12379,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleEditRecoveryMethods.mjs",
+      "sha256": "8c311a4ae9eca1026390a5b1ad78dc3545507c9950f80e7a0ad1c8030a324416",
+      "bytes": 6935,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleFreeBusy.mjs",
+      "sha256": "6b7e3bc3092e0e38e601b821bd32a3b439925eba443171753b02366a954b17ef",
+      "bytes": 6037,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleFreeBusyManager.mjs",
+      "sha256": "c7ac4cce87e71d72007a2f08bb79542b4ee1de35aa2b497b561975819c59bff8",
+      "bytes": 9356,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleFreeBusyOAuth.mjs",
+      "sha256": "f11a93afc7bccd6f85f056f9aa98799b659926b0b6c6dfb3a9fbba7cb920f22b",
+      "bytes": 13452,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleGuestsJournal.mjs",
+      "sha256": "9b44851eec7e612dd93b1eb466292f5a2facbc33fd00c87d430537870b8b06e9",
+      "bytes": 8135,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleGuestsPlan.mjs",
+      "sha256": "2344b00770a2b1342e64f10ee52c81781c32601d575c8a5e6f58db4f70ee2012",
+      "bytes": 5412,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleOperationJournal.mjs",
+      "sha256": "853ea4028991b60466ed07db0f159fff00f28c9c55febeaa25ee35f86cb50f65",
+      "bytes": 13005,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleRecurringCreateJournal.mjs",
+      "sha256": "4dc7e3ff9397c4d5367dbaca663eee08f4bca602b6e195d6c08929fcc04d487e",
+      "bytes": 11992,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleRecurringCreatePlan.mjs",
+      "sha256": "f720b64265ce6887c7d108ac58617eba9586bed5f58965ce53d406effab0c7ac",
+      "bytes": 13904,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleRsvpJournal.mjs",
+      "sha256": "d2855931b66d4ddc9abf7d3db3b3ea497da598c4c7d9aa4a3b39d4234a2d0679",
+      "bytes": 8377,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSeriesDeleteJournal.mjs",
+      "sha256": "d73e3c1cc004f6772a651869f2ffe023dc4dde031890eee2c06ae088940053da",
+      "bytes": 11649,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSeriesJournal.mjs",
+      "sha256": "2efd7629c4d3ae3cfe26e93e99dcfddfaf503db6aff024b3ae9ab6a216423be0",
+      "bytes": 9146,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSeriesPlan.mjs",
+      "sha256": "322cf284876eee879bb574adbbb67f970e493465e76d231983c620b6330f0067",
+      "bytes": 6029,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSeriesSplitJournal.mjs",
+      "sha256": "5a1cecbc21635810804b88ccfe8d889b3402eff347583738ca693b1f87580d9f",
+      "bytes": 17038,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSeriesSplitPatterns.mjs",
+      "sha256": "c604441dfaae297aa229ad677a9fb76877d5dba42e41a91a54d5e850b596a91f",
+      "bytes": 15317,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSeriesSplitPlan.mjs",
+      "sha256": "ef7a5f16123a96ba0eb49dcb188dad048b6ccd77e018aea7861b287624b076e9",
+      "bytes": 11303,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSeriesSplitReader.mjs",
+      "sha256": "1723413eed0b0c532ffe36c5f2bf53199971b7bd919a1c0a8f344cfc80031af4",
+      "bytes": 9078,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSeriesTimingJournal.mjs",
+      "sha256": "33fcaa9f2b90b1c2f8aa6f2b7ab0f6e10ceb2aa8b14608779691f75187d1c04b",
+      "bytes": 10420,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSeriesTimingPlan.mjs",
+      "sha256": "183763df4deb32e851795fc60a76326f6a79abb18e09c8386dba3f954c6dd145",
+      "bytes": 10622,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSeriesTimingReader.mjs",
+      "sha256": "ac2b76064024ce4afc92b96c7906b25a25414ae680571f0633d1bcbb35ec2878",
+      "bytes": 6241,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSingleEditMethods.mjs",
+      "sha256": "875de62d294cda4148658cd9677b94a8e1ae27f2903e94a09991f5b7375ee51e",
+      "bytes": 2489,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSplitExceptionsJournal.mjs",
+      "sha256": "ca416fd283d20229e4afc2f969d1cd157bfa4b169302b93baaf2c8c8cca54b44",
+      "bytes": 20794,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSplitExceptionsPlan.mjs",
+      "sha256": "803bdfef0c25d4642b5b9c64019cd17cb827664aed9ed375cc3d2c72bd34f986",
+      "bytes": 8219,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSplitExceptionsPrefix.mjs",
+      "sha256": "2b652ce6e01d4e47578988d8e20d6a4b1a9611fca0a9c768487939dcb8e5208c",
+      "bytes": 5619,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSplitExceptionsReader.mjs",
+      "sha256": "4865a7969e0af152681b3170d62d38b8edd8fc8f29d0742057ad5820f3bfce25",
+      "bytes": 11287,
+      "mode": 420
+    },
+    {
+      "path": "outputs/GoogleSplitExceptionsRoutes.mjs",
+      "sha256": "43594c3df473cdb4d677564e3dc8b77461f2979f5a42cd788d521ee0542807ad",
+      "bytes": 2147,
+      "mode": 420
+    },
+    {
+      "path": "outputs/InstagramInbox.mjs",
+      "sha256": "460c1413f40fd64960cdca922703118283d1691dc19d4d9cabfca70d9108c726",
+      "bytes": 12040,
+      "mode": 420
+    },
+    {
+      "path": "outputs/KernelLeaseOwner.mjs",
+      "sha256": "6ae02b4079fae3d5cd15a5a14c180ec40efd2042243443718cc71f2d7d990bcd",
+      "bytes": 3701,
+      "mode": 420
+    },
+    {
+      "path": "outputs/LegacyCbcMime.mjs",
+      "sha256": "fc91c7e33019fcafd5d78c8342c39110e4b0645f78c09a2ff49fd1c01dc908b8",
+      "bytes": 3485,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailApiOwnerJournal.mjs",
+      "sha256": "eeb34142c83ae778dc9756cade49403642b8deee26b6649209358ccc410bd34f",
+      "bytes": 3094,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailDkimVendor.mjs",
+      "sha256": "9c427dc1e1de3550ca6d917be4a527dbde19be7eb0edab47a373a82a1aecd2da",
+      "bytes": 1594424,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailHostedAutoconfig.mjs",
+      "sha256": "cea98df4913fbeb3d7d70927af4ad3c75473e0acac0d2e487d183db92806aa77",
+      "bytes": 20036,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailInlineAssets.mjs",
+      "sha256": "107379b4dfacb2dcba81eaf594f88e2396b191e2cc8307ec0b3f18113a334735",
+      "bytes": 3496,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailListHeaders.mjs",
+      "sha256": "7d8163b6fc4cb7267bd7afed1190d5368fb7a0221427548210170f2974fa31e4",
+      "bytes": 4414,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailMimeEnvelope.mjs",
+      "sha256": "b839e3231f8e584bbf7e9edcff22e73140759a467db1187f297e189f7214226a",
+      "bytes": 46092,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailOneClickHttp.mjs",
+      "sha256": "d8a3f3fdf600c52b4ab61a062941ecc49ea3162c46dd99797b835cf1dccb8e6a",
+      "bytes": 6876,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailOneClickVerifier.mjs",
+      "sha256": "a527f25137ae8ebf677a8de162f93e854e8a44ce175481f9c6ce37582a06400c",
+      "bytes": 6191,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailOriginalStore.mjs",
+      "sha256": "727644a6db450f2a198ef9a4e5aae51824251f694048e3b85fc616a77f3d22e3",
+      "bytes": 5215,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailRuntimeProbe.mjs",
+      "sha256": "fe2a8ee6e99061168c6d3ac14921e49dc818c29986b35dc6f33c6e2f503e4cd2",
+      "bytes": 3425,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageApp.mjs",
+      "sha256": "b91c8aa64ea17f7eb527a165c69d7d3cde360e8d915aa5a17a691d77bcc5cfe9",
+      "bytes": 1638,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageAssetRoute.mjs",
+      "sha256": "079493515df02b3a3b34a5f34269947e35d7af467d89241960b7675cbda2ac99",
+      "bytes": 10116,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageBootstrap.mjs",
+      "sha256": "78056ae9fc759540d8d94b7ac825e7065ec7ebe2aa0a10fab2212799430cd59b",
+      "bytes": 967,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageConfiguration.mjs",
+      "sha256": "78bd1acccb69224f147b4901bb738874f5d85847a028b8e3768c6262fbee19f7",
+      "bytes": 2179,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageFolderJournal.mjs",
+      "sha256": "f9447b5abdb1ea702ec51543f9358da5801944ce656c70ead1d60e3ed1d18ae6",
+      "bytes": 5157,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageInspection.mjs",
+      "sha256": "00ae49ee39d68b2cea38907d3700bd6a0e846f0431d8a607e1e67742585825e1",
+      "bytes": 5835,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageJointContext.mjs",
+      "sha256": "7eb7cb891fe0c4432a8ebac2536e3d7fe2e19cacbe36a6e727aeb870d5f9d3a7",
+      "bytes": 4522,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageLegacySchema.mjs",
+      "sha256": "31f545ccff601519facd3a083945fa29e91a84207ba873ad1206ec1bf610ebe7",
+      "bytes": 3302,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageMigration.mjs",
+      "sha256": "f24f09175f5a4fc00b88d58185795f0f4ee6541bd707f34b94b2183c454a01f6",
+      "bytes": 7078,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageRoutes.mjs",
+      "sha256": "f33e9c8ccfc170a882dff21647ddcdfada668701ed2f7feb01f18ea149d702c3",
+      "bytes": 2358,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageRuntime/BrowserMailStorageConnection.mjs",
+      "sha256": "5393b1557eaa349e21ae71a31ab28a1c28e672446c4033706b00a8c24704a8e1",
+      "bytes": 6639,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/MailStorageBrowserBootstrap.mjs",
+      "sha256": "c18bc641495be4d9027128a658dea77a69a70961de002bab06fea7141b9068e6",
+      "bytes": 4422,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/MailStorageFrontEntry.mjs",
+      "sha256": "077bae5b00fec74eeced1252039ee5e08ffbc8e564b632d4289f11a3e90c9f26",
+      "bytes": 2211,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/MailStorageNativeHost.mjs",
+      "sha256": "eb235a6c331de12e68677fee4fa6e124c1b84c120bc3fc2b2091b3a3bb5fca67",
+      "bytes": 8209,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/MailStoragePagePrelude.mjs",
+      "sha256": "78ed13bc5baa4c3b44877c34cb5fc2c1c2c28c9106e013757a718a2db8891909",
+      "bytes": 28162,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/NativeBuildTransitionStartup.mjs",
+      "sha256": "863e399f24a6426ef364581d78c297fcf3385cd41c5797f409d869270a341a37",
+      "bytes": 3090,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/NativeBuildTransitionTransport.mjs",
+      "sha256": "562eea4d70966d1d0f1874b244fe7a018ab50b3ae708581981578c63567b91e1",
+      "bytes": 6040,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/AccountWorkflowRunner.mjs",
+      "sha256": "80caaa92af774d79a89ebeb523526a7ef5e1899d79c342b3a8123846dfea8937",
+      "bytes": 3424,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/AvailabilityApiWorkflow.mjs",
+      "sha256": "d49fb5b0e956b5947b93ac69d28cf725bff51ceb8c9d88696eaa1cc73f84f6c1",
+      "bytes": 3998,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/BrowserSourceCensus.mjs",
+      "sha256": "f17daed1474966242479514336b05e545a7c7965f8c624e1321319455c943d58",
+      "bytes": 767,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/CalDavCreateReceipt.mjs",
+      "sha256": "cd51aba2a759a26f853f021eee99bf0ba318046a62908c6ad852e8a4a2c438c6",
+      "bytes": 8014,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/CalDavEditReceipt.mjs",
+      "sha256": "131b1b296b9311fde3d20557a60328da7e016f961fc13e01ecbf77e1d471d1e5",
+      "bytes": 8611,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/CalDavEventCreateWorkflow.mjs",
+      "sha256": "fcad271625568d10f858ffee23a884a7a125ec796df8732c6a53cbd68209625f",
+      "bytes": 13168,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/CalDavSingleEditProtocol.mjs",
+      "sha256": "9d32e3dbc7a1b6a6248224a9a400c2c0fca45b8cbf70e87c505435f48d3630ce",
+      "bytes": 6130,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/CalDavSingleEditWorkflow.mjs",
+      "sha256": "6c40040337ae8596b36892ce7624049a754e2531361cd77b3a507f6185c8d6e9",
+      "bytes": 16741,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/CalendarAvailabilityWorkflow.mjs",
+      "sha256": "df9f6a79cffc08cf08352e59fa3ef8f2965d1789fcd02ff8eab7300243263d5a",
+      "bytes": 5141,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/CalendarMailFiling.mjs",
+      "sha256": "9be462bcfdde9d32190c26e6297a8b4dd8384ee5ee51bd4db3f1d32b23cd1eb5",
+      "bytes": 2869,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/CalendarTargetsReadWorkflow.mjs",
+      "sha256": "b79b098e8940513bf2a73012e1be17263df9d20459618fd02b41093f3c050cc2",
+      "bytes": 5480,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/ChunkImport.mjs",
+      "sha256": "fe4100dd9cc8ed8690d567ac1c46eb4942be9d3b56240394360e11becd459369",
+      "bytes": 10634,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/ChunkImportProgress.mjs",
+      "sha256": "5275078199c2750c926b3d4f683f7fcba505774e817aeaccef3da989f639aa80",
+      "bytes": 1085,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/CoordinatedDriverBinding.mjs",
+      "sha256": "5e8ec3af7a3bcf7c75cd8dadcbeda53eec0915de7ffa6c6589e29b93c223b733",
+      "bytes": 5423,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/FastmailReconciliation.mjs",
+      "sha256": "72c9662baa74134fa9c2415152a5e82448b5c954b69c171cd613a30b55917088",
+      "bytes": 6508,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/FastmailSharedFollowup.mjs",
+      "sha256": "c8894533d362047144e03089748b4f747ad84c04ae1f530aa49dc3d3f54864d2",
+      "bytes": 8257,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/FolderRegistry.mjs",
+      "sha256": "762731faf4a4a5e2a00f51873d2dd69b7165ca18c1f171babf689034786b001c",
+      "bytes": 4497,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/GoogleCalendarReadWorkflow.mjs",
+      "sha256": "0c6b10ee637cdc4e4508ed53045b9e6b9b05bc529f4f625fb411d7e4c32823fa",
+      "bytes": 5195,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/GoogleCreateReceiptLedger.mjs",
+      "sha256": "4d407ecf76da0c9aa93e47bf6b6e4466b33656dd7dd9551985aa718cd41bd7c9",
+      "bytes": 7892,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/GoogleEditReceiptLedger.mjs",
+      "sha256": "6b262343a15a12c6aba9363365861f47f994d602b1999bfd4160e7efa69b64af",
+      "bytes": 7922,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/GoogleEventCreateWorkflow.mjs",
+      "sha256": "877436fb3b02ef6e2815a64265a96e88e770b5c24f5fa487ca16a5268cc7e8b4",
+      "bytes": 15784,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/GoogleSingleEditWorkflow.mjs",
+      "sha256": "3915cf21073d99546207e2d1727d0c2a9bd01f5e7c74f65deb5d40ff5504df1a",
+      "bytes": 17666,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/JmapReconciliationCore.mjs",
+      "sha256": "3b6e75daa80b0fb712ac8a1416b369da5d9b00cf845ed7f16ec03960192195be",
+      "bytes": 14041,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/LegacyComposerQuiescence.mjs",
+      "sha256": "cd5f7f2fe01792d4cb32efb16056b36c33f9b4770dcd6655fdc8c4fc4193499d",
+      "bytes": 6898,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/LegacyMailStorageRuntime.mjs",
+      "sha256": "a92dc813861ed60922fc0d59ef42a086d2391e7a3fdbaad8d868ba2fa4dc5d11",
+      "bytes": 4281,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/LegacyQuiescer.mjs",
+      "sha256": "d0e78471311b1000a6906c7702c20347486b105237df12776327496fe2d85c59",
+      "bytes": 4009,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/LegacySnapshotReader.mjs",
+      "sha256": "a76480273b13733f47c690dde9dd1dde4491e9c0ce37f6cb3e301b1c04009fb2",
+      "bytes": 1045,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/LegacyWriterBarrier.mjs",
+      "sha256": "84aa8fe2be3fa0f9be85b0f76cfb64e3daae51985accf8cbd84875f836dead48",
+      "bytes": 2980,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailActiveApiWorkflow.mjs",
+      "sha256": "6cf5cb3ee308bab06215c689fd8b985238634c40ed3b04742cc09736ccd16fff",
+      "bytes": 1177,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailApiMetadataState.mjs",
+      "sha256": "3743eba1365a716707d128b70c297cba67e3c7e8caa8ecd0cb165cd2d18c4394",
+      "bytes": 4197,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailApiWorkflowRunner.mjs",
+      "sha256": "22566d40d516632eab872ef85384b6e4be24f2633b9f04e9048459b6e9e8e23e",
+      "bytes": 865,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailCategoryRename.mjs",
+      "sha256": "dd41717624f2050d307fed31cca6581abe9d6c1167800b75b42c8be16d5bed69",
+      "bytes": 22250,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailFlagRuntime.mjs",
+      "sha256": "4d56a110166b370a53822f7cc40409a640c7c1d37dd8363d57e74b97d958e87b",
+      "bytes": 809,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailProviderRuntimeBinding.mjs",
+      "sha256": "6d2bd74d5346fb7436da819e7cb26b694cf76514a2ff675498dc763957076f81",
+      "bytes": 4201,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailProviderWriteRuntime.mjs",
+      "sha256": "4ae1b751ea1714ccb8a8bc65885e95f2e3d34d57d8b241b47d022ed8383481c2",
+      "bytes": 3886,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailReceiveBatch.mjs",
+      "sha256": "ec2ef9669329af8e6a8cf74d7754365b7c59900b6fcc6496fb978436c6a5c0b7",
+      "bytes": 4548,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailReceiveWriteRuntime.mjs",
+      "sha256": "accab0992584062d42c723355157c991e2c7455327cdcf9688164c22bfce7c7c",
+      "bytes": 405,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailRepository.mjs",
+      "sha256": "edf886e13610553c4a5189c59d66821230119c55c403029d00f021ffc6536014",
+      "bytes": 69343,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailRulesRuntime.mjs",
+      "sha256": "e9182ab7f3f779bba1ba30a598cce72aad73e36fecce1b215be7bb3d59cd8257",
+      "bytes": 236,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailScheduleRuntime.mjs",
+      "sha256": "ae5183b024c6af1899d876dbd1cd0f6482c13396b5a818362e0c73462c14b6c1",
+      "bytes": 858,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailSendState.mjs",
+      "sha256": "b73fdd2cdf85517415f7203d4716bcf902964b6bf3a554edbe8e46d1c84c02d6",
+      "bytes": 5014,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailStatusSyncRunner.mjs",
+      "sha256": "4f33db3c330ba9224f8509c7043a4840682c44e9960502ac102da28c3f628075",
+      "bytes": 501,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailStorageCoordinator.mjs",
+      "sha256": "592b7181f53c3d778fa5e6240e95186034aa0e43682cdc9bccd9fea2ce919ab3",
+      "bytes": 4048,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/MailSummaryRead.mjs",
+      "sha256": "fc1f2dd2b00a9c0deec12b1a7096998cbedd0bb1167a5c6027f80245471a98cc",
+      "bytes": 12349,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/NativeBuildTransitionFacade.mjs",
+      "sha256": "c91d5487623bb29c337343d1c19fb09b5f209c135cf057a63768f2b221112d9b",
+      "bytes": 8551,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/OAuthPendingSession.mjs",
+      "sha256": "8a550e5df478b33e0e80c41ac5d1d9c08becfed2ffbfec831027dd2cf205536f",
+      "bytes": 4400,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/OriginSourceLease.mjs",
+      "sha256": "5152df7426dd90f165557e2d74995488693f97bffd117098794c6ede13db46a1",
+      "bytes": 19423,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/SenderSweepState.mjs",
+      "sha256": "39806f7a9e61e60db8e3c16c4d6ea54889b56e45045278937ca2ab181d7bf0c2",
+      "bytes": 1328,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/SourceBuildTransition.mjs",
+      "sha256": "418eafed890d9d42868257f8725b1aae155f39cdb426d94483fca1836cf57606",
+      "bytes": 15315,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/SourceLeaseJournal.mjs",
+      "sha256": "9cfc67475ef7a981eb7c5a404a977ae8a0d47893e3a0bfad3391fae333ad3885",
+      "bytes": 8661,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/SourceParticipant.mjs",
+      "sha256": "1b51446a6c6a7f2a14cc33e9b42a78f2c251a4c2069b65de4de813ee993b1e60",
+      "bytes": 2458,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/UnifiedChunkImport.mjs",
+      "sha256": "dc5d817b855efa24fba634c1f66c96491d02258da438e47bfee227d3e8592431",
+      "bytes": 15418,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/UnifiedPagedSnapshot.mjs",
+      "sha256": "b48e8c7722aadb83e4863fe5be4561c68b5678145db744547bf311ed584efe11",
+      "bytes": 6942,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/UnifiedSnapshot.mjs",
+      "sha256": "75d9ebe329ed89c07d53b2991e184fa04eab729ceaa215d1cedb52e3c1d41421",
+      "bytes": 2932,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/UnifiedStartupCoordinator.mjs",
+      "sha256": "1a32a29129c97fd0fa53feef142db5c127fd55bd7793e5ab738670823e972bdd",
+      "bytes": 14990,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-idb-repository/WorkspaceRestore.mjs",
+      "sha256": "bbfd5fa94a23f4da37bb4cd2e0e273f72aa3ce33f4f73d8339cf76fbea4353c4",
+      "bytes": 19687,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/mail-normal-async-drafts/NormalDraftDriver.mjs",
+      "sha256": "ec1c8e7ff3c49958847b111ae9f294209876c35d042956b99f86ddfc5675873c",
+      "bytes": 32031,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageRuntime/manifest.json",
+      "sha256": "6ecfae7d48fca3337beb95c678a5478ee11ee63f808b3bd647870ae6b9efbeb1",
+      "bytes": 10168,
+      "mode": 384
+    },
+    {
+      "path": "outputs/MailStorageTransferJournal.mjs",
+      "sha256": "d060d47b72496ba816fc2f28b9ff435e41a9404de11e632bb0448e0ada5c57c6",
+      "bytes": 8654,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageTransferSchema.mjs",
+      "sha256": "2696f76e0b73a0fa4c5438f5a2670c2110966ed6b136ef32754c8052c7ec5845",
+      "bytes": 4568,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailStorageTreeRowSchema.mjs",
+      "sha256": "101f4765c977193283e6e2015f35e758fcd3b0230984d27956ae03948e87dbea",
+      "bytes": 3034,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailTranslation.mjs",
+      "sha256": "8dab75888db7caed2f5b59ca8c21dfe924321f9fa72a9fd3f46a6b74dd233d6b",
+      "bytes": 19530,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailUnsubscribeApp.mjs",
+      "sha256": "02e3aa9a3ddb0ccda21626930464bcf9bda55dfb8d9b2382c7da8b146c334eb8",
+      "bytes": 1207,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailUnsubscribeJournal.mjs",
+      "sha256": "648c246fec531e067c055df67a733fd32204c4ea988eccbd1444d03484ca3ef7",
+      "bytes": 6683,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailUnsubscribeOneClick.mjs",
+      "sha256": "4043a0d83ab466dc99ea1a35d22cbd16326c3bb6587f3f7ebe97a449896a3faf",
+      "bytes": 11504,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailUnsubscribeRoutes.mjs",
+      "sha256": "5dbdbf2dd342fad15b84cee0115433a3c57060b577e977c87bd7153aad8c4330",
+      "bytes": 4453,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MailUnsubscribeSource.mjs",
+      "sha256": "c0eecb297f9f253e89053c7fdc4bbb432a0fdd659008ac0298806d4103448e5f",
+      "bytes": 1229,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ManageSieveDiscovery.mjs",
+      "sha256": "2b932dddac85d4a014e822472c630a883019d2c5b0e93772ebe593b66cc57927",
+      "bytes": 4109,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ManageSieveInspector.mjs",
+      "sha256": "39c9e88f9369547ea3ac6425618c3424a55308acd927921ccf8a808fcea8b093",
+      "bytes": 6895,
+      "mode": 420
+    },
+    {
+      "path": "outputs/ManageSieveTargets.mjs",
+      "sha256": "e71659de2520f7c94f0e413a2538015a472f68976f8bf6de0a825cc920f880fe",
+      "bytes": 1465,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MessengerInbox.mjs",
+      "sha256": "8271dc20616fd2c7e0f3df7676cb53a6c79e5344933b2cad5bbccb05a88d4894",
+      "bytes": 9315,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MetaInboxPush.mjs",
+      "sha256": "5b9d928020522210765cd6cb986888993d34681f1c0bcbafbef9c8a59ca05504",
+      "bytes": 10090,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MetaInboxPushJournal.mjs",
+      "sha256": "08f46c290676931e9c7c8f61ba0f808f15bdf4b2ede00a9aa05ebf3b4fa354b1",
+      "bytes": 7590,
+      "mode": 420
+    },
+    {
+      "path": "outputs/MetaInboxPushProtocol.mjs",
+      "sha256": "362899d3ab2e30ec16e2e7727ba5e4570ff8637512309c0c8e78082f5d11f226",
+      "bytes": 4502,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeIdentityAccountAuthority.mjs",
+      "sha256": "1a76ecb49c44f8cc66b533f5ab7659c9da500fe2038c50f35563ff04abe5b447",
+      "bytes": 6149,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeIdentityAccountChannel.mjs",
+      "sha256": "07fa9cd80d0b7abcf3e760b03d8154e798b87518ae9eb8812da1e29958f4fdab",
+      "bytes": 6297,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeIdentityBootstrap.mjs",
+      "sha256": "e910ac7549dff04e1223de5f99963f2a76d5896637a25e648b7f573ca430acb9",
+      "bytes": 1751,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeIdentityFDs.mjs",
+      "sha256": "fac5321a6b107c3fc02d6c1300f07f0c26c75d599f6781731a1ac8ad45e2f4fa",
+      "bytes": 517,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeMailApiBootstrap.mjs",
+      "sha256": "56a099885590c34e569e8ce19a7e3d385084e7447525961090e6ff526b2bae3f",
+      "bytes": 2634,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeMailApiControl.mjs",
+      "sha256": "ecd73bc243c0e8337c4ae596a7861aa0ba17ae7f997b82376d6babc1d56000e0",
+      "bytes": 2645,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeMailApiOwner.mjs",
+      "sha256": "5597eb5579ed62db3e480ee7258c2c94885366c2479aeabc68dad84d30110c59",
+      "bytes": 10911,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeMailApiOwnerFDs.mjs",
+      "sha256": "b18ea7b628644a4ad96c5d98b6483cb3a0513b60bc5651ad0e681ec216870ace",
+      "bytes": 800,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeMailProfileBuild.mjs",
+      "sha256": "da45482b6f758d4cad739301a73d496216b8f13eb790472d98c183dd2db4e9e1",
+      "bytes": 278,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeMailProfileDocument.mjs",
+      "sha256": "e277aa94cd0520fbb9d42780d2712fda2029831a037b5540882ed36a7a0f4f29",
+      "bytes": 1218,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeProtectionBootstrap.mjs",
+      "sha256": "23e0d1d54d21e1a60104956346f19f8498da785c6fad94b8a578a514cc82ebfc",
+      "bytes": 383,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeProtectionClient.mjs",
+      "sha256": "0ee6706f145cf87bd15570353e31f0f93cb93a6ea5c74cbad12b080f589a406f",
+      "bytes": 14461,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeProtectionFDs.mjs",
+      "sha256": "2091615cab2499bbcd47a70f335417a9b4a5915f6141c58d591f436409bbcf3b",
+      "bytes": 782,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeSigningBootstrap.mjs",
+      "sha256": "7e91a1335255571862e326ca6d5dce386eb4153e650ccf313ea8ba34584ff12f",
+      "bytes": 577,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeSigningClient.mjs",
+      "sha256": "34700a4c02660cbef0a07984c1d3b8337e77c4b46364c4dfd4ded0f9063bd454",
+      "bytes": 7940,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeSigningFDs.mjs",
+      "sha256": "b0346b2fcd790b07547618a73717d1242295f6f518fb750e39b285f45dffe5d5",
+      "bytes": 737,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeStorageBootstrap.mjs",
+      "sha256": "f70e68f86fa213c709175eb4a9d37638a1379327cff61a5289bd9e4ce6052852",
+      "bytes": 1494,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeStorageChannel.mjs",
+      "sha256": "567bf26e5e22efa5ac0f57322885f39e076aa2eab1b96bf61eb5afd19937f692",
+      "bytes": 9953,
+      "mode": 420
+    },
+    {
+      "path": "outputs/NativeStorageOwner.mjs",
+      "sha256": "fbc53885be316236db4b62bdefc822a11fd4a906e1f0f492e57c2daa9179bca3",
+      "bytes": 3955,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook im Browser starten.command",
+      "sha256": "8e1a43e8dcfc9b8852e7ee5d53c1d1ffbcba0419d135c0df1fe1620d93c38714",
+      "bytes": 674,
+      "mode": 493
+    },
+    {
+      "path": "outputs/Outlook-API.mjs",
+      "sha256": "da0d91f01a52d9b27728f04f08ed470d046c8382361d85bf43f97459cd310751",
+      "bytes": 180268,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Confirmed-Copies.mjs",
+      "sha256": "db438fd336685ecd1e0ff552f0871e90664956ba4a7d59d9fb22e85259260091",
+      "bytes": 24802,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Day-View.mjs",
+      "sha256": "d351b1ccebb0e0d2a96eb9b34b3e8187802968e7540695e65fcca374f95c89e4",
+      "bytes": 5364,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Event-Timing.mjs",
+      "sha256": "f7417cad3637d6783b76b009202b42c3174db1cf115ff61d9fff5ccbdb5a52a2",
+      "bytes": 10342,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Exchange.mjs",
+      "sha256": "3c302203a140f4a5af95fc0ceb267a0e93981087035f0374db48f0448102bcd7",
+      "bytes": 21137,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Nominal-Callbacks.mjs",
+      "sha256": "4db361b4c700285468f3c81ac1e84c1240fee3f4526e92fb09da675288072e84",
+      "bytes": 7240,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Serialization-Authority.mjs",
+      "sha256": "c92d52d3ff170e08311490859a3f6eb1ad1076594c9be1d3e321457101318a4c",
+      "bytes": 1836,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Source-Day.mjs",
+      "sha256": "f895c7d1da3600ed4c40af64907e6a7a66f33f56d298ff4f9b667339c1b8eea3",
+      "bytes": 8352,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Vendor-LICENSE.txt",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "bytes": 16725,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Vendor-README.md",
+      "sha256": "0d888a5f41afafd327780efa33c85ccbc6ff87d5e2dc2ae7bcbbde67e5fed083",
+      "bytes": 5755,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Vendor-package.json",
+      "sha256": "d6167d1fff066b23a61e862d5367b73fb37ca8b3b9ee466b09571cc6e2a1db8a",
+      "bytes": 3154,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Zone-Data.mjs",
+      "sha256": "082a489ab85d4f0ebc47b0b44f11de44776bd2249101357eded66145ac52ea84",
+      "bytes": 1258171,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-Zone-Engine.mjs",
+      "sha256": "d2bcbf1eb28c1616d901575d20a82c486be567207a0040058ddd38c6c08f0d3b",
+      "bytes": 2097,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-adapter.mjs",
+      "sha256": "e81a99cbf6c2c17b333f765b82638b1805fd3a8f5a9f80f465f61e7de9d21da5",
+      "bytes": 9040,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-binary.mjs",
+      "sha256": "98332ac2ad5dd78c81bb93851d18ce6bdb529c28b88f8098a7e762e5413e95c8",
+      "bytes": 4843,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-component.mjs",
+      "sha256": "2f0ab0c26b9f87fd4c2ad704d437775c76adba10d2d7762ae376a514079f1f01",
+      "bytes": 16720,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-component_parser.mjs",
+      "sha256": "6485e8a60826b1342f4ccb2aa053104705877c63ce923b82385c74b8b2685840",
+      "bytes": 3933,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-design.mjs",
+      "sha256": "4b6bfa9068f6c5566550a87fabdb8e2af7fd8cea94a65ae950aa05d05af52fd3",
+      "bytes": 28928,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-duration.mjs",
+      "sha256": "1bf725f333e35beb0f030238a8a278aa0ae5a782b5db21ed93ed8235867fe238",
+      "bytes": 9547,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-event.mjs",
+      "sha256": "45a6fb30ac65a49638a9cd03a09328bc47b81216660061fa3d5bb07bf9d2d640",
+      "bytes": 15008,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-helpers.mjs",
+      "sha256": "47c2420c5eb2b6ac9292fb048d88b5c3450af7427628640da5b804c96d9a1e39",
+      "bytes": 9262,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-module.mjs",
+      "sha256": "608077df2fffb4331278e5435117bde2dd87383812243a160f4bbbb1aabf0edb",
+      "bytes": 2106,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-parse.mjs",
+      "sha256": "809eb1ce35f5b8f341289b2823a090f4ba29c01f70d15a71eeda90112fc5bcf6",
+      "bytes": 17154,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-period.mjs",
+      "sha256": "07da1555271a6b5336ac90e725cde8638984b6bda462e02bcc73d243f9aefb5a",
+      "bytes": 7455,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-property.mjs",
+      "sha256": "1f9615697cee2464af66002597e2810e5b586e7279fefe81321e3e849018ecd9",
+      "bytes": 11627,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-recur.mjs",
+      "sha256": "9a7a8f2f1f35b17e914b45e042241ecb659bfc477cca612486bcbd1200362307",
+      "bytes": 18715,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-recur_expansion.mjs",
+      "sha256": "f83936898dd84b8bf9f87de07b26fcc595c6b99540da5656c121b5346fbc36d4",
+      "bytes": 13292,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-recur_iterator.mjs",
+      "sha256": "e22a33ae1100ce4a427d08f47a2c9b65ad48ba68eba63d3b7c2d9bea3880ccf7",
+      "bytes": 52051,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-stringify.mjs",
+      "sha256": "c7c8de3e8160f4411d9a59e51c1c983eba211d0ee63e5b7743d21003d65da541",
+      "bytes": 9042,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-time.mjs",
+      "sha256": "8151d0a728a8876f845872d6fcc8d3b20080bfc6793ebeccb1dfaae589e21207",
+      "bytes": 37973,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-timezone.mjs",
+      "sha256": "38d00581c187618f7361b3f4317b8aeb5dd2c5aa42ca10b4af027f09c257f7b3",
+      "bytes": 17152,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-timezone_service.mjs",
+      "sha256": "43a78be0aa53892d438b4f9357d6571f88027dc0b2ef21f8ad2fbd8719e7a008",
+      "bytes": 3215,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-types.mjs",
+      "sha256": "7c76fafd4437fd24d4471eb36430d2ce46272ba405f4635044433bfab4738767",
+      "bytes": 4147,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-utc_offset.mjs",
+      "sha256": "507d0f6263c7065936791d894e432cb2a2d4925c38129363a3b386cf1de2356c",
+      "bytes": 6345,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Calendar-vcard_time.mjs",
+      "sha256": "08e196ecbd5f22e837fbc2c97e71a919e9f1a1ab945e225c2bfd9789a7ed5d3d",
+      "bytes": 6158,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-DAV-Accounts.mjs",
+      "sha256": "154bf8b2efc9022a7f2e55ca5d09d721b873722d765c93f3e90c0d149ffbe5f3",
+      "bytes": 11685,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-DAV-Edit.mjs",
+      "sha256": "439b574dee08e4a07096621c13b9df19c65cf4aa24ca848f6612177d9ad43258",
+      "bytes": 38905,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-DAV-FreeBusy.py",
+      "sha256": "87630ffbdb84e5158ee3c3bb2f90aac7932e014e6305f4881f5562983d911735",
+      "bytes": 20896,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-DAV.mjs",
+      "sha256": "51b83541406ad5473a02efa1d09bebf255dd2f2258fbc806a14cd55b3a77c7bf",
+      "bytes": 4627,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-DAV.py",
+      "sha256": "a40301a7b0cec772c098b314a53d124ab8ba1ca6ace04b70e1a12e018332b784",
+      "bytes": 39855,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Google.mjs",
+      "sha256": "722b6f8987398ee64260af42453c4120c9e0cd94bbd25252e239eaff527833b6",
+      "bytes": 32482,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-GoogleLifecycle.mjs",
+      "sha256": "38db0ee6b8e5b8276537d4c5f72b808219794fa83b6f3fc3649d2ae480ba0096",
+      "bytes": 3582,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Kanaele.mjs",
+      "sha256": "9360d03c7a8d49d946e5834d2d01f899bf415f308cbd13bfb0d0cf1cf16dc293",
+      "bytes": 122843,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Mail.mjs",
+      "sha256": "a9ebd7e173efa1caa7a9b25a8525f96c1d12d3bfe7d7a39c93bf034758468dfa",
+      "bytes": 121649,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Mail.py",
+      "sha256": "3a1002e6c3ac63c06022a4c7cbc79f2aed292e7382c52c123052e9e1c1c0a7e3",
+      "bytes": 70893,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-ManageSieve.py",
+      "sha256": "ea3a2ccbf6f40d9d497718e1636cd21a3b7d49a55a928e9f8d1cf6eb5990b643",
+      "bytes": 16629,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Native-MailProfile.mjs",
+      "sha256": "f0136fa913760160d695309d51aa87d157d3dee8ca4a7980c8cf05055bad7cc1",
+      "bytes": 2714,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Native-Protection.mjs",
+      "sha256": "8ba1d1bf6d789cc02791bad047d3ed8947f870d967e3f0ab481282cc8351aadd",
+      "bytes": 426,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Native-Signing.mjs",
+      "sha256": "5c77fdc167226560fe8c6c0b7d90431c4938a86c2e92a2a7ed21090fd826670d",
+      "bytes": 485,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Native.mjs",
+      "sha256": "8418a2bcf3f9556215ee56a1420f57ab7150422426acfe3871ae2392b75a579e",
+      "bytes": 1472,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-OpenAPI.mjs",
+      "sha256": "62f64e9972d8379f1f87966eae77982982059727cd23e9a2028e8ec341254a33",
+      "bytes": 7493,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Sprachwerk-Status.mjs",
+      "sha256": "ddd80ea52042f7955ecd40c17169d737a78368f8d2e8950839148b5e30fbc905",
+      "bytes": 9748,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Sprachwerk.mjs",
+      "sha256": "65b40f385584761aab729c0c9f6c5aadbcac64966c267abaf046789c9dcc8aa7",
+      "bytes": 7241,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Telegram-Sync.mjs",
+      "sha256": "1da9f09da81126ec59003b9879dbd71ad4121212105f38bb7bffadded01ee8d4",
+      "bytes": 24822,
+      "mode": 420
+    },
+    {
+      "path": "outputs/Outlook-Web-Demo.html",
+      "sha256": "ce7b737b2c531e93cc87f79ab7829200355e0d5c13c2f76bfc3642eb036dc089",
+      "bytes": 5640174,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SMIMELegacyRead/LICENSE-MAP.json",
+      "sha256": "e3cc4cf958dc09e5f5cfddf21b9012adadb21fddb01facd9fd84dc4b07488797",
+      "bytes": 175,
+      "mode": 384
+    },
+    {
+      "path": "outputs/SMIMELegacyRead/NODE-OPENSSL-LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "bytes": 145485,
+      "mode": 384
+    },
+    {
+      "path": "outputs/SMIMELegacyRead/worker-entry.mjs",
+      "sha256": "844b6561ec3a56a23b151d582970e9262132cc6fdaafc38863943c86fdcbf3b3",
+      "bytes": 680,
+      "mode": 384
+    },
+    {
+      "path": "outputs/SMIMERecipientPolicy/LICENSE-MAP.json",
+      "sha256": "d31d84f7d412250662179928783beb42231515f35c3fdc2d21c02afb9ff3a1d3",
+      "bytes": 175,
+      "mode": 384
+    },
+    {
+      "path": "outputs/SMIMERecipientPolicy/NODE-OPENSSL-LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "bytes": 145485,
+      "mode": 384
+    },
+    {
+      "path": "outputs/SMIMERecipientPolicy/worker-entry.mjs",
+      "sha256": "c26c121d8cfa7e1a2cb38b9820d079c5f4388587754359940fa7d3b85ac8c82e",
+      "bytes": 599,
+      "mode": 384
+    },
+    {
+      "path": "outputs/SchedulingPoll.mjs",
+      "sha256": "46b8690c3ed9c593919c2cdd2496f8667a8a7824b1b90337e6dead6a43116ec8",
+      "bytes": 20603,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SchedulingPollPage.mjs",
+      "sha256": "ce248b291c3d749b22189bf15e81b10caa05b001361f3aa2cfbe9a7f60bec65d",
+      "bytes": 5196,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SchedulingPollProviderModel.mjs",
+      "sha256": "ca5f8a5c474b82f7321e54daa623a47c5edc1a7ca8911bff10eec375ff7663bf",
+      "bytes": 1963,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SchedulingPollProviders.mjs",
+      "sha256": "12adb59447df06342655acb315768fca705e68db5db267d9db1ae772a058ac7a",
+      "bytes": 19166,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SchedulingPollRoutes.mjs",
+      "sha256": "e0e2a9aae93ac9cc8ec0e4c010efd3fa70df5719c3054a32315096b90cfb1b2e",
+      "bytes": 2859,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SchedulingPollStore.mjs",
+      "sha256": "74e207b20457a3d5d94f2f2ec34f3756fefcbdff85aaba282a98d92f9e3b0294",
+      "bytes": 5957,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SchedulingPollTime.mjs",
+      "sha256": "36ffe76e14012ee0a75b103186e8558a5801c758fdd0db7c184feab3ffcbc9b6",
+      "bytes": 1766,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SealedTransport.py",
+      "sha256": "e5446102d732e3a17cf62a4c920fe3d55ab4fc22e01033a7b86981bc0f52da20",
+      "bytes": 2778,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SignDispatchJournal.mjs",
+      "sha256": "4d9544cee8f328a8827505bfbdcbe3566fe404e0af7e4622b53b0022826f0c35",
+      "bytes": 15876,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SignJournalOperations.mjs",
+      "sha256": "61f59dd14ab6db9c4165810325e664f7bc873b83fd5f4774cfdc1140112e5826",
+      "bytes": 2536,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SignJournalRoutes.mjs",
+      "sha256": "dbfe6356b2cfe10f37b40e8e1733086d2a608846773102c643e164d394a6a746",
+      "bytes": 2866,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SigningJSON.mjs",
+      "sha256": "d80b8af8b258f4f2595f533114620fe19e8d527792f52f2a9a063468df9b6237",
+      "bytes": 1640,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeApp.mjs",
+      "sha256": "afab3022ab042bb3f916d643aa138156bdb75584ffbe42f4c6f7af8f3b5ba792",
+      "bytes": 2357,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeArchiveBinding.mjs",
+      "sha256": "89fce8b0184a8da715102fe16cbc6a45b5f7de78ee2dbb82048a01c376093f53",
+      "bytes": 1957,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeCertificateSetup.mjs",
+      "sha256": "2f16d7eb2396b086d8e97e778d87e35cf34cba47586e1aa1a7f9f0a641047ac0",
+      "bytes": 5315,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeCertificates.mjs",
+      "sha256": "9a267147456316ac0ee29141eee74ce6539f91e19551757536e65558ec992686",
+      "bytes": 3521,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeComposeApp.mjs",
+      "sha256": "09841b16098717b5c46248c7509e9b4037916cd7fb01cbaddd83202f9015efb5",
+      "bytes": 2734,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeComposeRoutes.mjs",
+      "sha256": "df2a3c73e78db1f0ef28fd21b95e1bbd663f106c6d7707b51133e2d670dc14ec",
+      "bytes": 3478,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeComposeService.mjs",
+      "sha256": "2ae3ad2319ab7795996d46cfe246f8869e99f2d414e8fba1b9d97faaf588c22a",
+      "bytes": 8326,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeConfigurationService.mjs",
+      "sha256": "aee4ec7d772dee833c06b4965caf086971c7a39d6a81ffc03011e49312933b83",
+      "bytes": 7632,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeConfiguredVerifier.mjs",
+      "sha256": "891ea27bd9328f95e3ff0f76cd4886597a5da50662012ae3a83f54b913c95c7f",
+      "bytes": 2677,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeMimeSnapshot.mjs",
+      "sha256": "bbadab986d6c800c4b48fe73eead64b320f2743e2bffbf066682b2214a7a4394",
+      "bytes": 2795,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeProtectedMime.mjs",
+      "sha256": "7883976c0ff4da2344ecd2f42bdad160ed0e0566ef3d17c8f51f51bc3e068308",
+      "bytes": 3983,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeProtectionRoutes.mjs",
+      "sha256": "01a564f15b3dd033dbd42c460cb4289917a8f8a1e7a8e9beeaa35623fafa5a83",
+      "bytes": 3399,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeProtectionService.mjs",
+      "sha256": "401127ec50e8110e7f5fea6f435c368684ad6259e49ac00b07d92e15ab32f5bc",
+      "bytes": 16816,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeReadController.mjs",
+      "sha256": "a45d50034e00ff915228a0aeabf26c2e10c1fc1091154f9448543009ec19fe05",
+      "bytes": 8313,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeReadService.mjs",
+      "sha256": "4a8d7cd76a921092709679f24ec3edd944ceb04c915bac677c6b783841031d05",
+      "bytes": 7187,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeTrustStore.mjs",
+      "sha256": "223708e7d9464874b2e307e5d1993c47fc0e52f137a7c9155c2f28bc713c5128",
+      "bytes": 7134,
+      "mode": 420
+    },
+    {
+      "path": "outputs/SmimeVerify.mjs",
+      "sha256": "4f453008f247044e78694c823cd7c93ce0fce5e7d57c315035d3aba319663f4b",
+      "bytes": 5091,
+      "mode": 420
+    },
+    {
+      "path": "outputs/VacationSettings.mjs",
+      "sha256": "cc75e1fdccd39b468fea299cd4d503b43e6e7400ad08c8f748954816ba471889",
+      "bytes": 2957,
+      "mode": 420
+    },
+    {
+      "path": "outputs/VacationWire.mjs",
+      "sha256": "b5ad54325890a76fa6a28354d7adb4cbc4dfe413bab63b4dc9a1dfa424477324",
+      "bytes": 1704,
+      "mode": 420
+    },
+    {
+      "path": "outputs/WhatsAppInbox.mjs",
+      "sha256": "1ece7d73bb32dfb6459704eaa6dd8cb3e1d9291c1e6cb9893b9192e646bbc78a",
+      "bytes": 7436,
+      "mode": 420
+    },
+    {
+      "path": "outputs/WhatsAppInboxHistory.mjs",
+      "sha256": "0b97edd7acdf1e0a5ce5bcbf45001fe3d7f2898bd3c391f75f58e7fbe58e0f23",
+      "bytes": 3672,
+      "mode": 420
+    },
+    {
+      "path": "outputs/WhatsAppInboxJournal.mjs",
+      "sha256": "3f00ddbba916e344cb581c790ed726c1062fc987873f853ae69657d0fbdc1b79",
+      "bytes": 8811,
+      "mode": 420
+    },
+    {
+      "path": "outputs/WhatsAppInboxProtocol.mjs",
+      "sha256": "289f97568c326b66e961c776f18ee0c1902dbfcaa18fb6fd91d39e824507dca0",
+      "bytes": 5496,
+      "mode": 420
+    },
+    {
+      "path": "outputs/WhatsAppInboxRoutes.mjs",
+      "sha256": "5aae13f15764f4783d90f453de9a0a07e53af7214772334ea77d75e430cf7a16",
+      "bytes": 3497,
+      "mode": 420
+    },
+    {
+      "path": "outputs/YahooApp.mjs",
+      "sha256": "be0f2e071095594407d1b99209e0572b9774ee7acda680c9dc306b508c7b5499",
+      "bytes": 1713,
+      "mode": 420
+    },
+    {
+      "path": "outputs/YahooCleanup.mjs",
+      "sha256": "7a9db8ad060ae3a368f9c609aacce5277592680ff6732bc75d40f9dfa04bb4f0",
+      "bytes": 2171,
+      "mode": 420
+    },
+    {
+      "path": "outputs/YahooMailLifecycle.mjs",
+      "sha256": "57b559958ef1da1b70fa265edc5b02c752c40f58068a565e928ef0bad0ca821a",
+      "bytes": 5041,
+      "mode": 420
+    },
+    {
+      "path": "outputs/YahooOAuth.mjs",
+      "sha256": "3eaed5cd52e068e39123a03ffd2faee26f5054e8aefa911a4ca875be5d2d2554",
+      "bytes": 23839,
+      "mode": 420
+    },
+    {
+      "path": "outputs/YahooProvider.mjs",
+      "sha256": "79661f7720347c1f905f3841f27e7be27926ab6ad452f5d815cbad401451208c",
+      "bytes": 5923,
+      "mode": 420
+    },
+    {
+      "path": "outputs/YahooRoutes.mjs",
+      "sha256": "07aa0dc34b1e7dd43d02618cfd4d98fdc8ad17958e87d62dd77a98d0a0da61bd",
+      "bytes": 6394,
+      "mode": 420
+    },
+    {
+      "path": "outputs/YahooSasl.py",
+      "sha256": "f9f4cdf86ff9332b3380fcdf1f02a5a06e3299a440eeea86939833705d01bbfa",
+      "bytes": 5979,
+      "mode": 420
+    },
+    {
+      "path": "outputs/YahooSaslRunner.mjs",
+      "sha256": "71d57634c09f48bf49ebd186a3469d95429ac20261832151a6a4f6209aca88a9",
+      "bytes": 2934,
+      "mode": 420
+    },
+    {
+      "path": "outputs/YahooSessionVault.mjs",
+      "sha256": "83e83a028b8e0b66f9fe9167312a9b5e1be96a404fc99b239ef54310fe971d4e",
+      "bytes": 1310,
+      "mode": 420
+    },
+    {
+      "path": "package.json",
+      "sha256": "9e413e807ff33c8b7f1ed48951db417f152e0338bc35c430ffe87628c53169ed",
+      "bytes": 255,
+      "mode": 420
+    },
+    {
+      "path": "syntax-inputs.json",
+      "sha256": "e244135632f08625bd143798e01d657acad42a5114eeb1343830d0b6c019535e",
+      "bytes": 80203,
+      "mode": 420
+    },
+    {
+      "path": "third_party/ical.js/LICENSE",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "bytes": 16725,
+      "mode": 420
+    },
+    {
+      "path": "third_party/ical.js/README.md",
+      "sha256": "0d888a5f41afafd327780efa33c85ccbc6ff87d5e2dc2ae7bcbbde67e5fed083",
+      "bytes": 5755,
+      "mode": 420
+    },
+    {
+      "path": "third_party/ical.js/package.json",
+      "sha256": "d6167d1fff066b23a61e862d5367b73fb37ca8b3b9ee466b09571cc6e2a1db8a",
+      "bytes": 3154,
+      "mode": 420
+    },
+    {
+      "path": "third_party/node/LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "bytes": 145485,
+      "mode": 420
+    },
+    {
+      "path": "tools/check-syntax.mjs",
+      "sha256": "4329d175bf99fcd270f7fe5a7e0b0298f1d178ea895d3246a5d928a59d633614",
+      "bytes": 3118,
+      "mode": 420
+    },
+    {
+      "path": "tools/parse-only.py",
+      "sha256": "3b29409cc709f3d5daf96e3daaa3bb8e433f8adfda73e1b7516231db18c7fecd",
+      "bytes": 1861,
+      "mode": 420
+    },
+    {
+      "path": "work/BrowserMailStorageConnection.mjs",
+      "sha256": "5393b1557eaa349e21ae71a31ab28a1c28e672446c4033706b00a8c24704a8e1",
+      "bytes": 6639,
+      "mode": 384
+    },
+    {
+      "path": "work/MODULES.json",
+      "sha256": "7b328250c504c1fc94fa2790e14ed508fb91c7e5cee9eb886c9486ce90589f14",
+      "bytes": 3117,
+      "mode": 420
+    },
+    {
+      "path": "work/MailStorageBrowserBootstrap.mjs",
+      "sha256": "c18bc641495be4d9027128a658dea77a69a70961de002bab06fea7141b9068e6",
+      "bytes": 4422,
+      "mode": 384
+    },
+    {
+      "path": "work/MailStorageFrontEntry.mjs",
+      "sha256": "077bae5b00fec74eeced1252039ee5e08ffbc8e564b632d4289f11a3e90c9f26",
+      "bytes": 2211,
+      "mode": 384
+    },
+    {
+      "path": "work/MailStorageNativeHost.mjs",
+      "sha256": "eb235a6c331de12e68677fee4fa6e124c1b84c120bc3fc2b2091b3a3bb5fca67",
+      "bytes": 8209,
+      "mode": 384
+    },
+    {
+      "path": "work/MailStoragePagePrelude.mjs",
+      "sha256": "78ed13bc5baa4c3b44877c34cb5fc2c1c2c28c9106e013757a718a2db8891909",
+      "bytes": 28162,
+      "mode": 384
+    },
+    {
+      "path": "work/NativeBuildTransitionStartup.mjs",
+      "sha256": "863e399f24a6426ef364581d78c297fcf3385cd41c5797f409d869270a341a37",
+      "bytes": 3090,
+      "mode": 384
+    },
+    {
+      "path": "work/NativeBuildTransitionTransport.mjs",
+      "sha256": "562eea4d70966d1d0f1874b244fe7a018ab50b3ae708581981578c63567b91e1",
+      "bytes": 6040,
+      "mode": 384
+    },
+    {
+      "path": "work/Outlook-Schluesselbund.swift",
+      "sha256": "cafe73e769f03bded2a652c15599fbf402d19e50fc7783ff0b630f17f42dd806",
+      "bytes": 5868,
+      "mode": 420
+    },
+    {
+      "path": "work/app-version-next/stamp-version.py",
+      "sha256": "091e459b3a7ab5fdaea39ab154f209062fa8cc36579a0a64c52f2c88f2d409af",
+      "bytes": 4164,
+      "mode": 420
+    },
+    {
+      "path": "work/clone-v30-release-next/package-release/metadata/Info.plist",
+      "sha256": "a2c9903f03abc9d84965a1762271d0a2163bfe9eefd3ad5806a7dab280767ce5",
+      "bytes": 1286,
+      "mode": 384
+    },
+    {
+      "path": "work/clone-v36-release-next/native/main.swift",
+      "sha256": "046eccd8fff6058099342cba78d659977feb8cf8493d50ef00589b4150ed79ee",
+      "bytes": 94006,
+      "mode": 420
+    },
+    {
+      "path": "work/google-split-release-integration/package-kernel.py",
+      "sha256": "ccce226db92acccfaafdbab86b18fe87416e31b32f97e25278b86297e7629754",
+      "bytes": 2421,
+      "mode": 420
+    },
+    {
+      "path": "work/list-release-assets.py",
+      "sha256": "963a3727808330c141fdd32f4c085549ed5e02f88a6a16bf9d65d907517f321a",
+      "bytes": 10014,
+      "mode": 420
+    },
+    {
+      "path": "work/mac-runtime/arm64/NODE-LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "bytes": 145485,
+      "mode": 420
+    },
+    {
+      "path": "work/mac-runtime/x86_64/NODE-LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "bytes": 145485,
+      "mode": 420
+    },
+    {
+      "path": "work/mail-idb-repository/AccountWorkflowRunner.mjs",
+      "sha256": "80caaa92af774d79a89ebeb523526a7ef5e1899d79c342b3a8123846dfea8937",
+      "bytes": 3424,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/AvailabilityApiWorkflow.mjs",
+      "sha256": "d49fb5b0e956b5947b93ac69d28cf725bff51ceb8c9d88696eaa1cc73f84f6c1",
+      "bytes": 3998,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/BrowserSourceCensus.mjs",
+      "sha256": "f17daed1474966242479514336b05e545a7c7965f8c624e1321319455c943d58",
+      "bytes": 767,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/CalDavCreateReceipt.mjs",
+      "sha256": "cd51aba2a759a26f853f021eee99bf0ba318046a62908c6ad852e8a4a2c438c6",
+      "bytes": 8014,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/CalDavEditReceipt.mjs",
+      "sha256": "131b1b296b9311fde3d20557a60328da7e016f961fc13e01ecbf77e1d471d1e5",
+      "bytes": 8611,
+      "mode": 420
+    },
+    {
+      "path": "work/mail-idb-repository/CalDavEventCreateWorkflow.mjs",
+      "sha256": "fcad271625568d10f858ffee23a884a7a125ec796df8732c6a53cbd68209625f",
+      "bytes": 13168,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/CalDavSingleEditProtocol.mjs",
+      "sha256": "9d32e3dbc7a1b6a6248224a9a400c2c0fca45b8cbf70e87c505435f48d3630ce",
+      "bytes": 6130,
+      "mode": 420
+    },
+    {
+      "path": "work/mail-idb-repository/CalDavSingleEditWorkflow.mjs",
+      "sha256": "6c40040337ae8596b36892ce7624049a754e2531361cd77b3a507f6185c8d6e9",
+      "bytes": 16741,
+      "mode": 420
+    },
+    {
+      "path": "work/mail-idb-repository/CalendarAvailabilityWorkflow.mjs",
+      "sha256": "df9f6a79cffc08cf08352e59fa3ef8f2965d1789fcd02ff8eab7300243263d5a",
+      "bytes": 5141,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/CalendarMailFiling.mjs",
+      "sha256": "9be462bcfdde9d32190c26e6297a8b4dd8384ee5ee51bd4db3f1d32b23cd1eb5",
+      "bytes": 2869,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/CalendarTargetsReadWorkflow.mjs",
+      "sha256": "b79b098e8940513bf2a73012e1be17263df9d20459618fd02b41093f3c050cc2",
+      "bytes": 5480,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/ChunkImport.mjs",
+      "sha256": "fe4100dd9cc8ed8690d567ac1c46eb4942be9d3b56240394360e11becd459369",
+      "bytes": 10634,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/ChunkImportProgress.mjs",
+      "sha256": "5275078199c2750c926b3d4f683f7fcba505774e817aeaccef3da989f639aa80",
+      "bytes": 1085,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/CoordinatedDriverBinding.mjs",
+      "sha256": "5e8ec3af7a3bcf7c75cd8dadcbeda53eec0915de7ffa6c6589e29b93c223b733",
+      "bytes": 5423,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/FastmailReconciliation.mjs",
+      "sha256": "72c9662baa74134fa9c2415152a5e82448b5c954b69c171cd613a30b55917088",
+      "bytes": 6508,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/FastmailSharedFollowup.mjs",
+      "sha256": "c8894533d362047144e03089748b4f747ad84c04ae1f530aa49dc3d3f54864d2",
+      "bytes": 8257,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/FolderRegistry.mjs",
+      "sha256": "762731faf4a4a5e2a00f51873d2dd69b7165ca18c1f171babf689034786b001c",
+      "bytes": 4497,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/GoogleCalendarReadWorkflow.mjs",
+      "sha256": "0c6b10ee637cdc4e4508ed53045b9e6b9b05bc529f4f625fb411d7e4c32823fa",
+      "bytes": 5195,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/GoogleCreateReceiptLedger.mjs",
+      "sha256": "4d407ecf76da0c9aa93e47bf6b6e4466b33656dd7dd9551985aa718cd41bd7c9",
+      "bytes": 7892,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/GoogleEditReceiptLedger.mjs",
+      "sha256": "6b262343a15a12c6aba9363365861f47f994d602b1999bfd4160e7efa69b64af",
+      "bytes": 7922,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/GoogleEventCreateWorkflow.mjs",
+      "sha256": "877436fb3b02ef6e2815a64265a96e88e770b5c24f5fa487ca16a5268cc7e8b4",
+      "bytes": 15784,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/GoogleSingleEditWorkflow.mjs",
+      "sha256": "3915cf21073d99546207e2d1727d0c2a9bd01f5e7c74f65deb5d40ff5504df1a",
+      "bytes": 17666,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/JmapReconciliationCore.mjs",
+      "sha256": "3b6e75daa80b0fb712ac8a1416b369da5d9b00cf845ed7f16ec03960192195be",
+      "bytes": 14041,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/LegacyComposerQuiescence.mjs",
+      "sha256": "cd5f7f2fe01792d4cb32efb16056b36c33f9b4770dcd6655fdc8c4fc4193499d",
+      "bytes": 6898,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/LegacyMailStorageRuntime.mjs",
+      "sha256": "a92dc813861ed60922fc0d59ef42a086d2391e7a3fdbaad8d868ba2fa4dc5d11",
+      "bytes": 4281,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/LegacyQuiescer.mjs",
+      "sha256": "d0e78471311b1000a6906c7702c20347486b105237df12776327496fe2d85c59",
+      "bytes": 4009,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/LegacySnapshotReader.mjs",
+      "sha256": "a76480273b13733f47c690dde9dd1dde4491e9c0ce37f6cb3e301b1c04009fb2",
+      "bytes": 1045,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/LegacyWriterBarrier.mjs",
+      "sha256": "84aa8fe2be3fa0f9be85b0f76cfb64e3daae51985accf8cbd84875f836dead48",
+      "bytes": 2980,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailActiveApiWorkflow.mjs",
+      "sha256": "6cf5cb3ee308bab06215c689fd8b985238634c40ed3b04742cc09736ccd16fff",
+      "bytes": 1177,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailApiMetadataState.mjs",
+      "sha256": "3743eba1365a716707d128b70c297cba67e3c7e8caa8ecd0cb165cd2d18c4394",
+      "bytes": 4197,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailApiWorkflowRunner.mjs",
+      "sha256": "22566d40d516632eab872ef85384b6e4be24f2633b9f04e9048459b6e9e8e23e",
+      "bytes": 865,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailCategoryRename.mjs",
+      "sha256": "dd41717624f2050d307fed31cca6581abe9d6c1167800b75b42c8be16d5bed69",
+      "bytes": 22250,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailFlagRuntime.mjs",
+      "sha256": "4d56a110166b370a53822f7cc40409a640c7c1d37dd8363d57e74b97d958e87b",
+      "bytes": 809,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailProviderRuntimeBinding.mjs",
+      "sha256": "6d2bd74d5346fb7436da819e7cb26b694cf76514a2ff675498dc763957076f81",
+      "bytes": 4201,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailProviderWriteRuntime.mjs",
+      "sha256": "4ae1b751ea1714ccb8a8bc65885e95f2e3d34d57d8b241b47d022ed8383481c2",
+      "bytes": 3886,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailReceiveBatch.mjs",
+      "sha256": "ec2ef9669329af8e6a8cf74d7754365b7c59900b6fcc6496fb978436c6a5c0b7",
+      "bytes": 4548,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailReceiveWriteRuntime.mjs",
+      "sha256": "accab0992584062d42c723355157c991e2c7455327cdcf9688164c22bfce7c7c",
+      "bytes": 405,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailRepository.mjs",
+      "sha256": "edf886e13610553c4a5189c59d66821230119c55c403029d00f021ffc6536014",
+      "bytes": 69343,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailRulesRuntime.mjs",
+      "sha256": "e9182ab7f3f779bba1ba30a598cce72aad73e36fecce1b215be7bb3d59cd8257",
+      "bytes": 236,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailScheduleRuntime.mjs",
+      "sha256": "ae5183b024c6af1899d876dbd1cd0f6482c13396b5a818362e0c73462c14b6c1",
+      "bytes": 858,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailSendState.mjs",
+      "sha256": "b73fdd2cdf85517415f7203d4716bcf902964b6bf3a554edbe8e46d1c84c02d6",
+      "bytes": 5014,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailStatusSyncRunner.mjs",
+      "sha256": "4f33db3c330ba9224f8509c7043a4840682c44e9960502ac102da28c3f628075",
+      "bytes": 501,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailStorageCoordinator.mjs",
+      "sha256": "592b7181f53c3d778fa5e6240e95186034aa0e43682cdc9bccd9fea2ce919ab3",
+      "bytes": 4048,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/MailSummaryRead.mjs",
+      "sha256": "fc1f2dd2b00a9c0deec12b1a7096998cbedd0bb1167a5c6027f80245471a98cc",
+      "bytes": 12349,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/NativeBuildTransitionFacade.mjs",
+      "sha256": "c91d5487623bb29c337343d1c19fb09b5f209c135cf057a63768f2b221112d9b",
+      "bytes": 8551,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/OAuthPendingSession.mjs",
+      "sha256": "8a550e5df478b33e0e80c41ac5d1d9c08becfed2ffbfec831027dd2cf205536f",
+      "bytes": 4400,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/OriginSourceLease.mjs",
+      "sha256": "5152df7426dd90f165557e2d74995488693f97bffd117098794c6ede13db46a1",
+      "bytes": 19423,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/SenderSweepState.mjs",
+      "sha256": "39806f7a9e61e60db8e3c16c4d6ea54889b56e45045278937ca2ab181d7bf0c2",
+      "bytes": 1328,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/SourceBuildTransition.mjs",
+      "sha256": "418eafed890d9d42868257f8725b1aae155f39cdb426d94483fca1836cf57606",
+      "bytes": 15315,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/SourceLeaseJournal.mjs",
+      "sha256": "9cfc67475ef7a981eb7c5a404a977ae8a0d47893e3a0bfad3391fae333ad3885",
+      "bytes": 8661,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/SourceParticipant.mjs",
+      "sha256": "1b51446a6c6a7f2a14cc33e9b42a78f2c251a4c2069b65de4de813ee993b1e60",
+      "bytes": 2458,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/UnifiedChunkImport.mjs",
+      "sha256": "dc5d817b855efa24fba634c1f66c96491d02258da438e47bfee227d3e8592431",
+      "bytes": 15418,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/UnifiedPagedSnapshot.mjs",
+      "sha256": "b48e8c7722aadb83e4863fe5be4561c68b5678145db744547bf311ed584efe11",
+      "bytes": 6942,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/UnifiedSnapshot.mjs",
+      "sha256": "75d9ebe329ed89c07d53b2991e184fa04eab729ceaa215d1cedb52e3c1d41421",
+      "bytes": 2932,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/UnifiedStartupCoordinator.mjs",
+      "sha256": "1a32a29129c97fd0fa53feef142db5c127fd55bd7793e5ab738670823e972bdd",
+      "bytes": 14990,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-idb-repository/WorkspaceRestore.mjs",
+      "sha256": "bbfd5fa94a23f4da37bb4cd2e0e273f72aa3ce33f4f73d8339cf76fbea4353c4",
+      "bytes": 19687,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-normal-async-drafts/NormalDraftDriver.mjs",
+      "sha256": "ec1c8e7ff3c49958847b111ae9f294209876c35d042956b99f86ddfc5675873c",
+      "bytes": 32031,
+      "mode": 384
+    },
+    {
+      "path": "work/mail-storage-native-isolated-host-next/NativeIdentityServerProcess.candidate.swift",
+      "sha256": "80dc87a511228f99f97a723aa01cea04fb85b449ede6d92374447253cee44741",
+      "bytes": 10857,
+      "mode": 420
+    },
+    {
+      "path": "work/mail-storage-native-isolated-host-next/NativeMailApiOwnerControl.v3.swift",
+      "sha256": "ddc34eed786b79cb09d5e6a75c42aae9a9a856802f75b9c80dcb0a150854474f",
+      "bytes": 8648,
+      "mode": 420
+    },
+    {
+      "path": "work/mail-storage-native-isolated-host-next/NativeMailIsolatedWebView.broker.swift",
+      "sha256": "2e235f86c42140e22482a133f5c8e939b3ccf42b1ae3f48a97c1e08a404607af",
+      "bytes": 11578,
+      "mode": 420
+    },
+    {
+      "path": "work/mail-storage-native-isolated-host-next/NativeMailProfileHostResources.document.swift",
+      "sha256": "c04b9a399cae1eb5e679c31b4b3654f96bcafe86603119fb96b4e64afcaace51",
+      "bytes": 3598,
+      "mode": 420
+    },
+    {
+      "path": "work/mail-storage-native-isolated-host-next/NativeMailProfileLease.swift",
+      "sha256": "7d077cf20a5ed64b6bd657eaf5362d2e0b56981af7abe880f0b6d77148060f1d",
+      "bytes": 5761,
+      "mode": 420
+    },
+    {
+      "path": "work/mail-storage-native-isolated-host-next/NativeMailSourceWitness.swift",
+      "sha256": "06f9df765b95aa840c462d3d8bd4e50861d2d8c791126ef59f4daeb4b3ae36bb",
+      "bytes": 7444,
+      "mode": 420
+    },
+    {
+      "path": "work/manifest.json",
+      "sha256": "6ecfae7d48fca3337beb95c678a5478ee11ee63f808b3bd647870ae6b9efbeb1",
+      "bytes": 10168,
+      "mode": 384
+    },
+    {
+      "path": "work/native-build-roles.py",
+      "sha256": "965baa73048e41eb4c562e9f38a43e6f12f01e18ead937d8bde6fc9e3a469619",
+      "bytes": 4877,
+      "mode": 420
+    },
+    {
+      "path": "work/native-identity-entry/package-native.py",
+      "sha256": "2ae5246a8ce2a2665e6990cf621c1e1c6d05f10efa1a03d6622aef38d6755353",
+      "bytes": 1772,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/NativeBackendLifetime.swift",
+      "sha256": "2f423a83a29e36dbcd42670de1c9db746bdd82b96d45421c7cbc81d7ef5d099c",
+      "bytes": 5064,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/NativeCanonicalDirectory.swift",
+      "sha256": "f08085bc2397c530c98bbf8512f70461873233be44fbe2f5dd7246b40836f821",
+      "bytes": 415,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/NativeLauncherCertificateControls.swift",
+      "sha256": "86746bed15db548e5e6820ca1df23c4a7a08f8990ccb5761040475ee19d190f5",
+      "bytes": 881,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/NativeLauncherCertificates.swift",
+      "sha256": "a6880af3323ce2814048eba0e3b1aa9a824ea2cab84cec0a77ff6a1fd5bdd207",
+      "bytes": 7434,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/NativeLauncherOwnerLifetime.swift",
+      "sha256": "d9eaeb11294631bd6da061875e4fe581a0e223b54d579d321a04b9a977bfddad",
+      "bytes": 408,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/NativeLauncherProtectionFacade.swift",
+      "sha256": "8799fe061cec904025a7bcac3e183baca595a07533dfa236872938b28a581576",
+      "bytes": 11462,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/NativeNotificationSetup.swift",
+      "sha256": "139f3d621b9d0d2c5216ad2128d2f6d12cc66ba3af534cf3c98898c124b5e692",
+      "bytes": 8617,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/NativePrivateIdentityDirectory.swift",
+      "sha256": "c8c28f34cfdb52a0779751b8a487eb4de86663665fb9792856784799b148ba41",
+      "bytes": 2191,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/FrameIdentityCertificate.swift",
+      "sha256": "4349c518a501b84d7a6c28e2554dba69686b086e3d065636f57e9f788926c07c",
+      "bytes": 2599,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/IdentityImportCoordinator.swift",
+      "sha256": "50a85cf04bc4509015464ebd8cd8ea142e8652f10c64dfcf2940af59c7115735",
+      "bytes": 6971,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/IdentityOperationBinding.swift",
+      "sha256": "5cd635b9518a56a152ce99d09b6aeb40ba7beaed8f267e3a1d541f8220f404d7",
+      "bytes": 3355,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/IdentityPublicStatus.swift",
+      "sha256": "e7f3253be0228a1a0579772131d63184bcc96863a4131a3c5fc81af7cc083e3b",
+      "bytes": 2392,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/IdentityRegistryModel.swift",
+      "sha256": "059b5de9dd84d10adde13a9fe55ef553dc3b2e5027e5f2e70b58c724d08bf645",
+      "bytes": 4350,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeCmsFrame.swift",
+      "sha256": "e3019570a69310491617f1f1a08dde48a3b6f4465151ac35b12ae6c6575208bd",
+      "bytes": 4786,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeCmsResultDecoder.swift",
+      "sha256": "7ea5b975400f26de47110687661888e705fb0d48f1036f734e910b08240ae4ef",
+      "bytes": 9225,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeCmsRuntime.swift",
+      "sha256": "f71b1638792680e0a449d84aead17cb954dd8032b7d0505ea012eb50de7685dc",
+      "bytes": 4385,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeCmsWorkerParent.swift",
+      "sha256": "44ab5e0c2a4c5926c7e0d6ef286581857bd33d15742fdee4e8585f21326741e4",
+      "bytes": 15809,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeComposeSigningBroker.swift",
+      "sha256": "d4362bc98fa051224a1574062e3a344788dfffd1dd286b5b80d2137185ff1cda",
+      "bytes": 8979,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeComposeSigningController.swift",
+      "sha256": "4855ac642e901f518fe4ccf2ba2975228a91ae33472c7335950c3124f5b4f742",
+      "bytes": 7480,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeIdentityAccounts.swift",
+      "sha256": "94de35d3692872cc136609c991749f3eb3b9cc5ce948c9efc00fc523aa8b4d65",
+      "bytes": 19039,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeIdentityManagementBroker.swift",
+      "sha256": "5cc9291a5beb46135e0dcc89f022d62e8b8e615b27926253d11166529e175d8e",
+      "bytes": 5440,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeIdentityManagementController.swift",
+      "sha256": "d0251645535578b8410d2b4740289f9f845dbf27278bfb4f676eaf0a3aeafa24",
+      "bytes": 9055,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeIdentityPfxJobs.swift",
+      "sha256": "e977a7e9e3f0fe753e1dd53aeda8948522bc00ffdb1e4bdc1e8526cc18327023",
+      "bytes": 7077,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeLegacyDecryptJob.swift",
+      "sha256": "2dc52c036fb763becf1eb9519c1028ccfce043c1dec46b8fb401c6ccfe9af086",
+      "bytes": 3139,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeLegacyPfxFrame.swift",
+      "sha256": "c0a08d2f358a7abee646aeaf063008af814621216c820665acb0342e4d916686",
+      "bytes": 4071,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeLegacyPfxResultDecoder.swift",
+      "sha256": "478cc4cb8e9b80d59c7a3f7571c5e32127156acdda5bef827f9571377c613a94",
+      "bytes": 7433,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeLegacyPfxWorkerParent.swift",
+      "sha256": "aff851c2a0b907baa32ea77d55a8f91e5d89fceee255bfb7a7047e725358068d",
+      "bytes": 16566,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeLegacyReadBroker.swift",
+      "sha256": "523c3826199fa86090f30e673add188ca9703b02821ef36dabe8b989001c756f",
+      "bytes": 8681,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeLegacyReadController.swift",
+      "sha256": "929900597a9c64f64e243c2496a2fa8f5d1f6b6ed6417bd9b021e1d5fd99fdd8",
+      "bytes": 7318,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeMailStorageCoordinator.swift",
+      "sha256": "298a7b558f66c121c10886edebda94fd05de62fdce448c937f8faf6cc648a023",
+      "bytes": 44212,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeMailStorageSetup.swift",
+      "sha256": "5f944b167d55d56760ec955fa1266ddffe2d323bf0affdf4426ff9fa10a10197",
+      "bytes": 52067,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativePfxFileReader.swift",
+      "sha256": "b0020666b999a181096dbddea6857e44558ce3af294975665c4b7c9ed7d20142",
+      "bytes": 2673,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativePfxFrame.swift",
+      "sha256": "bd1bf02fa1c17805018df49b28a3ff9220b194a78cb17ac911d09b5797c7936b",
+      "bytes": 4795,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativePfxIdentityImportSession.swift",
+      "sha256": "454d3a16ddb71cf95b16336aa341279b26915e96b0672d41fd337c92c55ffcef",
+      "bytes": 7606,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativePfxResultDecoder.swift",
+      "sha256": "879cab6f97a5f679eb345500dd35dc6c43f7790c769e9017bb06a898845d04a9",
+      "bytes": 12069,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativePfxSetupBroker.swift",
+      "sha256": "c980cb8f175a25ec3becc6731afdf4a717a735b69e252125f14a65431174cb21",
+      "bytes": 4533,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativePfxSetupController.swift",
+      "sha256": "11193670e44ac528026e2562ccbac53fca0c2cb8c36950ad4f0140c549a31036",
+      "bytes": 11108,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativePfxSetupSheets.swift",
+      "sha256": "526a353a7e9b316ba670b6534925d0bcb13b6263d000c59589a698056c8cad24",
+      "bytes": 4669,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativePfxWorkerParent.swift",
+      "sha256": "bbb7643fc631d1508c8b10b7e60e56aff87a0f296cff2b123c692b043f9beff8",
+      "bytes": 16401,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeProtectionBroker.swift",
+      "sha256": "cdcf5e2c0e8fee8fbad8bdf5fd0ab7daf64fe3e62a9e51de0e9c253ee35ddb01",
+      "bytes": 19034,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeProtectionChannel.swift",
+      "sha256": "0e07ed71476e21e3988125f5d4011f08b6fdfcb2d0a59141c020168d40371586",
+      "bytes": 23943,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeProtectionController.swift",
+      "sha256": "5a2f89aa21891484e385a52c2bb37288bcd308b69e9f68881f315a0fb7a2c168",
+      "bytes": 8912,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeProtectionFacadeWork.swift",
+      "sha256": "73b1d49714cf1be90e32068c7431aa24f19297d300ffb38f6b2d929a52964875",
+      "bytes": 2078,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeProtectionFrames.swift",
+      "sha256": "0c9c82cf86eb461160406b1fdce83110562028811d7f65f08adb5916ecfd806e",
+      "bytes": 3400,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeProtectionHostResources.swift",
+      "sha256": "15fb380ea8dbb04d4c29787b3b7e0a05679747b1c15dd632fdf551789cf80dda",
+      "bytes": 1937,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeProtectionJSON.swift",
+      "sha256": "5c547ca4c27b5c947fac9bed6ea28a2689495972dff4427bd2ca39837bb45a3c",
+      "bytes": 3045,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativePublicCertificate.swift",
+      "sha256": "1694179ce34abf651c0e3b648b7d9980879162a76c6fc8b729d8525860e722b9",
+      "bytes": 1262,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeRecipientJSON.swift",
+      "sha256": "4f7c96be592fe023b550b8e026acf42fbf107d5a2a9e84f16f84bae5e619a793",
+      "bytes": 2736,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeRecipientPolicy.swift",
+      "sha256": "4d590414225f6cc123848209309e6874804d2c4b10925b13c4c7779daa42a387",
+      "bytes": 7756,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeRecipientWorkerParent.swift",
+      "sha256": "45aacaca24fac204af7010b889f392095d2e8dc282dc469f9f9d1014eaa3ae9f",
+      "bytes": 15862,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeSigningChannel.swift",
+      "sha256": "0e2573f86f7b4b9ee9f6d4b19c0ba0c2eb051efa3127983a56e14c599d9b7fd8",
+      "bytes": 14260,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeSigningFrames.swift",
+      "sha256": "eff493c1b77bfe481811a3e461d92cc0971ac17aad61abf9ee7af0b6da16c36f",
+      "bytes": 3321,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeSigningJSON.swift",
+      "sha256": "95b2d697836a462826cd0c98ad08a6a27927e5c29aa960ebd88ad02bea115a91",
+      "bytes": 3000,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeSigningLaunchDrain.swift",
+      "sha256": "c56f8874cad90d5294836f7f18b252fdff65ba7833efb40e1ed14423d7a42850",
+      "bytes": 1104,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeStorageHostService.swift",
+      "sha256": "2dc6d90b0d9667c5c41b6f8231ab476b0275b7891f87f6fb449ec4fd3f199bed",
+      "bytes": 11115,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeStorageJSON.swift",
+      "sha256": "5c1a8ba991bf76e71b091bd8adfe500ee7579395847e3b302a62568d291bd67d",
+      "bytes": 3873,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeStorageLegacyBackend.swift",
+      "sha256": "41eed1ed6e382b6a8586626afc62ab62b348211a3205d639dd723455c9977b34",
+      "bytes": 2326,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeStorageLegacySchema.swift",
+      "sha256": "f53842f700fcbce8bd7485fcaa42df8c9cbae623cf709255166353f4d773772a",
+      "bytes": 7542,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeStoragePipeLane.swift",
+      "sha256": "ac959df07830700ab6729cf7341cfef58f79f695b09b401b7884341f12b94e46",
+      "bytes": 4689,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeStorageProtocol.swift",
+      "sha256": "1808e316a636b07d98806d5edd881a8ea168a0717ffd3b59b56c458f7b888b4c",
+      "bytes": 3948,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeStorageResourceAdmission.swift",
+      "sha256": "7555f405d0b5e60d4b5a0ada1b6a1c484d2d16c9df123609ebf6bf67856c3053",
+      "bytes": 3262,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeStorageRestartDrain.swift",
+      "sha256": "8044d28da3814f4c24fa6552bc3ed9eab01385e34a06c7f538b3841b38f79bda",
+      "bytes": 1371,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeStorageSetupController.swift",
+      "sha256": "58ea561b854f0b51f8680ddf51c9b11d8b275e2320d193f3bac122c5211a6d41",
+      "bytes": 9104,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeStorageSetupFlow.swift",
+      "sha256": "d4e045546e61449c71576934a84995a3f56822dcbed1ae8ed9a8ee83e5582a8f",
+      "bytes": 7891,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/NativeStorageWorkscope.swift",
+      "sha256": "79aad02ca3e98c9d45835f11b005a813ce8a945ddb515f22ed0f577c243f7da1",
+      "bytes": 1060,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/OwnFoundationSpawn.swift",
+      "sha256": "b9fa05cca64508648ba59c21a6d85febf68fe1aceb6bce15c7eef6a188b71956",
+      "bytes": 1992,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/OwnSpawnCoordinator.swift",
+      "sha256": "267dc2b478443ab857fe3f896011e370088a4e56f7aaedb3687e8e34dbc8affd",
+      "bytes": 1823,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/PrivateCryptoSlotGate.swift",
+      "sha256": "a2d9089b6a064919b7c67cee89feb4059b9eeacc0a90aab0e38c2223996e31cc",
+      "bytes": 1033,
+      "mode": 420
+    },
+    {
+      "path": "work/native-launcher-integration/core/PrivateIdentityBlobStore.swift",
+      "sha256": "48ed4b835b1b3f5938e433cf67faa59e01f1855ba38f65b46ed10032e0c81c29",
+      "bytes": 14381,
+      "mode": 420
+    },
+    {
+      "path": "work/native-mail-build-transition-product-next/native/NativeIdentityHost.candidate.swift",
+      "sha256": "8fbb5daf6cc3e4e93b54cf24a9a0ca89f03ea93483857c28555225578f44011b",
+      "bytes": 17431,
+      "mode": 420
+    },
+    {
+      "path": "work/native-mail-build-transition-product-next/native/NativeMailBuildTransitionHistoricalReader.swift",
+      "sha256": "4bbe741be2df2f45a8ce96c94436f6fc1f0c4e6012721b9ff17420ee3c362cc8",
+      "bytes": 3151,
+      "mode": 420
+    },
+    {
+      "path": "work/native-mail-build-transition-product-next/native/NativeMailBuildTransitionMarker.swift",
+      "sha256": "96a8256e3f4aea6ed8a0923d1e559ee1402d29951b3c4e33ebcdb36d362e09d4",
+      "bytes": 8091,
+      "mode": 420
+    },
+    {
+      "path": "work/native-mail-build-transition-product-next/native/NativeMailBuildTransitionMarkerReader.swift",
+      "sha256": "a00f98d570c15dbd9f2cca2b098a1de91ef300c5192fe5f7c0f84678e3f2ae52",
+      "bytes": 3914,
+      "mode": 420
+    },
+    {
+      "path": "work/native-mail-build-transition-product-next/native/NativeMailBuildTransitionMarkerWitness.swift",
+      "sha256": "6516515c312aff5ac531e217da1222af0439e5f953d97cc67da9cbd7541b062b",
+      "bytes": 8746,
+      "mode": 420
+    },
+    {
+      "path": "work/native-mail-build-transition-product-next/native/NativeMailBuildTransitionPolicy.swift",
+      "sha256": "7acd36c779fd28b6d5c0be630dda4b1cb14050d48abf0a6002e1d5889699086c",
+      "bytes": 4579,
+      "mode": 420
+    },
+    {
+      "path": "work/native-mail-build-transition-product-next/native/NativeMailBuildTransitionService.swift",
+      "sha256": "4924feecce7e131e3bdb94c002bb614882f6eeac8874e2f1674c5a1e66ad47ac",
+      "bytes": 24156,
+      "mode": 420
+    },
+    {
+      "path": "work/native-mail-build-transition-product-next/native/NativeMailBuildTransitionWitnessReader.swift",
+      "sha256": "9c6b04ad508a80a9d2fd627e7c3016518bc53276cbbc14492358208a397f29ec",
+      "bytes": 4296,
+      "mode": 420
+    },
+    {
+      "path": "work/native-mail-build-transition-product-next/native/NativeMailSourceBroker.swift",
+      "sha256": "511824975c2d0bcb78c5c969b6f53e846457cdff15c54ab9f1079f37140b6159",
+      "bytes": 14534,
+      "mode": 420
+    },
+    {
+      "path": "work/native-mail-build-transition-product-next/native/NativeMailWindowController.integrated.swift",
+      "sha256": "f72313b81378814390f714c2349ea0a13c004e73be4dadbbe9841b9a209250a4",
+      "bytes": 9769,
+      "mode": 420
+    },
+    {
+      "path": "work/native-multifile-build/fresh-build.py",
+      "sha256": "010a59ed2df6533ddc78aa33de58591ccfa71247fedad748566c009d199d982d",
+      "bytes": 16725,
+      "mode": 420
+    },
+    {
+      "path": "work/native-product-build-registry.json",
+      "sha256": "00b47e79fd7ecb715183864363ead385cf205ca70490bfb64c45520a499816d9",
+      "bytes": 7382,
+      "mode": 420
+    },
+    {
+      "path": "work/native-product-bundle-stage/promote.py",
+      "sha256": "b22a74a82059989a11efa5347803d3d4f043058e033f5bd094a45986a1e0a6f8",
+      "bytes": 6562,
+      "mode": 420
+    },
+    {
+      "path": "work/native-product-bundle-stage/stage.py",
+      "sha256": "32ef9bb2b3adffb7fd994c301510e141bc93d3f0f8a9a3b269da8f999ee39a93",
+      "bytes": 15959,
+      "mode": 420
+    },
+    {
+      "path": "work/native-protection-release/assets.py",
+      "sha256": "2446323afb7d0586cd965fd6e27912b984a54cfcbc5b0891f346991b66a833c3",
+      "bytes": 8000,
+      "mode": 420
+    },
+    {
+      "path": "work/native-resource-admission/package.py",
+      "sha256": "d95c004883cd34f829b234d942e51b109e5c2745b121cc05b60cd6f6eac7cb53",
+      "bytes": 33485,
+      "mode": 420
+    },
+    {
+      "path": "work/native-storage-inspector-adoption/FirstContainerInspection.swift",
+      "sha256": "f6501f266af12630451cb5c35557d9d7dc1a5c6ae10cb83a2c4cc72ab2fc7609",
+      "bytes": 13104,
+      "mode": 420
+    },
+    {
+      "path": "work/native-storage-inspector-adoption/ReadOnlyInspectionCore.swift",
+      "sha256": "39a8c42acafb3f590466c62824c14051507a97b9194e705183cd80ab4ac12fb2",
+      "bytes": 3320,
+      "mode": 420
+    },
+    {
+      "path": "work/native-storage-inspector-adoption/StorageInspectorMain.swift",
+      "sha256": "3eb7b8a02f86852b4aa566892cd5e05dcb8770105d89314fc39a60c4f86f7958",
+      "bytes": 4275,
+      "mode": 420
+    },
+    {
+      "path": "work/node22-acquisition/sync-pinned-runtime.py",
+      "sha256": "5c1906e772cf5361c0fb4bb39a12f68de7050fc77fce4a2de163b6814d378ac2",
+      "bytes": 2545,
+      "mode": 420
+    },
+    {
+      "path": "work/package-mail-runtime.mjs",
+      "sha256": "0d9ebd22b4c814e0aa7f39ff55e58a0f5e12219e7609c592381ca25c296cfa9f",
+      "bytes": 3478,
+      "mode": 420
+    },
+    {
+      "path": "work/praxis-archive-type-review/check-archive-types.py",
+      "sha256": "5c8db26ca891fc53a01b78633c70c95fd9fa0e7c87ecc18131adcd6da818850b",
+      "bytes": 3091,
+      "mode": 420
+    },
+    {
+      "path": "work/register-yahoo-url-purpose.py",
+      "sha256": "4a49dc552da1a0463fdd2405c4c17e42882f1c2b7bca634a55e0da74e7202164",
+      "bytes": 1786,
+      "mode": 420
+    },
+    {
+      "path": "work/release-assets.json",
+      "sha256": "192c0896656b72f4132ecc45c04398bfca13550ff326bb6efb99929ed48e53ce",
+      "bytes": 13567,
+      "mode": 420
+    },
+    {
+      "path": "work/release-speed/native-build-cache.py",
+      "sha256": "8f911756d2bb79e95d6a8cc65b630ea7c64b32f69efc80ad6de78d37274f5056",
+      "bytes": 16119,
+      "mode": 420
+    },
+    {
+      "path": "work/release-speed/native-build-fresh.py",
+      "sha256": "69b1343112729966e674bd90abadd595460078f4ff313e71124886d4fa305fe1",
+      "bytes": 8393,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-cms-worker/CmsWorkerParent.mjs",
+      "sha256": "cb0511357b11a2dd5560a2981b8cde85fd261d86769745a253ff9544ed73a9a5",
+      "bytes": 8375,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-cms-worker/LICENSE-PROVENANCE.json",
+      "sha256": "09e8294e9d25c4b184a80958406a059e1571e876f571c3b4590c7bfc0de51ec6",
+      "bytes": 954,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-cms-worker/build.py",
+      "sha256": "0cb0fdf3819a59c0c4848e0266b54171443ecd59954f72fb8f12d87dbdcdcd5c",
+      "bytes": 4035,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-cms-worker/cms_worker.c",
+      "sha256": "492d73977de33ba5aa6772aa64d85c6c1771614c39a736b742453243e91290f5",
+      "bytes": 21560,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-cms-worker/run-gates.py",
+      "sha256": "7a0cefc5ae5f6ae581b8a87716fbc1510ceb6cd1d0a668e82317ad0cbe508322",
+      "bytes": 2077,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-cms-worker/worker-entry.mjs",
+      "sha256": "e5b2f07953a155d9c70ad3a564285bf73bc304fdbbc42ea0544376a49c484018",
+      "bytes": 675,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/CheckProtectionAPI.swift",
+      "sha256": "5c7db79e15cafd545d762f29332a4c0cf6168f8a3855b7782beb1fed40821e96",
+      "bytes": 6642,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/CheckProtectionBroker.swift",
+      "sha256": "305802c8fae1e2826211b7d08b85cca62b08d87bdcc63e21a09c3fd3fc13d69c",
+      "bytes": 10468,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/CheckProtectionChannel.swift",
+      "sha256": "65b2f45a48a5cdc8ea6c9e0562907e5c7af22ae301cd64cd4adf156be319dff0",
+      "bytes": 5173,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/CheckRecipientPolicy.swift",
+      "sha256": "a0c16075c4f1e37778a8b191e0ff981a15fc82b62dcd5f3b3ff458b0cb27538f",
+      "bytes": 3147,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/CheckRestartJournal.mjs",
+      "sha256": "875d9fb0c401768437d27c0a6e83dd3311e83d29b1a4327520b68cb6e227e31d",
+      "bytes": 1491,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeProtectionBootstrap.mjs",
+      "sha256": "2478ccdfb72ca99ecab62b7017a70650bd9e527f074868038cd0db758852fa76",
+      "bytes": 360,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeProtectionBroker.swift",
+      "sha256": "cdcf5e2c0e8fee8fbad8bdf5fd0ab7daf64fe3e62a9e51de0e9c253ee35ddb01",
+      "bytes": 19034,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeProtectionChannel.swift",
+      "sha256": "6b91879f6654384f2b6eb127c2f509755bf7ec62952831ce2b9abfa377e65bfb",
+      "bytes": 19670,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeProtectionClient.mjs",
+      "sha256": "5f487c4dd9ad66da51ff5c9536b8aa571299f2df0aaae6fc9a54f083f7ae5691",
+      "bytes": 12818,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeProtectionController.swift",
+      "sha256": "afbfd206d1b67e9c65e0102d25a6c8fb03244c678828a7826140de1e3e567c9d",
+      "bytes": 8480,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeProtectionFDs.mjs",
+      "sha256": "2091615cab2499bbcd47a70f335417a9b4a5915f6141c58d591f436409bbcf3b",
+      "bytes": 782,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeProtectionFrames.swift",
+      "sha256": "0c9c82cf86eb461160406b1fdce83110562028811d7f65f08adb5916ecfd806e",
+      "bytes": 3400,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeProtectionJSON.swift",
+      "sha256": "5c547ca4c27b5c947fac9bed6ea28a2689495972dff4427bd2ca39837bb45a3c",
+      "bytes": 3045,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeProtectionServerProcess.swift",
+      "sha256": "cb170c6ad13ec8e837e5377c7156cb43f749a0e19f6da4962164c3de5027a136",
+      "bytes": 9862,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeRecipientJSON.swift",
+      "sha256": "4f7c96be592fe023b550b8e026acf42fbf107d5a2a9e84f16f84bae5e619a793",
+      "bytes": 2736,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeRecipientPolicy.swift",
+      "sha256": "4d590414225f6cc123848209309e6874804d2c4b10925b13c4c7779daa42a387",
+      "bytes": 7756,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/NativeRecipientWorkerParent.swift",
+      "sha256": "534c1ef76f14b82c7d9a04717cfb63ee8b5a71d71e7213ba1cbb3071d1644231",
+      "bytes": 15833,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/OriginalComposeDOM.cjs",
+      "sha256": "ccc6938251da8592b52489263550dc029d84256e43743ee22c1e47ad0113301a",
+      "bytes": 6772,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/Outlook-Native-Protection.mjs",
+      "sha256": "8ba1d1bf6d789cc02791bad047d3ed8947f870d967e3f0ab481282cc8351aadd",
+      "bytes": 426,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/OwnBrokerAccounts.mjs",
+      "sha256": "a226f917bdeac71a03e4e931fb20524129a69d7c47fa926922db8278ca222cf9",
+      "bytes": 1404,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/OwnProtectionClient.mjs",
+      "sha256": "61503bf1588b2a4cecad091c8d40b7bef35c526ff823e2f501a204a4535ec004",
+      "bytes": 5957,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/SigningJSON.mjs",
+      "sha256": "d80b8af8b258f4f2595f533114620fe19e8d527792f52f2a9a063468df9b6237",
+      "bytes": 1640,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/SmimeProtectedMime.mjs",
+      "sha256": "7883976c0ff4da2344ecd2f42bdad160ed0e0566ef3d17c8f51f51bc3e068308",
+      "bytes": 3983,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/SmimeProtectionRoutes.mjs",
+      "sha256": "01a564f15b3dd033dbd42c460cb4289917a8f8a1e7a8e9beeaa35623fafa5a83",
+      "bytes": 3399,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/SmimeProtectionService.mjs",
+      "sha256": "ce819f0d7446a393fe95f04b0d9659f010b8f6fce8da210f08c30455c7cdcc57",
+      "bytes": 15854,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/Transport.py",
+      "sha256": "4e32a9fd6ce326d6d831c1d01e48aafa7e5e5d83b0f2b554fe99b86771b3233f",
+      "bytes": 3044,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/api-owner.patch",
+      "sha256": "ab3fe2bfca6852f2b1e7b825f4ca84a7445ced396130fdb4da7459f9b4b80266",
+      "bytes": 2126,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/app.patch",
+      "sha256": "cac94cb752c4fbe5551645be4904f96666c358fa8fe1bf2ccc10ea165cb74820",
+      "bytes": 3305,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/build-private-pipes.py",
+      "sha256": "a20465b52a668e4a2b55d77b0b8462692a247a9d31d7beea1cdd5ace0d07a18e",
+      "bytes": 1949,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/build-worker.py",
+      "sha256": "fc65977d58195a551bc2dd34e8048eeb55b7a88235e0cf8ce907e84294520589",
+      "bytes": 4080,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/fastmail-sealed.patch",
+      "sha256": "e3f9972fe943f0f00b6a4e22a60777a9f397393f033cf0fe4f1071dbbb9e9f9e",
+      "bytes": 4694,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/manager.patch",
+      "sha256": "d14b146da6670996233982b00929e7a40dc75aeca53727aa5c163f534dc3d8b9",
+      "bytes": 7078,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/native-process-owner.patch",
+      "sha256": "7d251d5dc20d8643a7784f1d04cec4189b4d9d513043716b37b8079b885a5a7a",
+      "bytes": 6440,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/private_protection_lanes.c",
+      "sha256": "9ecd9d2580d7b5858d66b255ce47d576e87b5368b27f5bb5a128308757d7ce6f",
+      "bytes": 1623,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/product-resources-48806/Resources/SMIMEPrivate/LICENSE-MAP.json",
+      "sha256": "84382c03b1a9f18e46c3291a44a190fea67e34811b69c9aa547a3ec60c25f209",
+      "bytes": 175,
+      "mode": 384
+    },
+    {
+      "path": "work/smime-encryption-workflow/product-resources-48806/Resources/SMIMEPrivate/NODE-OPENSSL-LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "bytes": 145485,
+      "mode": 384
+    },
+    {
+      "path": "work/smime-encryption-workflow/product-resources-48806/Resources/SMIMEPrivate/worker-entry.mjs",
+      "sha256": "fcc5eb53264357317e32c6fbf4f17f2fc7f741d0632f037176cbfc19178dc67a",
+      "bytes": 680,
+      "mode": 384
+    },
+    {
+      "path": "work/smime-encryption-workflow/product-resources-48806/Resources/SMIMEVerify/LICENSE-MAP.json",
+      "sha256": "73e3f6d8090388b4303eccb5e695c4b34ec1b67ae0989cc1e4dac28b1c53922a",
+      "bytes": 380,
+      "mode": 384
+    },
+    {
+      "path": "work/smime-encryption-workflow/product-resources-48806/Resources/SMIMEVerify/NODE-OPENSSL-LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "bytes": 145485,
+      "mode": 384
+    },
+    {
+      "path": "work/smime-encryption-workflow/product-resources-48806/Resources/SMIMEVerify/worker-entry.mjs",
+      "sha256": "e5b2f07953a155d9c70ad3a564285bf73bc304fdbbc42ea0544376a49c484018",
+      "bytes": 675,
+      "mode": 384
+    },
+    {
+      "path": "work/smime-encryption-workflow/product-resources-48806/Resources/runtime/arm64/NODE-LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "bytes": 145485,
+      "mode": 384
+    },
+    {
+      "path": "work/smime-encryption-workflow/product-resources-48806/Resources/runtime/x86_64/NODE-LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "bytes": 145485,
+      "mode": 384
+    },
+    {
+      "path": "work/smime-encryption-workflow/recipient-frame.h",
+      "sha256": "21ebf58a6968472b30934ab78c694f36b52318721d5c58267ff822c3d04b8227",
+      "bytes": 5056,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/recipient_policy.c",
+      "sha256": "395a669fa683f35faec967bd3fe16489919f49a32421b637ab8accc8790122c4",
+      "bytes": 9727,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/ui-api-owner.patch",
+      "sha256": "c5666f01a511383000fd6e466858ff9c4f251c0ac5337d1c7d5a5f42b7bd85bf",
+      "bytes": 2236,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/ui.patch",
+      "sha256": "8fcd3993e87ed1019efd7e02f25b3f4da1fd2be41b1e95de046465c22cc47543",
+      "bytes": 30919,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-encryption-workflow/worker-entry.mjs",
+      "sha256": "c26c121d8cfa7e1a2cb38b9820d079c5f4388587754359940fa7d3b85ac8c82e",
+      "bytes": 599,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/CheckLegacyAPI.swift",
+      "sha256": "cb75d3cee65b67e8c9c8efda611e352c66214252132f5d2e0fe35b80af736d76",
+      "bytes": 9858,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/CheckLegacyJob.swift",
+      "sha256": "c808ac27e53e6ad29de7ad4521f7ec271b6ae3ac55653b3c7770292245e89bf8",
+      "bytes": 5718,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/LegacyAPI-body.mjs",
+      "sha256": "40649e85a6e1fa179dc02e406835b9eb531bb2338fcfb91add08854f9f67b39d",
+      "bytes": 8980,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/LegacyAPI-prefix.mjs",
+      "sha256": "23b64dcc5e361bf59550c7b72fceeecc1f7a68b31bc4a7bb34f610353cbe796b",
+      "bytes": 8847,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/LegacyAPI.mjs",
+      "sha256": "d1b28709cce128f21c154317cf44f14625044bcdc5c12169d49732345948fad3",
+      "bytes": 17827,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/LegacyCbcMime.mjs",
+      "sha256": "fc91c7e33019fcafd5d78c8342c39110e4b0645f78c09a2ff49fd1c01dc908b8",
+      "bytes": 3485,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/NativeLegacyDecryptJob.swift",
+      "sha256": "2dc52c036fb763becf1eb9519c1028ccfce043c1dec46b8fb401c6ccfe9af086",
+      "bytes": 3139,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/NativeLegacyPfxFrame.swift",
+      "sha256": "c0a08d2f358a7abee646aeaf063008af814621216c820665acb0342e4d916686",
+      "bytes": 4071,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/NativeLegacyPfxResultDecoder.swift",
+      "sha256": "478cc4cb8e9b80d59c7a3f7571c5e32127156acdda5bef827f9571377c613a94",
+      "bytes": 7433,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/NativeLegacyPfxWorkerParent.swift",
+      "sha256": "aff851c2a0b907baa32ea77d55a8f91e5d89fceee255bfb7a7047e725358068d",
+      "bytes": 16566,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/NativeLegacyReadBroker.swift",
+      "sha256": "523c3826199fa86090f30e673add188ca9703b02821ef36dabe8b989001c756f",
+      "bytes": 8681,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/NativeLegacyReadController.swift",
+      "sha256": "0aee609f04661c9bfeb2d57723f8799a4c126ab13d040370169e76035b6df0a2",
+      "bytes": 7013,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/OwnLegacyAccounts.mjs",
+      "sha256": "a226f917bdeac71a03e4e931fb20524129a69d7c47fa926922db8278ca222cf9",
+      "bytes": 1404,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/bootstrap.patch",
+      "sha256": "d7856093d57e9969a290b399346ad2726c6ef760b3fb7ae85249e9dcdff7bc61",
+      "bytes": 664,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/build.py",
+      "sha256": "67b63501f9cdd50d341b9848bf6403ce1d9f1a1fbbcece88118b41d0a9feb448",
+      "bytes": 3738,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/candidate/outputs/LegacyCbcMime.mjs",
+      "sha256": "fc91c7e33019fcafd5d78c8342c39110e4b0645f78c09a2ff49fd1c01dc908b8",
+      "bytes": 3485,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/candidate/outputs/NativeProtectionBootstrap.mjs",
+      "sha256": "23e0d1d54d21e1a60104956346f19f8498da785c6fad94b8a578a514cc82ebfc",
+      "bytes": 383,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/candidate/outputs/NativeProtectionClient.mjs",
+      "sha256": "0ee6706f145cf87bd15570353e31f0f93cb93a6ea5c74cbad12b080f589a406f",
+      "bytes": 14461,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/candidate/outputs/SmimeProtectionService.mjs",
+      "sha256": "401127ec50e8110e7f5fea6f435c368684ad6259e49ac00b07d92e15ab32f5bc",
+      "bytes": 16816,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/candidate-native/NativeProtectionChannel.swift",
+      "sha256": "0e07ed71476e21e3988125f5d4011f08b6fdfcb2d0a59141c020168d40371586",
+      "bytes": 23943,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/channel.patch",
+      "sha256": "8266b954990034dc09409930f2c0c879fffee78b202d2ef239a5a2ff991b04be",
+      "bytes": 15365,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/client.patch",
+      "sha256": "5ac945e08aaf1b830638cc30f490c6d65cca5eae76dffd7d43bd6b5f9a4d9846",
+      "bytes": 15317,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/legacy_worker.c",
+      "sha256": "9950ae03657abcde8ad9ca3151fe89a15ab8af5dc838b91b87d7c77826884b48",
+      "bytes": 36866,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/service.patch",
+      "sha256": "d47160b6f0730fb94c42d6c0687caf31f11577af604386667f6989c4ec8111bb",
+      "bytes": 10821,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/ui.patch",
+      "sha256": "c52939702c5cd96446816e7d15a3e7eafae6584e7e484113fbb8a694ba3fc52c",
+      "bytes": 7582,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-legacy-cbc-read/worker-entry.mjs",
+      "sha256": "844b6561ec3a56a23b151d582970e9262132cc6fdaafc38863943c86fdcbf3b3",
+      "bytes": 680,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-pfx-worker/NativePfxResultDecoder.swift",
+      "sha256": "879cab6f97a5f679eb345500dd35dc6c43f7790c769e9017bb06a898845d04a9",
+      "bytes": 12069,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-pfx-worker/NativePfxWorkerParent.swift",
+      "sha256": "06512bda1a192a1df5d2b29f118fe2a6192a037e52bb256ac5b5983b433bc4dc",
+      "bytes": 15775,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-pfx-worker/build.py",
+      "sha256": "12c51c13dc7c122946b35673237d8be8e204343e967780b29a5f7772e9d6b6c9",
+      "bytes": 3732,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-pfx-worker/inventory.py",
+      "sha256": "a493ab716151bffd80e2aa6dee80f4071a252cf001c232b38c78198b39e83c92",
+      "bytes": 4007,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-pfx-worker/pfx_worker.c",
+      "sha256": "55397986036a4ad658f625b1c8fdb3d1f96ee8f0c4e70765d9b4308fc13b9928",
+      "bytes": 37400,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-pfx-worker/worker-entry.mjs",
+      "sha256": "fcc5eb53264357317e32c6fbf4f17f2fc7f741d0632f037176cbfc19178dc67a",
+      "bytes": 680,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-signing-product/private-resource-stage/Resources/SMIMEVerify/LICENSE-MAP.json",
+      "sha256": "73e3f6d8090388b4303eccb5e695c4b34ec1b67ae0989cc1e4dac28b1c53922a",
+      "bytes": 380,
+      "mode": 420
+    },
+    {
+      "path": "work/smime-signing-product/private-resource-stage/Resources/SMIMEVerify/NODE-OPENSSL-LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "bytes": 145485,
+      "mode": 384
+    },
+    {
+      "path": "work/smime-signing-product/private-resource-stage/Resources/SMIMEVerify/worker-entry.mjs",
+      "sha256": "e5b2f07953a155d9c70ad3a564285bf73bc304fdbbc42ea0544376a49c484018",
+      "bytes": 675,
+      "mode": 384
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+// Atomic, bounded application of the original receive/status projection.
+// Provider I/O and original MIME/UID/rule planning stay in their existing owners.
+const fail=(code,message)=>Object.assign(Error(message),{code}),clone=value=>JSON.parse(JSON.stringify(value));
+const statusKeys=new Set(['flag','flagDone','flagDue','flagMyDay','unread']);
+export function createMailReceiveBatch({transaction,prepare,writePrepared,checkRevision,assertMailFolders,bump}={}){
+ if([transaction,prepare,writePrepared,checkRevision,assertMailFolders,bump].some(f=>typeof f!=='function'))throw new TypeError('Actual repository transaction primitives required');
+ async function applyReceiveBatch({accountSource,source,expectedHead,expectedRegistryRevision,expectedActivationId,changes,assertCurrent}={}){
+  if(typeof assertCurrent!=='function')throw fail('integration','Original receive context required');if(typeof accountSource!=='string'||!accountSource||accountSource.length>600||typeof source!=='string'||!source||source.length>600||!Number.isSafeInteger(expectedHead)||expectedHead<0||!Number.isSafeInteger(expectedRegistryRevision)||expectedRegistryRevision<1||!Array.isArray(changes)||changes.length>1000||new Set(changes.map(c=>c?.message?.id)).size!==changes.length)throw fail('validation','Invalid receive batch');
+  const original=clone(changes);if(new TextEncoder().encode(JSON.stringify(original)).length>64000000)throw fail('limit','Receive batch exceeds64 MB');
+  const prepared=[],tuples=new Set();for(const change of original){if(!Number.isSafeInteger(change.expectedRevision)||change.expectedRevision<0)throw fail('validation','Invalid receive revision');const entry=await prepare(change.message),message=entry.value;if((message.remoteAccountSource||message.remoteSource)!==accountSource||typeof message.remoteSource!=='string'||!message.remoteSource||typeof message.remoteUid!=='string'||!message.remoteUid||message.remoteUid.length>1000||['Entwürfe','Postausgang'].includes(message.folder)||message.sendAt!=null||message.scheduledAccount)throw fail('unsupported','Receive scope or message is unavailable');const tuple=JSON.stringify([message.remoteSource,message.remoteUid]);if(tuples.has(tuple))throw fail('validation','Duplicate receive source UID');tuples.add(tuple);prepared.push({...entry,expectedRevision:change.expectedRevision});}
+  if(assertCurrent()!==true)throw fail('conflict','Original receive context changed');return transaction(['records','blobs','attempts','folderRegistry','meta'],'readwrite',ctx=>{
+   let registry,head,pending=2;const begin=()=>{if(--pending)return;if(assertCurrent()!==true)throw fail('conflict','Original receive context changed');if(head?.revision!==expectedHead||registry?.revision!==expectedRegistryRevision)throw fail('conflict','Mailbox or folder registry changed');if(!prepared.length){ctx.set({head:expectedHead,changed:0});return}let remaining=prepared.length;const writes=[];
+    for(const entry of prepared)ctx.get('records',entry.value.id,row=>{checkRevision(row,entry.expectedRevision);assertMailFolders(entry.value,registry.config);if(!row&&entry.value.remoteSource!==source)throw fail('unsupported','New receive row belongs to another source');
+     if(row){if((row.value.remoteAccountSource||row.value.remoteSource)!==accountSource)throw fail('conflict','Receive target account changed');if(row.value.remoteSource!==source){if(row.value.remoteUid!==entry.value.remoteUid||row.value.remoteSource!==entry.value.remoteSource)throw fail('conflict','Receive group identity changed');const a=clone(row.value),b=clone(entry.value);for(const k of statusKeys){delete a[k];delete b[k]}if(JSON.stringify(a)!==JSON.stringify(b))throw fail('unsupported','Other source changes require a different command')}}
+     const accept=()=>writePrepared(ctx,entry,()=>{if(assertCurrent()!==true)throw fail('conflict','Original receive context changed');writes.push({...row,id:entry.value.id,revision:entry.expectedRevision+1,value:entry.value});if(--remaining)return;for(const value of writes)ctx.putRecord(value);bump(ctx,next=>ctx.set({head:next,changed:writes.length}));});
+     if(row?.attemptId)ctx.get('attempts',row.attemptId,attempt=>{if(attempt?.state==='unconfirmed')throw fail('unconfirmed','Resolve delivery before receive changes');accept()});else accept();
+    });
+   };ctx.get('meta','head',value=>{head=value;begin()});ctx.get('folderRegistry','active',value=>{registry=value;begin()});
+  },{requireActivationBinding:true,expectedActivationId});
+ }
+ return Object.freeze({applyReceiveBatch});
+}

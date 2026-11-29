@@ -1,0 +1,17 @@
+{
+  "licenses": [
+    {
+      "arch": "arm64",
+      "fullNodeLicense": "third_party/node/LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "origin": "Official Node22.23.5 signed/hash-admitted archive; contains Node MIT plus OpenSSL Apache2.0 and bundled third-party notices; keep whole file with packaging."
+    },
+    {
+      "arch": "x86_64",
+      "fullNodeLicense": "third_party/node/LICENSE",
+      "sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "origin": "Official Node22.23.5 signed/hash-admitted archive; contains Node MIT plus OpenSSL Apache2.0 and bundled third-party notices; keep whole file with packaging."
+    }
+  ],
+  "newImplementation": "Locally authored project-specific C/JS protocol adapter; no third-party source copied into implementation. It uses pinned Node/OpenSSL headers and their existing notices. No added third-party binary library."
+}

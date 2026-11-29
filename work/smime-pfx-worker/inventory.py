@@ -1,0 +1,20 @@
+from pathlib import Path
+import subprocess,json,hashlib,datetime
+root=Path(__file__).resolve().parent;base=root.parent/'node22-acquisition';admitted=json.loads((base/'admission.json').read_text())['candidates']
+required=['OSSL_LIB_CTX_new','OSSL_PROVIDER_load','EVP_MD_fetch','EVP_KDF_fetch','EVP_KDF_CTX_new','EVP_KDF_derive','EVP_MAC_fetch','EVP_MAC_CTX_new','EVP_MAC_init','EVP_MAC_update','EVP_MAC_final','PKCS12_key_gen_utf8_ex','ASN1_item_d2i_ex','ASN1_item_i2d','PKCS12_SAFEBAGS_it','PKCS12_SAFEBAG_get_nid','PKCS12_SAFEBAG_get_bag_nid','PKCS12_SAFEBAG_get0_safes','PKCS12_SAFEBAG_get0_p8inf','PKCS12_SAFEBAG_get0_pkcs8','PKCS12_SAFEBAG_get1_cert_ex','PKCS12_SAFEBAG_get0_attrs','PKCS8_PRIV_KEY_INFO_it','PKCS8_PRIV_KEY_INFO_free','EVP_PKCS82PKEY_ex','EVP_PKEY_CTX_new_from_pkey','EVP_PKEY_private_check','EVP_PKEY_pairwise_check','EVP_PKEY_eq','EVP_PKEY_get0_provider','EVP_DigestSignInit_ex','EVP_DigestSignUpdate','EVP_DigestSignFinal','EVP_DigestVerifyInit_ex','EVP_DigestVerifyUpdate','EVP_DigestVerifyFinal','EVP_CIPHER_fetch','EVP_CIPHER_CTX_new','EVP_DecryptInit_ex2','EVP_DecryptUpdate','EVP_DecryptFinal_ex','OSSL_PARAM_construct_octet_string','OSSL_PARAM_construct_utf8_string','OSSL_PARAM_construct_uint64','OSSL_PARAM_construct_end','X509_SIG_get0','X509_check_private_key','X509_check_email','X509_get_ext_d2i','i2d_X509','i2d_PUBKEY','RAND_bytes_ex','CRYPTO_memcmp','OPENSSL_utf82uni','ASN1_INTEGER_get_uint64','OSSL_PARAM_construct_int','EVP_MD_get0_provider','EVP_KDF_get0_provider','EVP_MAC_get0_provider','EVP_CIPHER_get0_provider','OSSL_PROVIDER_get0_name']
+optional=['PKCS12_init_ex','PKCS12_parse','PKCS12_verify_mac','PKCS12_get0_mac','d2i_PKCS12','PKCS12_unpack_authsafes','PKCS12_unpack_p7encdata','PKCS12_decrypt_skey_ex','PKCS12_pbe_crypt_ex','PKCS7_new_ex','d2i_PKCS7','PKCS12_new_ex','PKCS12_parse_ex']
+results=[]
+for item in admitted:
+ binary=Path(item['binary']);assert hashlib.sha256(binary.read_bytes()).hexdigest()==item['binarySha256']
+ command=['xcrun','clang','-arch',item['arch'],'-mmacosx-version-min=12.0','-E','-P','-x','c','-I'+item['headers']]
+ for header in ['openssl/pkcs12.h','openssl/pkcs7.h','openssl/kdf.h','openssl/core_names.h','openssl/evp.h','openssl/x509v3.h','openssl/params.h','openssl/provider.h','openssl/rand.h']:command+=['-include',header]
+ command+=['-'];p=subprocess.run(command,input='',capture_output=True,text=True);assert p.returncode==0,p.stderr
+ (root/('headers-'+item['arch']+'.log')).write_text(p.stdout)
+ nm=subprocess.check_output(['nm','-gU',str(binary)],text=True);exports={line.split()[-1].removeprefix('_')for line in nm.splitlines()if line.split()};symbols={name:{'declared':name in p.stdout,'exported':name in exports}for name in required+optional}
+ assert all(symbols[name]['declared']and symbols[name]['exported']for name in required),{name:symbols[name]for name in required if not all(symbols[name].values())}
+ results.append({'arch':item['arch'],'binarySha256':item['binarySha256'],'headers':item['headers'],'preprocessedHeaderSha256':hashlib.sha256(p.stdout.encode()).hexdigest(),'command':command,'symbols':symbols})
+for folder in ['smime-cms-worker','smime-native-bridge']:
+ frozen=json.loads((root.parent/folder/'freeze-manifest.json').read_text())
+ for file,sha in frozen['files'].items():assert hashlib.sha256((root.parent/folder/file).read_bytes()).hexdigest()==sha,(folder,file)
+report={'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'results':results,'boundary':'Readonly preprocessed pinned headers + actual admitted Mach-O export inventory only. No C implementation/compile/link or PFX key operation executed; provider availability, libctx propagation, KDF/MAC roundtrip require subsequent reviewed actual tests. Frozen V1 worker/bridge unchanged.'}
+(root/'inventory.json').write_text(json.dumps(report,indent=2)+'\n');print('PASS both arch actual preprocessed header declarations and exports for '+str(len(required))+' required public APIs; no C implementation or crypto execution')
