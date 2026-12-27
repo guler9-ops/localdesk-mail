@@ -25,6 +25,12 @@
       "mode": 420
     },
     {
+      "path": ".github/workflows/source.yml",
+      "sha256": "01dc9a42418a534ab3928644a4b5bf5b58a7ee0c5c4f23b070b797686f43c63e",
+      "bytes": 528,
+      "mode": 420
+    },
+    {
       "path": ".gitignore",
       "sha256": "c5ee12bce88f9a834da7f4619234961098e8d6a0e907dbe46972cc1bea981eea",
       "bytes": 419,
@@ -44,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "705db4cb2687197642f180bfc3d1b1dc04c91659b5e49482179f277598a3fd7a",
-      "bytes": 3454,
+      "sha256": "9bd6fc40364b4dddc6af8f33e0a37bcc8350a79600008139a1d20b693c9b3647",
+      "bytes": 3955,
       "mode": 420
     },
     {
@@ -56,8 +62,8 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "c12807fac40dabd979ccc7bb2d1e5dcdba68cf0e899136d6586f9e0d89d9d999",
-      "bytes": 7851,
+      "sha256": "9832056ead4f6dc7fae2749fbf1a1ae0cb4b9ab91a53c2ad65b4159efdbc15be",
+      "bytes": 7545,
       "mode": 420
     },
     {
@@ -2071,6 +2077,12 @@
       "mode": 420
     },
     {
+      "path": "tools/check-public.py",
+      "sha256": "8fd600758ea1b01484cdeb4ebff793f4f1832ea8c151305967bd163a36d4b7e8",
+      "bytes": 2917,
+      "mode": 420
+    },
+    {
       "path": "tools/check-syntax.mjs",
       "sha256": "4329d175bf99fcd270f7fe5a7e0b0298f1d178ea895d3246a5d928a59d633614",
       "bytes": 3118,
@@ -3553,6 +3565,12 @@
       "mode": 420
     },
     {
+      "path": "work/smime-legacy-cbc-read/candidate-native/NativeProtectionChannel.swift",
+      "sha256": "0e07ed71476e21e3988125f5d4011f08b6fdfcb2d0a59141c020168d40371586",
+      "bytes": 23943,
+      "mode": 420
+    },
+    {
       "path": "work/smime-legacy-cbc-read/candidate/outputs/LegacyCbcMime.mjs",
       "sha256": "fc91c7e33019fcafd5d78c8342c39110e4b0645f78c09a2ff49fd1c01dc908b8",
       "bytes": 3485,
@@ -3574,12 +3592,6 @@
       "path": "work/smime-legacy-cbc-read/candidate/outputs/SmimeProtectionService.mjs",
       "sha256": "401127ec50e8110e7f5fea6f435c368684ad6259e49ac00b07d92e15ab32f5bc",
       "bytes": 16816,
-      "mode": 420
-    },
-    {
-      "path": "work/smime-legacy-cbc-read/candidate-native/NativeProtectionChannel.swift",
-      "sha256": "0e07ed71476e21e3988125f5d4011f08b6fdfcb2d0a59141c020168d40371586",
-      "bytes": 23943,
       "mode": 420
     },
     {

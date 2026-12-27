@@ -14,15 +14,20 @@ The repository contains application sources, native macOS source components, sel
 
 Personal mail, attachments, account configuration, passwords, tokens, certificates, browser profiles, local databases, internal test transcripts, compiled applications and bundled runtimes are excluded from this source export. No previous Git history is imported.
 
+## License and scope
+
+The [MIT license](LICENSE) covers original project contributions. See [third-party notices](THIRD_PARTY_NOTICES.md) for the MPL-2.0 calendar sources, embedded MIT and BSD-3-Clause notices, and runtime license texts. This preview contains no installable macOS package.
+
 ## Check the source
 
-Install Node.js 22 and Python 3, then run:
+From a Git checkout with Node.js 22 and Python 3, run:
 
 ```sh
-npm run syntax
+python3 tools/check-public.py
+node --experimental-vm-modules tools/check-syntax.mjs . --include-build-tools
 ```
 
-This parses JavaScript, executable HTML script bodies and Python sources. It does not run the application, connect accounts, send mail, invoke native security components or prove runtime correctness. No npm dependencies need to be installed.
+The first command verifies the tracked inventory, content hashes and selected third-party notices. The second parses JavaScript, executable HTML script bodies and Python sources. It does not run the application, connect accounts, send mail, invoke native security components or prove runtime correctness. No npm dependencies need to be installed.
 
 ## Build status
 

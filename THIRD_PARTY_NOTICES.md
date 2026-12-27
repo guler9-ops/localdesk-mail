@@ -1,6 +1,6 @@
 # Third-party notices — localdesk-mail
 
-The root MIT license applies to the project’s own contributions. It does not replace the licenses or copyright notices of third-party code. The following source paths identify the pinned Source36 baseline; the public export manifest records their final paths. No Microsoft affiliation or endorsement is asserted.
+The root MIT license applies to the project’s own contributions. It does not replace the licenses or copyright notices of third-party code. The paths below refer to the public source tree. No Microsoft affiliation or endorsement is asserted.
 
 ## ical.js — MPL-2.0
 
@@ -8,33 +8,33 @@ Upstream: https://github.com/kewisch/ical.js/ · package version 2.2.1 · author
 
 The following source files retain their original MPL-2.0 copyright/license headers and remain available under MPL-2.0, including any local modifications. The project MIT license does not relicense these covered files.
 
-- `resources/Outlook-Calendar-binary.mjs`
-- `resources/Outlook-Calendar-component.mjs`
-- `resources/Outlook-Calendar-component_parser.mjs`
-- `resources/Outlook-Calendar-design.mjs`
-- `resources/Outlook-Calendar-duration.mjs`
-- `resources/Outlook-Calendar-event.mjs`
-- `resources/Outlook-Calendar-helpers.mjs`
-- `resources/Outlook-Calendar-module.mjs`
-- `resources/Outlook-Calendar-parse.mjs`
-- `resources/Outlook-Calendar-period.mjs`
-- `resources/Outlook-Calendar-property.mjs`
-- `resources/Outlook-Calendar-recur.mjs`
-- `resources/Outlook-Calendar-recur_expansion.mjs`
-- `resources/Outlook-Calendar-recur_iterator.mjs`
-- `resources/Outlook-Calendar-stringify.mjs`
-- `resources/Outlook-Calendar-time.mjs`
-- `resources/Outlook-Calendar-timezone.mjs`
-- `resources/Outlook-Calendar-timezone_service.mjs`
-- `resources/Outlook-Calendar-types.mjs`
-- `resources/Outlook-Calendar-utc_offset.mjs`
-- `resources/Outlook-Calendar-vcard_time.mjs`
+- `outputs/Outlook-Calendar-binary.mjs`
+- `outputs/Outlook-Calendar-component.mjs`
+- `outputs/Outlook-Calendar-component_parser.mjs`
+- `outputs/Outlook-Calendar-design.mjs`
+- `outputs/Outlook-Calendar-duration.mjs`
+- `outputs/Outlook-Calendar-event.mjs`
+- `outputs/Outlook-Calendar-helpers.mjs`
+- `outputs/Outlook-Calendar-module.mjs`
+- `outputs/Outlook-Calendar-parse.mjs`
+- `outputs/Outlook-Calendar-period.mjs`
+- `outputs/Outlook-Calendar-property.mjs`
+- `outputs/Outlook-Calendar-recur.mjs`
+- `outputs/Outlook-Calendar-recur_expansion.mjs`
+- `outputs/Outlook-Calendar-recur_iterator.mjs`
+- `outputs/Outlook-Calendar-stringify.mjs`
+- `outputs/Outlook-Calendar-time.mjs`
+- `outputs/Outlook-Calendar-timezone.mjs`
+- `outputs/Outlook-Calendar-timezone_service.mjs`
+- `outputs/Outlook-Calendar-types.mjs`
+- `outputs/Outlook-Calendar-utc_offset.mjs`
+- `outputs/Outlook-Calendar-vcard_time.mjs`
 
 Local provenance records name upstream commit `e6b2e61930d819ff72a7e5b399d52c8b92131106` and document timezone/UTC-offset changes. Renamed local import paths and later changes must not be described as an unchanged upstream distribution. The adjacent upstream README/package are retained provenance, not the project’s own build instructions.
 
 ## MailDkimVendor.mjs — embedded MIT and BSD-3-Clause notices
 
-`resources/MailDkimVendor.mjs` includes the complete existing license/copyright blocks for these 16 versioned components. Keep that header intact in source copies and derived distributions; the root project license does not replace it. These labels are the bundle’s existing provenance, not a claim that a new independent transitive SBOM has been completed.
+`outputs/MailDkimVendor.mjs` includes the complete existing license/copyright blocks for these 16 versioned components. Keep that header intact in source copies and derived distributions; the root project license does not replace it. These labels are the bundle’s existing provenance, not a claim that a new independent transitive SBOM has been completed.
 
 | Component | Version | Existing license |
 | --- | --- | --- |
@@ -59,22 +59,20 @@ The preserved header also contains DefinitelyTyped credits for `@types/encoding-
 
 ## Time-zone data
 
-`resources/Outlook-Calendar-Zone-Data.mjs` identifies its data as derived from public-domain IANA tzdata and retains its dataId. Preserve that provenance. The IANA distribution’s license is at https://data.iana.org/time-zones/tzdb/LICENSE; it identifies specific BSD exceptions for certain C source files. This notice does not imply those C files or a timezone executable are bundled here.
+`outputs/Outlook-Calendar-Zone-Data.mjs` identifies its data as derived from public-domain IANA tzdata and retains its dataId. Preserve that provenance. The IANA distribution’s license is at https://data.iana.org/time-zones/tzdb/LICENSE; it identifies specific BSD exceptions for certain C source files. This notice does not imply those C files or a timezone executable are bundled here.
 
 ## Public-export line symbols
 
-If the optional `NEUTRAL-ICONS-SITE.json` substitution is applied, its new generic line drawings are project contributions under the root MIT license. It replaces only the 32-key declarative path table; it is not Microsoft icon artwork and does not alter the icon renderer or control handlers. Original historical snapshots remain unchanged. The inspected original table has generic functional shapes and no dedicated Outlook/O/Microsoft-logo key, but its external design provenance was not established. No statement about all other UI artwork follows from replacing this one table.
+The public preview uses generic line drawings under the project MIT license. The substitution affects only the 32-key declarative path table. It is not Microsoft icon artwork and does not alter the icon renderer or control handlers. Original historical snapshots remain unchanged. The inspected original table has generic functional shapes and no dedicated Outlook/O/Microsoft-logo key, but its external design provenance was not established. No statement about all other UI artwork follows from replacing this one table.
 
 ## Source-only scope
 
-This notice covers the identified source components only. It does not license Microsoft product names/logos, Apple SDKs/system assets, or third-party binaries. A separate binary distribution containing Node.js/Python/OpenSSL, native addons or additional bundled dependencies must retain those components’ own complete license/notice sets. The project MIT license alone is not approval for redistributing any such runtime or SDK. Source36 contains two compiled `.node` files; the publication manifest must explicitly decide whether to exclude them or supply and review their actual build/source/notice materials.
+This notice covers the identified source components only. It does not license Microsoft product names/logos, Apple SDKs/system assets, or third-party binaries. A separate binary distribution containing Node.js/Python/OpenSSL, native addons or additional bundled dependencies must retain those components’ own complete license/notice sets. The project MIT license alone is not approval for redistributing any such runtime or SDK. The two compiled Node addons in the development baseline are excluded from this source preview.
 
 Official project license text source: https://opensource.org/license/mit . Third-party license texts remain independently applicable.
 
 
 ## Additional source export notices
-
-# Additional source-export notice scope
 
 This repository includes additional native/build adapter source files and project patch files beyond the narrow Source36 snapshot. The root MIT license is for the project’s own contributions; existing third-party notices are retained independently.
 
