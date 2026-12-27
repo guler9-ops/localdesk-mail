@@ -44,8 +44,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "9d7582eadbbf9d2fd0f98cb4ee37d7c77f0c8c44ba3a16ab3d45e2adcb3de7ae",
-      "bytes": 3250,
+      "sha256": "705db4cb2687197642f180bfc3d1b1dc04c91659b5e49482179f277598a3fd7a",
+      "bytes": 3454,
       "mode": 420
     },
     {
@@ -1328,7 +1328,7 @@
     },
     {
       "path": "outputs/NativeMailProfileBuild.mjs",
-      "sha256": "da45482b6f758d4cad739301a73d496216b8f13eb790472d98c183dd2db4e9e1",
+      "sha256": "56885f33a06bfededb10f63729274f75342d044b587f8f01e93c35d3c6171a0c",
       "bytes": 278,
       "mode": 420
     },
@@ -1724,8 +1724,8 @@
     },
     {
       "path": "outputs/Outlook-Web-Demo.html",
-      "sha256": "ce7b737b2c531e93cc87f79ab7829200355e0d5c13c2f76bfc3642eb036dc089",
-      "bytes": 5640174,
+      "sha256": "cd9f6a527ee74cb6f14e687827ec93509d8dbce46c4f72c834745ad115d9078e",
+      "bytes": 5646679,
       "mode": 420
     },
     {
@@ -2042,7 +2042,7 @@
     },
     {
       "path": "syntax-inputs.json",
-      "sha256": "e244135632f08625bd143798e01d657acad42a5114eeb1343830d0b6c019535e",
+      "sha256": "7a78f3a2a9bd988d2da8b178701015e33b98dcf8021fe91b4fa9581950463685",
       "bytes": 80203,
       "mode": 420
     },

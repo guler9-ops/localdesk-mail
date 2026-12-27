@@ -4,6 +4,10 @@ An independent, experimental mail, calendar, contacts and tasks application for 
 
 The project is still in development. It has not reached complete Outlook feature parity, and this public source derivative has not completed a full application build. Community review, reproducibility work and carefully described bug reports are welcome.
 
+## Future themes
+
+In Settings, open Appearance and choose Future · Light or Future · Dark. To switch back, choose Light, Dark or System default. Both palettes use local fonts and require no downloads.
+
 ## What is included
 
 The repository contains application sources, native macOS source components, selected build tools and third-party notices. Existing internal filenames containing `Outlook` are retained for source compatibility. The public HTML uses a neutral title and newly drawn generic icons, and starts with no example messages.

@@ -1,3 +1,3 @@
 // Public source derivative identity; not the original Version36 binary.
-export const nativeMailMainBuildId='e1ba3d8f127843c797309412d91bf1783782326809eb042b6f881ba2ebd326a4';
-export const nativeMailHtmlSHA256='ce7b737b2c531e93cc87f79ab7829200355e0d5c13c2f76bfc3642eb036dc089';
+export const nativeMailMainBuildId='c48427aef04f59f890e46487ace261cbe7b8e5246052b3c95de86b7df089a6b5';
+export const nativeMailHtmlSHA256='cd9f6a527ee74cb6f14e687827ec93509d8dbce46c4f72c834745ad115d9078e';

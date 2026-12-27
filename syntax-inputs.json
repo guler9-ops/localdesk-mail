@@ -1044,7 +1044,7 @@
     {
       "path": "outputs/NativeMailProfileBuild.mjs",
       "category": "source",
-      "sha256": "da45482b6f758d4cad739301a73d496216b8f13eb790472d98c183dd2db4e9e1"
+      "sha256": "56885f33a06bfededb10f63729274f75342d044b587f8f01e93c35d3c6171a0c"
     },
     {
       "path": "outputs/NativeMailProfileDocument.mjs",
@@ -1354,7 +1354,7 @@
     {
       "path": "outputs/Outlook-Web-Demo.html",
       "category": "source",
-      "sha256": "ce7b737b2c531e93cc87f79ab7829200355e0d5c13c2f76bfc3642eb036dc089"
+      "sha256": "cd9f6a527ee74cb6f14e687827ec93509d8dbce46c4f72c834745ad115d9078e"
     },
     {
       "path": "outputs/SMIMELegacyRead/worker-entry.mjs",

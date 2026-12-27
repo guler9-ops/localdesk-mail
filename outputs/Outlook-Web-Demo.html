@@ -995,6 +995,160 @@ dialog:has([data-compose-surface]) [data-mail-editor],#shell>[data-mail-pane="re
 @media(max-width:730px){#shell:has(>.toolbar[data-mail-region="commands"]:not(.toolbar-batch)){grid-template-rows:58px auto minmax(0,1fr)}}
 
 .mail-persistence-options{margin:16px 0 8px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;display:grid;gap:8px;min-width:0}.mail-persistence-options legend{padding:0 6px;font-weight:650}.mail-persistence-choice{display:flex!important;align-items:flex-start;gap:10px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;cursor:pointer;margin:0!important}.mail-persistence-choice input{width:auto!important;margin:3px 0 0!important;flex:none;accent-color:#2563eb}.mail-persistence-choice span{min-width:0}.mail-persistence-choice strong,.mail-persistence-choice small{display:block}.mail-persistence-choice small{margin-top:4px;line-height:1.45}.mail-persistence-choice:has(input:checked){border-color:#2563eb;box-shadow:0 0 0 1px #2563eb}.mail-persistence-choice:has(input:focus-visible){outline:2px solid #2563eb;outline-offset:2px}.mail-persistence-choice:has(input:disabled){opacity:.65;cursor:default}
+/* =====================================================================
+   Outlook Lokal — Theme "Future" (Spatial / KI)   · Weg A: Token-Layer
+   ---------------------------------------------------------------------
+   OPT-IN und vollständig umkehrbar. Solange die Klasse NICHT gesetzt ist,
+   ändert diese Datei nichts — das bestehende Fluent-/MS-Design bleibt.
+
+   Einhängen (minimal, 2 Schritte):
+     1) <link rel="stylesheet" href="future-theme.css"> ans Ende des <head>
+        (oder Inhalt in einen zusätzlichen <style> am Ende des bestehenden
+         <style>-Blocks kopieren).
+     2) Palette am <body> wählen:
+          body.classList.add('theme-future','theme-future-dark');   // dunkel
+          body.classList.add('theme-future','theme-future-light');  // hell
+        Zurück zum alten Design: beide Klassen entfernen.
+
+   Die App ist bereits tokenisiert (body{--surface,--base,--accent,...}).
+   Dieser Layer definiert NUR Token-Werte neu + wenige Struktur-Regeln
+   (Glas-Unschärfe, Radius, Hintergrund-Feld). Keine Layout-Geometrie,
+   keine Label-/Action-Hooks werden angefasst.
+   Schrift: Manrope wird bevorzugt, fällt aber auf die vorhandene
+   Segoe-/System-Schrift zurück (kein Netzzugriff nötig — die App läuft
+   lokal/offline). Will man Manrope wirklich, die woff2 lokal bündeln und
+   unten @font-face ergänzen.
+   ===================================================================== */
+
+/* ---------- Palette: DUNKEL (Glas) ---------- */
+body.theme-future-dark{
+  color-scheme: dark;
+  --surface: rgba(22,27,46,.55);     /* Glas-Panel (wird durch Blur unten zu Milchglas) */
+  --base:    #080a16;                /* Grund (vom Feld unten überdeckt) */
+  --muted:   rgba(255,255,255,.06);
+  --hover:   rgba(255,255,255,.09);
+  --border:  rgba(255,255,255,.12);
+  --text:    #eaf0ff;
+  --secondary:#97a3c4;
+  --accent:  #4de4ff;
+  --highlight:rgba(77,228,255,.14);
+  --header:  rgba(12,16,32,.55);
+  --primary: #4de4ff;
+  --on-primary:#071018;
+  --ui-shadow: 0 2px 10px rgba(0,0,0,.35);
+  --ui-shadow-raised: 0 24px 60px rgba(0,0,0,.5);
+}
+
+/* ---------- Palette: HELL (Glas) ---------- */
+body.theme-future-light{
+  color-scheme: light;
+  --surface: rgba(255,255,255,.62);
+  --base:    #eaf0fb;
+  --muted:   rgba(20,40,90,.05);
+  --hover:   rgba(20,40,90,.07);
+  --border:  rgba(20,40,90,.12);
+  --text:    #13213d;
+  --secondary:#5a6a8c;
+  --accent:  #0a9fc4;
+  --highlight:rgba(10,159,196,.14);
+  --header:  rgba(255,255,255,.60);
+  --primary: #0a9fc4;
+  --on-primary:#ffffff;
+  --ui-shadow: 0 2px 10px rgba(20,40,90,.08);
+  --ui-shadow-raised: 0 24px 60px rgba(20,40,90,.16);
+}
+
+/* =====================================================================
+   Struktur — gilt nur, wenn body.theme-future gesetzt ist
+   ===================================================================== */
+body.theme-future{
+  font-family: Manrope, "Segoe UI Variable Text", "Segoe UI",
+               -apple-system, system-ui, sans-serif;
+  background-attachment: fixed;
+}
+
+/* Hintergrund-"Feld" mit weichen Lichtpunkten (Cyan/Violett) */
+body.theme-future-dark{
+  background-image:
+    radial-gradient(60% 55% at 18% 12%, rgba(77,228,255,.20), transparent 60%),
+    radial-gradient(55% 55% at 86% 18%, rgba(167,123,255,.20), transparent 60%),
+    radial-gradient(70% 60% at 72% 100%, rgba(77,228,255,.10), transparent 60%),
+    linear-gradient(160deg, #0a0e1e, #0a0a14);
+}
+body.theme-future-light{
+  background-image:
+    radial-gradient(55% 55% at 15% 12%, rgba(10,159,196,.20), transparent 60%),
+    radial-gradient(55% 55% at 88% 18%, rgba(107,70,224,.18), transparent 60%),
+    linear-gradient(160deg, #eef3fc, #e7ecf8);
+}
+
+/* Panels zu Glas machen: nutzt das vorhandene background:var(--surface).
+   Die App-Regel auf .toolbar/.list/.reader/.card/.wide/dialog/#shell>nav
+   bleibt; hier kommen nur Unschärfe + Radius + Schatten dazu. */
+body.theme-future :where(.toolbar, .list, .listhead, .card, .wide, dialog),
+body.theme-future .reader,
+body.theme-future :where(#shell) > nav{
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border-radius: 16px;
+  box-shadow: var(--ui-shadow-raised);
+}
+
+/* Eingaben / Suche: runder, gläsern (erben --surface automatisch) */
+body.theme-future header .search,
+body.theme-future input,
+body.theme-future select,
+body.theme-future textarea,
+body.theme-future [data-mail-editor]{
+  border-radius: 12px;
+}
+
+/* Primär-Aktion: Cyan→Violett-Verlauf mit Leucht-Schatten.
+   (.primary ist die Klasse der Haupt-Buttons; höhere Spezifität gewinnt.) */
+body.theme-future .primary,
+body.theme-future button[type="submit"]{
+  background: linear-gradient(135deg, #4de4ff, #a77bff);
+  color: #071018;
+  border: 0;
+  box-shadow: 0 0 22px rgba(77,228,255,.35);
+}
+
+/* Aktiver Ordner / aktive Navigation betont mit Akzent-Glas */
+body.theme-future :where(#shell) > nav button.active{
+  background: var(--highlight);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+}
+
+/* Ungelesen-Marker als leuchtender Punkt (falls die App einen Punkt nutzt) */
+body.theme-future .unread-dot,
+body.theme-future [data-unread] .dot{
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* ---------------------------------------------------------------------
+   KI-Panel-Helfer: Klasse "ki-panel" auf einen Container legen, dann
+   bekommt jede KI-Funktion (Zusammenfassung, Entwurf, Fristen) den
+   eigenständigen Violett-Rahmen — KI ist Panel, nie Deko inline.
+   --------------------------------------------------------------------- */
+body.theme-future .ki-panel{
+  border: 1px solid rgba(167,123,255,.40);
+  background: linear-gradient(135deg, rgba(167,123,255,.14), rgba(77,228,255,.06));
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+body.theme-future .ki-panel > .ki-label{
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  font-weight: 700; color: #a77bff; margin-bottom: 7px;
+}
+
+/* Reduzierte Bewegung respektieren (dieser Layer animiert nichts;
+   Regel hier nur, falls später Übergänge ergänzt werden). */
+@media (prefers-reduced-motion: reduce){
+  body.theme-future * { transition: none !important; animation: none !important; }
+}
+
 </style>
 <body id="page"><header><button type="button" aria-label="Apps" data-action="apps">▦</button><strong><span class="workspace-brand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></span>Outlook Lokal</strong><input class="search" type="search" aria-label="E-Mails suchen" placeholder="Suchen"><button type="button" class="search-options" data-action="search-options" aria-label="Erweiterte Suche" title="Erweiterte Suche">⌄</button><button type="button" class="search-recent" data-action="search-recent" aria-label="Letzte E-Mail-Suchen" title="Letzte E-Mail-Suchen">◷</button><small>Lokal · Demo</small><button type="button" id="my-day-toggle" data-action="my-day-pane" aria-label="Mein Tag" title="Mein Tag" aria-controls="my-day-pane" aria-expanded="false">▦</button><button type="button" aria-label="Einstellungen" data-action="settings-home" id="settings"></button><span class="avatar">LM</span></header>
 <main class="shell" id="shell"></main>
@@ -2335,7 +2489,7 @@ function mailListTextSize(){
  return Object.hasOwn(mailListTextSizes,layout.mailListTextSize)?layout.mailListTextSize:'medium';
 }
 function readerLightButton(){
- if(appearance.theme==='light')return '';
+ if(appearance.theme==='light'||appearance.theme==='future-light')return '';
  return '<button type="button" data-action="mail-reader-light" aria-pressed="'+(layout.readerLight===true)+'">'+
   (layout.readerLight?uiPtText("mail.reader.readerlightbutton.turn.off.light.reading.pane.k88cd84"):uiPtText("mail.reader.readerlightbutton.turn.on.light.reading.pane.kfe2f72"))+'</button>';
 }
@@ -4899,7 +5053,7 @@ function mailKeyboardSettings(){
 }
 function appearanceSettings(){
  uiSettingsModal(uiPtText("settings.ui.settings.appearance.k67ad5c8fab"),uiSettingsSurface("settings",uiPtText("settings.ui.appearance.readability.k2771c76f82"),uiPtText("settings.ui.adjust.the.existing.views.density.sizes.an.k522e14fd82"),
-  select('theme',uiPtText("settings.ui.theme.k0072e6b934"),{light:uiPtText("settings.ui.light.k8d586f8b60"),dark:uiPtText("settings.ui.dark.k368b231be4"),system:uiPtText("settings.ui.system.default.kdb6cf71cd0")},appearance.theme)+
+  select('theme',uiPtText("settings.ui.theme.k0072e6b934"),{light:uiPtText("settings.ui.light.k8d586f8b60"),dark:uiPtText("settings.ui.dark.k368b231be4"),system:uiPtText("settings.ui.system.default.kdb6cf71cd0"),'future-light':'Future · '+uiPtText("settings.ui.light.k8d586f8b60"),'future-dark':'Future · '+uiPtText("settings.ui.dark.k368b231be4")},appearance.theme)+
   select('density',uiPtText("settings.ui.message.density.kfdc8cf6f7f"),{comfortable:uiPtText("settings.ui.comfortable.k93cb01a64a"),compact:uiPtText("settings.ui.compact.ke7cc39b471")},appearance.density)),
   "<button class=\"primary\">"+esc(uiPtText("settings.ui.save.kf6b2ff39f5"))+"</button>",form=>{
    appearance={theme:form.get('theme'),density:form.get('density')};
@@ -5663,7 +5817,7 @@ function render(){
   top:previousGrid.scrollTop,left:previousGrid.scrollLeft,
   hourHeight:Number(previousGrid.dataset?.calendarHourHeight)||44
  }:null;
- document.getElementById('page').className='theme-'+appearance.theme+' density-'+appearance.density;
+ document.getElementById('page').className=(appearance.theme.startsWith('future-')?'theme-future ':'')+'theme-'+appearance.theme+' density-'+appearance.density;
  const m=active(),searching=hasSearch();
  const previousReader=app==='mail'&&m?shell.querySelector?.('[data-reader-message]'):null;
  const readerScroll=previousReader?.dataset?.readerMessage===m?.id?previousReader?.scrollTop:undefined;
@@ -41446,7 +41600,7 @@ function validateBackupData(backup){
    optional(step.importance,value=>Object.hasOwn(importanceChoices,value))&&optional(step.pinned,bool)&&optional(step.shortcut,value=>Object.hasOwn(quickStepShortcuts,value))&&quickStepActions(step).length>0)||
   !unique(data['mail-quick-steps'].map(step=>step.id))||
   !unique(data['mail-quick-steps'].map(step=>step.shortcut).filter(Boolean))||
-  !object(data.appearance)||!['light','dark','system'].includes(data.appearance.theme)||!['comfortable','compact'].includes(data.appearance.density)||
+  !object(data.appearance)||!['light','dark','system','future-light','future-dark'].includes(data.appearance.theme)||!['comfortable','compact'].includes(data.appearance.density)||
   !Object.hasOwn(calendarModes,data['calendar-view'])||!Object.hasOwn(mailSortChoices,data['mail-sort'])||!object(data['mail-folder-sorts'])||
   !Object.entries(data['mail-folder-sorts']).every(([name,mode])=>known.includes(name)&&validFolderMailSort(name,mode))||
  !validMailViewPreferences(data['mail-account-folder-sorts'],data['mail-collapsed-groups'],known)||!validSearches||!validCalendarSearches||
